@@ -2,7 +2,7 @@ import detectIndent from 'detect-indent';
 import { detectNewlineGraceful } from 'detect-newline';
 import type { Rule } from 'eslint';
 import { type AST, getStaticJSONValue } from 'jsonc-eslint-parser';
-import semver from 'semver';
+import { normalize } from 'verkit';
 
 import { createRule } from '../createRule.ts';
 import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
@@ -26,7 +26,7 @@ const PACKAGE_MANAGER_FIELD_REGEX = /^(?<name>[^@\s]+)@(?<version>[^+\s]+)(?<has
  */
 const PACKAGE_MANAGER_NAME_REGEX = /^[^@\s]+$/;
 
-const isExactVersion = (version: string) => semver.valid(version) === version;
+const isExactVersion = (version: string) => normalize(version) === version;
 
 const parsePackageManagerField = (node: AST.JSONExpression): PackageManagerSpec | undefined => {
   if (!isJSONStringLiteral(node)) {

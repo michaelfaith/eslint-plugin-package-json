@@ -1,5 +1,5 @@
 import type { AST } from 'jsonc-eslint-parser';
-import semver from 'semver';
+import { tryParse } from 'verkit';
 
 import { createRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/isJSONStringLiteral.ts';
@@ -42,7 +42,7 @@ const rule = createRule({
               if (convertibleMatch) {
                 // workspace:^1.2.3 -> workspace:^ or workspace:~1.2.3 -> workspace:~
                 conversion = convertibleMatch[1];
-              } else if (semver.parse(rawVersion)) {
+              } else if (tryParse(rawVersion)) {
                 // workspace:1.2.3 -> workspace:*
                 conversion = 'workspace:*';
               }
