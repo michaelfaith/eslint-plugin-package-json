@@ -215,9 +215,6 @@ importers:
       package-json-validator:
         specifier: ^1.6.0
         version: 1.6.1
-      semver:
-        specifier: ^7.7.3
-        version: 7.8.6
       sort-object-keys:
         specifier: ^2.0.0
         version: 2.1.0
@@ -258,9 +255,6 @@ importers:
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
-      '@types/semver':
-        specifier: 7.8.0
-        version: 7.8.0
       '@typescript/native':
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
@@ -1781,9 +1775,6 @@ packages:
 
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
-
-  '@types/semver@7.8.0':
-    resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
@@ -5667,8 +5658,6 @@ snapshots:
   '@types/sax@1.2.7':
     dependencies:
       '@types/node': 26.6.11
-
-  '@types/semver@7.8.0': {}
 
   '@types/unist@2.0.11': {}
 
