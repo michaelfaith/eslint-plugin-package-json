@@ -16,7 +16,7 @@ jobs:
       - uses: octoguide/bot@0.33.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          rules: |-
+          rules: | #some other change
             {
               "pr-title-conventional": true
             }
