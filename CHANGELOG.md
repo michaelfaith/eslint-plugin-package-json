@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.1](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.14.0...v1.14.1) (2026-11-30)
+
+
+### 🏁 Performance Improvements
+
+* replace `semver` with `verkit` ([#2542](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2542)) ([d36e1e4](https://github.com/michaelfaith/eslint-plugin-package-json/commit/d36e1e4d0865abd061677b52db7a9af7fc7371cc))
+
 ## [1.14.0](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.13.0...v1.14.0) (2026-11-03)
 
 
