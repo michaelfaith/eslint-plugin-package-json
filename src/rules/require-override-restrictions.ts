@@ -1,5 +1,5 @@
 import type { AST } from 'jsonc-eslint-parser';
-import semver from 'semver';
+import { normalizeRange } from 'verkit';
 
 import { createRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
@@ -13,7 +13,7 @@ const hasVersionRestriction = (selector: string): boolean => {
     return false;
   }
 
-  const range = semver.validRange(selector.slice(versionSeparator + 1));
+  const range = normalizeRange(selector.slice(versionSeparator + 1));
   return range !== null && range !== '*';
 };
 

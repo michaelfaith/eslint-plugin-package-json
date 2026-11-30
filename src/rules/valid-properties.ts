@@ -34,7 +34,7 @@ import {
   validateVersion,
   validateWorkspaces,
 } from 'package-json-validator';
-import semver from 'semver';
+import { isGreaterThanOrEqual, isValid, isValidRange, satisfies } from 'verkit';
 
 import { PROPERTY_ALIASES } from '../constants.ts';
 import {
@@ -56,13 +56,10 @@ const packageManagerAwareValidateDependencies: ValidationFunction = (value) => {
   if (result?.name === 'pnpm') {
     const version = result.version;
 
-    const isValidSemver = !!semver.valid(version);
-    const isValidRange = !!semver.validRange(version);
-
     if (
       !version ||
-      (isValidSemver && semver.gte(version, '11.1.0')) ||
-      (isValidRange && semver.satisfies('11.1.0', version))
+      (isValid(version) && isGreaterThanOrEqual(version, '11.1.0')) ||
+      (isValidRange(version) && satisfies('11.1.0', version))
     ) {
       return validateDependencies(value, { allowNamedRegistries: true });
     }

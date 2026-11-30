@@ -1,5 +1,5 @@
 import type { AST } from 'jsonc-eslint-parser';
-import semver from 'semver';
+import { isValidRange, normalizeRange, satisfies, tryParse } from 'verkit';
 
 import { createRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
@@ -125,7 +125,7 @@ const isVersionSupported = (version: string): boolean => {
     return true;
   }
   const rawVersion = version.replace(IS_VERSION_SUPPORTED_REGEX, '');
-  return !!semver.validRange(rawVersion);
+  return !!normalizeRange(rawVersion);
 };
 
 const POSSIBLE_WORKSPACE_SPEC_REGEX = /(?:workspace:)?[^~]?/;
@@ -178,12 +178,12 @@ const rule = createRule({
           }
 
           const doesRangeTypeMatch = (rangeType: RangeType) => {
-            if ('symbol' in rangeType && semver.validRange(version)) {
+            if ('symbol' in rangeType && isValidRange(version)) {
               return version.startsWith(rangeType.symbol);
             }
             if (
               rangeType.alias === 'pin' &&
-              (!!semver.parse(version) || version === 'workspace:*' || version === 'workspace:')
+              (!!tryParse(version) || version === 'workspace:*' || version === 'workspace:')
             ) {
               return true;
             }
@@ -220,7 +220,7 @@ const rule = createRule({
               (isRollingWorkspaceSpec(version) ||
                 // * matches all
                 (version !== '*' &&
-                  !semver.satisfies(
+                  !satisfies(
                     version.replace(POSSIBLE_WORKSPACE_SPEC_REGEX, ''),
                     options.forVersions,
                   )))

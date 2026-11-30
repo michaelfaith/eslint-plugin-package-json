@@ -1,5 +1,5 @@
 import type { AST } from 'jsonc-eslint-parser';
-import semver from 'semver';
+import { isValidRange } from 'verkit';
 
 import { createRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
@@ -15,7 +15,7 @@ const DEFAULT_ALLOWED_TAGS = ['latest', 'dev', 'next', 'alpha', 'beta', 'canary'
 
 const distTagPattern = /^[A-Z0-9][\w.-]*$/i;
 function isDistTag(value: string): boolean {
-  return !semver.validRange(value) && distTagPattern.test(value);
+  return !isValidRange(value) && distTagPattern.test(value);
 }
 
 const rule = createRule({
