@@ -79,10 +79,10 @@ jobs:
           pnpm build
 
           echo "Publishing to npm with dist-tag '$DIST_TAG'"
-          pnpm publish --publish-branch $BRANCH_NAME --tag $DIST_TAG
+          pnpm publish --publish-branch $BRANCH_NAME --tag "$DIST_TAG"
         env:
           BRANCH_NAME: ${{ github.ref_name }}
-          TAG_NAME: ${{ steps.determine_dist_tag.outputs.dist_tag }}
+          DIST_TAG: ${{ steps.determine_dist_tag.outputs.dist_tag }}
 
   release_comments:
     name: Make Release Comments
