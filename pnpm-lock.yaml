@@ -212,6 +212,9 @@ importers:
       jsonc-eslint-parser:
         specifier: ^3.1.0
         version: 3.3.2
+      package-json-scripts-portability:
+        specifier: ^0.0.4
+        version: 0.0.4
       package-json-validator:
         specifier: ^1.6.0
         version: 1.6.1
@@ -3520,6 +3523,10 @@ packages:
 
   p-queue@10.0.0:
     resolution: {integrity: sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==}
+    engines: {node: '>=22'}
+
+  package-json-scripts-portability@0.0.4:
+    resolution: {integrity: sha512-uTFLbf4VURfTIfU1Or1iA0DmF+bC5KmwPXK/kRCgGcHc8ctf7tMh4OvHqyHvd1jCEkjbop67J1sZmp+p4iDDnw==}
     engines: {node: '>=22'}
 
   package-json-validator@1.6.1:
@@ -7759,6 +7766,10 @@ snapshots:
       p-limit: 3.1.0
 
   p-queue@10.0.0: {}
+
+  package-json-scripts-portability@0.0.4:
+    dependencies:
+      unbash: 6.0.5
 
   package-json-validator@1.6.1:
     dependencies:

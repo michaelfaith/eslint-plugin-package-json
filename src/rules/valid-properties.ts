@@ -54,7 +54,8 @@ const packageManagerAwareValidateDependencies: ValidationFunction = (value) => {
   // Allow for named registries if the user is using pnpm >= 11.1.0.
   // https://github.com/michaelfaith/eslint-plugin-package-json/issues/2057
   if (result?.name === 'pnpm') {
-    const version = result.version;
+    // Like a pinned version, a range is narrowed down to its first version, e.g. `^11.5.0` to `11.5.0`
+    const version = result.version?.match(/\d+(?:\.\d+){0,2}/)?.[0] ?? result.version;
 
     if (
       !version ||

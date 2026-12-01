@@ -168,6 +168,54 @@ const testEnvironments: TestEnvironment[] = [
     ],
   },
   {
+    description: 'with a pnpm version range from 11.1.0',
+    before: () => {
+      vi.mocked(detectPackageManager).mockReturnValue({
+        name: 'pnpm',
+        version: '^11.5.0',
+      });
+    },
+    additionalValidTests: [
+      {
+        code: `{
+  "dependencies": {
+    "cst-records": "record-label:foo@^1.2.3"
+  }
+}
+`,
+      },
+    ],
+  },
+  {
+    description: 'with a pnpm version range from before 11.1.0',
+    before: () => {
+      vi.mocked(detectPackageManager).mockReturnValue({
+        name: 'pnpm',
+        version: '>=10',
+      });
+    },
+    additionalInvalidTests: [
+      {
+        code: `{
+  "dependencies": {
+    "cst-records": "record-label:foo@^1.2.3"
+  }
+}
+`,
+        errors: [
+          {
+            data: {
+              error:
+                'invalid version spec for dependency `cst-records`: tags may not have any characters that encodeURIComponent encodes',
+            },
+            line: 3,
+            messageId: 'validationError',
+          },
+        ],
+      },
+    ],
+  },
+  {
     description: 'with pnpm 11.0.0',
     before: () => {
       vi.mocked(detectPackageManager).mockReturnValue({

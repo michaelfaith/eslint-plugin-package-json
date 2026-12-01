@@ -1,0 +1,160 @@
+---
+title: 'no-nonportable-scripts'
+description: "Reports `scripts` that likely don't work on all platforms, e.g. due to POSIX shell syntax or Unix-only commands on Windows."
+---
+
+💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
+
+{/* end auto-generated rule header */}
+
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+Package managers run `scripts` with `sh` on macOS and Linux, but with cmd.exe on Windows, so a script that works on your machine may fail on someone else's.
+This rule uses [`package-json-scripts-portability`](https://npmx.dev/package-json-scripts-portability) to find scripts that likely don't work on all platforms, for example:
+
+- **Commands** that some platforms don't have, like `rm` (not on Windows) or `open` (only on macOS).
+- **Options** that differ between platforms, like `sed -i` or `mkdir -p`.
+- **Shell syntax** that cmd.exe doesn't support, like `NODE_ENV=production tsc`, `$VAR`, `;` or single quotes.
+- **Windows syntax** that other shells don't support, like `%VAR%` or `src\index.js`.
+
+Commands inside other commands, like `sh -c "..."`, `concurrently "..."` and `npx ...`, are checked too.
+Fallbacks like `rm -rf dist || rmdir /s /q dist` aren't reported.
+
+When there's a simple fix, the rule suggests it, e.g. `rimraf dist` for `rm -rf dist`.
+Suggestions don't install packages, so you may need to add ones like [`cross-env`](https://npmx.dev/cross-env) and [`rimraf`](https://npmx.dev/rimraf) yourself.
+Some of them change what the script does a little, e.g. `&&` (for `;`) stops at the first failing command.
+
+By default, scripts need to work on all platforms, with the package manager of your project.
+Install scripts (`preinstall`, `install` and `postinstall`) and `prepare` of packages that aren't `private` also run on the machines of their users, so they're checked with all package managers, on the platforms that the `os` field allows.
+When only some of the checked package managers have an issue, the report names them.
+
+Parsing shell scripts is complex, and the rule can't know everything about the commands you run, so both false positives and false negatives are possible.
+If a report doesn't apply to you, turn it off with the `ignoreCommands` or `ignoreScripts` option.
+
+## Examples
+
+<Tabs>
+<TabItem label="❌ Incorrect">
+
+```json
+{
+  "scripts": {
+    "build": "NODE_ENV=production tsc; cp -r assets dist",
+    "clean": "rm -rf dist || true",
+    "format": "prettier --write '**/*.md'",
+    "lint": "eslint src/**/*.ts"
+  }
+}
+```
+
+</TabItem>
+<TabItem label="✅ Correct">
+
+```json
+{
+  "scripts": {
+    "build": "cross-env NODE_ENV=production tsc && cpy assets dist",
+    "clean": "rimraf dist",
+    "format": "prettier --write \"**/*.md\"",
+    "lint": "eslint \"src/**/*.ts\""
+  }
+}
+```
+
+</TabItem>
+</Tabs>
+
+## Options
+
+{/* begin auto-generated rule options list */}
+
+| Name                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                            | Type     |
+| :--------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------- |
+| `ignoreCommands`       | Commands that should not be reported, e.g. because they are available on all platforms you target.                                                                                                                                                                                                                                                                                                                                                     | String[] |
+| `ignoreScriptPatterns` | Regex patterns for script names to ignore.                                                                                                                                                                                                                                                                                                                                                                                                             | String[] |
+| `ignoreScripts`        | Specific script names to ignore.                                                                                                                                                                                                                                                                                                                                                                                                                       | String[] |
+| `platforms`            | Platforms that scripts need to work on. Defaults to all platforms, except for install scripts and `prepare` of published packages, which default to the platforms allowed by the `os` field of package.json.                                                                                                                                                                                                                                           | String[] |
+| `runner`               | What runs the scripts: a package manager, `node` for `node --run`, or a list of them, to report what breaks with any of them. Defaults to the package manager in `packageManager` or `devEngines.packageManager` fields of package.json, or the one detected for the project (e.g. from the lockfile at the root of a monorepo), or `npm` otherwise. Install scripts and `prepare` of published packages are always checked with all package managers. |          |
+| `shellEmulator`        | Whether pnpm's `shell-emulator` setting is on, so that pnpm runs scripts with Yarn's portable shell, which supports POSIX shell syntax on all platforms.                                                                                                                                                                                                                                                                                               | Boolean  |
+
+{/* end auto-generated rule options list */}
+
+### `ignoreCommands`
+
+Commands that shouldn't be reported, e.g. because every platform you target has them.
+Commands that they run are still checked (e.g. `rm` in `xargs rm`).
+
+```json
+{
+  "package-json/no-nonportable-scripts": ["error", { "ignoreCommands": ["bash"] }]
+}
+```
+
+### `ignoreScripts` and `ignoreScriptPatterns`
+
+Names of scripts, and regex patterns for them, that shouldn't be checked, e.g. scripts that are only meant for one platform.
+
+```json
+{
+  "package-json/no-nonportable-scripts": [
+    "error",
+    { "ignoreScripts": ["release"], "ignoreScriptPatterns": [":win32$"] }
+  ]
+}
+```
+
+### `platforms`
+
+Platforms that scripts need to work on (`darwin`, `linux` and `win32`).
+
+```json
+{
+  "package-json/no-nonportable-scripts": ["error", { "platforms": ["darwin", "linux"] }]
+}
+```
+
+### `runner`
+
+What runs the scripts: `npm`, `pnpm` (pnpm v11+), `pnpm-10` (pnpm v10 and older), `yarn` (Yarn v2+), `yarn-classic` (Yarn v1), `aube`, `upm`, or `node` (for `node --run`).
+It decides which shell runs the scripts and which environment variables they get.
+For example, Yarn v2+ runs them with a portable shell that supports POSIX shell syntax on all platforms, so only syntax that the portable shell doesn't support is reported.
+Pass a list of runners to report what breaks with any of them.
+
+By default, it's the package manager in `packageManager` or `devEngines.packageManager`.
+If neither is set, as in most packages of a monorepo, it's the project's package manager, detected from the lockfiles and package.json files in ESLint's working directory and its parents (e.g. at the root of a monorepo), or from the package manager that runs ESLint.
+If that fails too, it's npm.
+A version range like `>=10` counts as pnpm v11+, since it allows it.
+Yarn of an unknown version (e.g. detected only from `yarn.lock`) is checked as both Yarn v1 and v2+.
+For Bun, keep npm: Bun runs scripts with its own shell on Windows, so the results for Windows only apply to `bun run --shell=system`.
+
+```json
+{
+  "package-json/no-nonportable-scripts": ["error", { "runner": ["npm", "pnpm"] }]
+}
+```
+
+### `shellEmulator`
+
+Set it to `true` if pnpm's [`shell-emulator`](https://pnpm.io/settings#shellemulator) setting is on, so that pnpm runs scripts with Yarn's portable shell.
+It doesn't apply to install scripts and `prepare` of published packages, as consumers run them with their own settings.
+
+```json
+{
+  "package-json/no-nonportable-scripts": ["error", { "shellEmulator": true }]
+}
+```
+
+## When Not to Use It
+
+If your scripts only need to run on a single platform, or you always run them with a POSIX shell (e.g. by setting npm's `script-shell` to Git Bash), you can disable this rule or restrict its `platforms`.
+
+## Related Rules
+
+- [`require-scripts`](/rules/require-properties/require-scripts) - Enforces that the `scripts` property is present.
+- [`valid-scripts`](/rules/valid-properties/valid-scripts) - Enforces that the `scripts` property is valid.
+- [`scripts-name-casing`](/rules/scripts-name-casing) - Enforces that names for `scripts` are in kebab case.
+
+## Further Reading
+
+- [npm: scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts)
+- [npm: `script-shell` config](https://docs.npmjs.com/cli/v11/using-npm/config#script-shell)
