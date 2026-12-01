@@ -3,9 +3,9 @@ name: 'Lint PR'
 on:
   pull_request:
     types:
+      - edited
       - opened
       - reopened
-      - edited
 
 jobs:
   main:
