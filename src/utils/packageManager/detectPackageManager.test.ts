@@ -139,6 +139,28 @@ describe('detectPackageManager', () => {
     expect(detectPackageManager()).toEqual({ name: 'pnpm', version: '>=10' });
   });
 
+  it.each([
+    ['packageManager', { packageManager: 'pnpm' }],
+    ['devEngines.packageManager', { devEngines: { packageManager: { name: 'pnpm' } } }],
+  ])('detects %s values without a version', async (_field, packageJson) => {
+    const cwd = path.resolve('/workspace/project');
+    const packageJsonPath = path.join(cwd, 'package.json');
+
+    cwdMock.mockReturnValue(cwd);
+    existsSyncMock.mockImplementation((filepath: string) => filepath === packageJsonPath);
+    readFileSyncMock.mockImplementation((filepath: string) => {
+      if (filepath === packageJsonPath) {
+        return JSON.stringify(packageJson);
+      }
+
+      throw new Error(`Unexpected file: ${filepath}`);
+    });
+
+    const { detectPackageManager } = await importDetectPackageManager();
+
+    expect(detectPackageManager()).toStrictEqual({ name: 'pnpm', version: undefined });
+  });
+
   it('detects packageManager field values from package.json with sha hash version', async () => {
     const cwd = path.resolve('/workspace/project');
     const packageJsonPath = path.join(cwd, 'package.json');

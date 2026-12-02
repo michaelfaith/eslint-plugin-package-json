@@ -849,6 +849,7 @@ ruleTester.run('no-nonportable-scripts', rule, {
     '{}',
     '{ "scripts": [] }',
     '{ "scripts": { "build": 123, "test": null } }',
+    '{ "dependencies": { cpy: "^1.0.0" }, "scripts": { "build": "cpy assets dist" } }',
     packageJson({
       build: 'tsc && vite build',
       clean: 'rimraf dist',
