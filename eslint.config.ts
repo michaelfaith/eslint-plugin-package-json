@@ -84,6 +84,10 @@ const config: ConfigObject[] = defineConfig(
       'unicorn/prefer-string-raw': 'off',
       'unicorn/prefer-string-replace-all': 'off',
       'unicorn/require-array-sort-compare': 'off',
+
+      // Redundant or unnecessary
+      'n/no-extraneous-import': 'off',
+      'unicorn/better-dom-traversing': 'off',
     },
     settings: {
       perfectionist: { partitionByComment: true, type: 'natural' },
