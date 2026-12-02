@@ -34,7 +34,7 @@ import {
   validateVersion,
   validateWorkspaces,
 } from 'package-json-validator';
-import { isGreaterThanOrEqual, isValid, isValidRange, satisfies } from 'verkit';
+import { isValidRange, rangesIntersect } from 'verkit';
 
 import { PROPERTY_ALIASES } from '../constants.ts';
 import {
@@ -51,22 +51,14 @@ interface ValidPropertyOptions extends CreateValidPropertyRuleOptions {
 const packageManagerAwareValidateDependencies: ValidationFunction = (value) => {
   const result = detectPackageManager();
 
-  // Allow for named registries if the user is using pnpm >= 11.1.0.
-  // https://github.com/michaelfaith/eslint-plugin-package-json/issues/2057
-  if (result?.name === 'pnpm') {
-    // Like a pinned version, a range is narrowed down to its first version, e.g. `^11.5.0` to `11.5.0`
-    const version = result.version?.match(/\d+(?:\.\d+){0,2}/)?.[0] ?? result.version;
-
-    if (
-      !version ||
-      (isValid(version) && isGreaterThanOrEqual(version, '11.1.0')) ||
-      (isValidRange(version) && satisfies('11.1.0', version))
-    ) {
-      return validateDependencies(value, { allowNamedRegistries: true });
-    }
-  }
-
-  return validateDependencies(value);
+  return validateDependencies(value, {
+    // Named registries are supported in pnpm >=11.1.0. If the version is unknown, it's assumed
+    // to be recent
+    allowNamedRegistries:
+      result?.name === 'pnpm' &&
+      (!result.version ||
+        (isValidRange(result.version) && rangesIntersect(result.version, '>=11.1.0'))),
+  });
 };
 
 // List of all properties we want to create valid- rules for,

@@ -187,11 +187,30 @@ const testEnvironments: TestEnvironment[] = [
     ],
   },
   {
-    description: 'with a pnpm version range from before 11.1.0',
+    description: 'with a pnpm version range from before 11.1.0 that also allows it',
     before: () => {
       vi.mocked(detectPackageManager).mockReturnValue({
         name: 'pnpm',
         version: '>=10',
+      });
+    },
+    additionalValidTests: [
+      {
+        code: `{
+  "dependencies": {
+    "cst-records": "record-label:foo@^1.2.3"
+  }
+}
+`,
+      },
+    ],
+  },
+  {
+    description: 'with a pnpm version range below 11.1.0',
+    before: () => {
+      vi.mocked(detectPackageManager).mockReturnValue({
+        name: 'pnpm',
+        version: '<11.1.0',
       });
     },
     additionalInvalidTests: [
