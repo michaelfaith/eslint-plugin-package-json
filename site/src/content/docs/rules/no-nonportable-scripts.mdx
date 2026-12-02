@@ -1,16 +1,18 @@
 ---
 title: 'no-nonportable-scripts'
-description: "Reports `scripts` that likely don't work on all platforms, e.g. due to POSIX shell syntax or Unix-only commands on Windows."
+description: "Reports individual `scripts` that likely won't work on all platforms."
 ---
 
 💡 This rule is manually fixable by [editor suggestions](https://eslint.org/docs/latest/use/core-concepts#rule-suggestions).
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
 
 Package managers run `scripts` with `sh` on macOS and Linux, but with cmd.exe on Windows, so a script that works on your machine may fail on someone else's.
-This rule uses [`package-json-scripts-portability`](https://npmx.dev/package-json-scripts-portability) to find scripts that likely don't work on all platforms, for example:
+This rule uses [`package-json-scripts-portability`](https://npmx.dev/package-json-scripts-portability) to find scripts that likely don't work on all platforms.
+
+For example:
 
 - **Commands** that some platforms don't have, like `rm` (not on Windows) or `open` (only on macOS).
 - **Options** that differ between platforms, like `sed -i` or `mkdir -p`.
@@ -22,7 +24,11 @@ Fallbacks like `rm -rf dist || rmdir /s /q dist` aren't reported.
 
 When there's a simple fix, the rule suggests it, e.g. `rimraf dist` for `rm -rf dist`.
 Suggestions don't install packages, so you may need to add ones like [`cross-env`](https://npmx.dev/cross-env) and [`rimraf`](https://npmx.dev/rimraf) yourself.
-Some of them change what the script does a little, e.g. `&&` (for `;`) stops at the first failing command.
+
+<Aside type="caution">
+  Some of the suggestions may slightly change the script's behavior, e.g. `&&` (for `;`) stops at
+  the first failing command.
+</Aside>
 
 By default, scripts need to work on all platforms, with the package manager of your project.
 Install scripts (`preinstall`, `install` and `postinstall`) and `prepare` of packages that aren't `private` also run on the machines of their users, so they're checked with all package managers, on the platforms that the `os` field allows.
@@ -30,6 +36,7 @@ When only some of the checked package managers have an issue, the report names t
 
 Parsing shell scripts is complex, and the rule can't know everything about the commands you run, so both false positives and false negatives are possible.
 If a report doesn't apply to you, turn it off with the `ignoreCommands` or `ignoreScripts` option.
+If you encounter a common pattern of false positives, please file a [Bug Report](https://github.com/michaelfaith/eslint-plugin-package-json/issues/new?template=01-bug.yml) and let us know.
 
 ## Examples
 
@@ -105,7 +112,7 @@ Names of scripts, and regex patterns for them, that shouldn't be checked, e.g. s
 
 ### `platforms`
 
-Platforms that scripts need to work on (`darwin`, `linux` and `win32`).
+Platforms that scripts need to work on. Options are `darwin` (macOS), `linux`, and `win32`.
 
 ```json
 {
@@ -117,15 +124,19 @@ Platforms that scripts need to work on (`darwin`, `linux` and `win32`).
 
 What runs the scripts: `npm`, `pnpm` (pnpm v11+), `pnpm-10` (pnpm v10 and older), `yarn` (Yarn v2+), `yarn-classic` (Yarn v1), `aube`, `upm`, or `node` (for `node --run`).
 It decides which shell runs the scripts and which environment variables they get.
-For example, Yarn v2+ runs them with a portable shell that supports POSIX shell syntax on all platforms, so only syntax that the portable shell doesn't support is reported.
-Pass a list of runners to report what breaks with any of them.
+For example, Yarn v2+ runs them with a portable shell that supports POSIX shell syntax on all platforms.
+So, in that case only syntax that the portable shell doesn't support is reported.
+You can define a list of runners to report scripts that are incompatible with any of them.
 
-By default, it's the package manager in `packageManager` or `devEngines.packageManager`.
-If neither is set, as in most packages of a monorepo, it's the project's package manager, detected from the lockfiles and package.json files in ESLint's working directory and its parents (e.g. at the root of a monorepo), or from the package manager that runs ESLint.
-If that fails too, it's npm.
-A version range like `>=10` counts as pnpm v11+, since it allows it.
+By default, the rule uses the package manager defined in `packageManager` or `devEngines.packageManager`.
+If neither is set, as in most packages of a monorepo, the rule uses the project's package manager, detected from the lockfiles and package.json files in ESLint's working directory and its parents (e.g. at the root of a monorepo), or from the package manager that runs ESLint.
+If that fails to identify a runner, the rule will fall back to `npm`.
+In the case of `pnpm`, a version range like `>=10` will be treated as v11+, since v11+ is included in the range.
 Yarn of an unknown version (e.g. detected only from `yarn.lock`) is checked as both Yarn v1 and v2+.
-For Bun, keep npm: Bun runs scripts with its own shell on Windows, so the results for Windows only apply to `bun run --shell=system`.
+
+Bun isn't supported as a runner, so projects that use it are checked like npm ones.
+That matches Bun on macOS and Linux, where it also runs scripts with `sh`.
+But on Windows, Bun runs them with its own bash-like shell, so reports for Windows only apply to `bun run --shell=system`.
 
 ```json
 {

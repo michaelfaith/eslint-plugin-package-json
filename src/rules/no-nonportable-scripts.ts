@@ -150,7 +150,9 @@ const rule = createRule({
         }
 
         const privateValue = findPropertyWithKeyValue(node.properties, 'private')?.value;
-        const isPublished = !(privateValue?.type === 'JSONLiteral' && privateValue.value === true);
+        const isPublishable = !(
+          privateValue?.type === 'JSONLiteral' && privateValue.value === true
+        );
         const dependencies = getDependencyNames(node);
         const packageRunners = runnerOption ??
           getPackageRunners(node, context.cwd) ?? [FALLBACK_RUNNER];
@@ -167,7 +169,7 @@ const rule = createRule({
           // Install scripts of published packages run on the consumers' machines, with any package
           // manager and its default settings, on the platforms that `os` allows. So does `prepare`,
           // for git dependencies
-          const runsForConsumers = isPublished && RUNNER_AGNOSTIC_SCRIPTS.has(property.key.value);
+          const runsForConsumers = isPublishable && RUNNER_AGNOSTIC_SCRIPTS.has(property.key.value);
           const scriptRunners = runsForConsumers ? PACKAGE_MANAGER_RUNNERS : packageRunners;
           const valueNode = property.value;
           const issues = analyzeScript(valueNode.value, {
@@ -180,10 +182,14 @@ const rule = createRule({
             shellEmulator: !runsForConsumers && shellEmulator,
           });
 
-          const offsets =
-            issues.length > 0
-              ? mapStringLiteralOffsets(context.sourceCode.getText(valueNode), valueNode.value)
-              : undefined;
+          if (issues.length === 0) {
+            continue;
+          }
+
+          const offsets = mapStringLiteralOffsets(
+            context.sourceCode.getText(valueNode),
+            valueNode.value,
+          );
           const getLoc = (sourceOffsets: readonly number[], offset: number) =>
             context.sourceCode.getLocFromIndex(valueNode.range[0] + sourceOffsets[offset]);
 
@@ -220,8 +226,7 @@ const rule = createRule({
     defaultOptions: [{}],
     docs: {
       category: 'Best Practices',
-      description:
-        "Reports `scripts` that likely don't work on all platforms, e.g. due to POSIX shell syntax or Unix-only commands on Windows.",
+      description: "Reports individual `scripts` that likely won't work on all platforms.",
       recommended: false,
     },
     hasSuggestions: true,
@@ -263,11 +268,11 @@ const rule = createRule({
             uniqueItems: true,
           },
           runner: {
-            description: `What runs the scripts: a package manager, \`node\` for \`node --run\`, or a list of them, to report what breaks with any of them. Defaults to the package manager in \`packageManager\` or \`devEngines.packageManager\` fields of package.json, or the one detected for the project (e.g. from the lockfile at the root of a monorepo), or \`${'npm' satisfies typeof FALLBACK_RUNNER}\` otherwise. Install scripts and \`prepare\` of published packages are always checked with all package managers.`,
+            description: `What runs the scripts: a package manager, \`node\` for \`node --run\`, or a list of them, to report what breaks with any of them. Defaults to the package manager in \`packageManager\` or \`devEngines.packageManager\` fields of package.json, or the one detected for the project (e.g. from the lockfile at the root of a monorepo), or \`${FALLBACK_RUNNER}\` otherwise. Install scripts and \`prepare\` of published packages are always checked with all package managers.`,
             oneOf: [
               { description: 'One runner.', enum: RUNNERS },
               {
-                description: 'Several runners.',
+                description: 'Multiple runners.',
                 items: { enum: RUNNERS },
                 minItems: 1,
                 type: 'array',

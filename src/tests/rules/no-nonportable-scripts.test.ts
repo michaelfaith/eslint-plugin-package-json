@@ -179,11 +179,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 34,
+          line: 3,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -196,11 +199,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
           ],
         },
         {
+          column: 38,
           data: {
             platforms: 'Windows',
             suggestion: 'Use `&&` instead.',
             syntax: 'The `;` command separator',
           },
+          endColumn: 39,
+          line: 3,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -215,15 +221,19 @@ ruleTester.run('no-nonportable-scripts', rule, {
           ],
         },
         {
+          column: 40,
           data: {
             platforms: 'Windows',
             reason: "cmd.exe's `mkdir` doesn't support POSIX options",
             suggestion: 'Use a Node.js script instead.',
             usage: 'mkdir -p',
           },
+          endColumn: 48,
+          line: 3,
           messageId: 'unsupportedUsage',
         },
         {
+          column: 64,
           data: {
             platforms: 'macOS, Linux, and Windows',
             reason:
@@ -232,6 +242,8 @@ ruleTester.run('no-nonportable-scripts', rule, {
               'Quote it with escaped double quotes (`\\"`) and let the tool expand it instead.',
             syntax: 'The unquoted glob `src/**/*.ts`',
           },
+          endColumn: 75,
+          line: 3,
           messageId: 'inconsistentBehavior',
           suggestions: [
             {
@@ -250,15 +262,21 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ clean: 'del /q dist', open: 'open http://localhost' }),
       errors: [
         {
+          column: 15,
           data: { command: 'del', platforms: 'macOS and Linux', suggestion: DEL_SUGGESTION },
+          endColumn: 18,
+          line: 3,
           messageId: 'unsupportedCommand',
         },
         {
+          column: 14,
           data: {
             command: 'open',
             platforms: 'Linux and Windows',
             suggestion: DEFAULT_SUGGESTION,
           },
+          endColumn: 18,
+          line: 4,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -268,11 +286,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ open: 'open http://localhost' }, { os: ['darwin'] }),
       errors: [
         {
+          column: 14,
           data: {
             command: 'open',
             platforms: 'Linux and Windows',
             suggestion: DEFAULT_SUGGESTION,
           },
+          endColumn: 18,
+          line: 6,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -282,7 +303,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'open http://localhost' }, { os: ['darwin', 'win32'] }),
       errors: [
         {
+          column: 21,
           data: { command: 'open', platforms: 'Windows', suggestion: DEFAULT_SUGGESTION },
+          endColumn: 25,
+          line: 7,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -292,7 +316,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ preinstall: 'open http://localhost' }, { os: ['!win32'] }),
       errors: [
         {
+          column: 20,
           data: { command: 'open', platforms: 'Linux', suggestion: DEFAULT_SUGGESTION },
+          endColumn: 24,
+          line: 6,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -302,7 +329,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'open http://localhost' }, { os: ['darwin'] }),
       errors: [
         {
+          column: 21,
           data: { command: 'open', platforms: 'Windows', suggestion: DEFAULT_SUGGESTION },
+          endColumn: 25,
+          line: 6,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -316,11 +346,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 21,
           data: {
             command: 'open',
             platforms: 'Linux and Windows',
             suggestion: DEFAULT_SUGGESTION,
           },
+          endColumn: 25,
+          line: 7,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -330,11 +363,17 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ 'clean:darwin:linux': 'del dist', 'clean:win32': 'rm -rf dist' }),
       errors: [
         {
+          column: 28,
           data: { command: 'del', platforms: 'macOS and Linux', suggestion: DEL_SUGGESTION },
+          endColumn: 31,
+          line: 3,
           messageId: 'unsupportedCommand',
         },
         {
+          column: 21,
           data: { command: 'rm', platforms: 'Windows', suggestion: RM_SUGGESTION },
+          endColumn: 23,
+          line: 4,
           messageId: 'unsupportedCommand',
           suggestions: [
             {
@@ -354,7 +393,9 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'rm -rf dist', 'clean:dist': 'rm -rf dist' }),
       errors: [
         {
+          column: 15,
           data: { command: 'rm', platforms: 'Windows', suggestion: RM_SUGGESTION },
+          endColumn: 17,
           line: 3,
           messageId: 'unsupportedCommand',
           suggestions: [
@@ -373,11 +414,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'NODE_ENV=production tsc' }, { packageManager: 'yarn@1.22.22' }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 34,
+          line: 4,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -400,7 +444,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 42,
           data: { command: 'rm', platforms: 'Windows', suggestion: RM_SUGGESTION },
+          endColumn: 44,
+          line: 4,
           messageId: 'unsupportedCommand',
           suggestions: [
             {
@@ -423,7 +470,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 42,
           data: { command: 'rm', platforms: 'Windows', suggestion: RM_SUGGESTION },
+          endColumn: 44,
+          line: 9,
           messageId: 'unsupportedCommand',
           suggestions: [
             {
@@ -443,11 +493,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'if true; then tsc; fi' }, { packageManager: 'yarn@4.5.0' }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'macOS, Linux, and Windows',
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The shell `if` statement',
           },
+          endColumn: 17,
+          line: 4,
           messageId: 'unsupportedSyntax',
         },
       ],
@@ -457,11 +510,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'NODE_ENV=production tsc' }, { packageManager: 'yarn@4.5.0' }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 34,
+          line: 4,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -485,11 +541,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 21,
           data: {
             platforms: 'Windows with aube, npm, pnpm, pnpm v10, upm, and Yarn v1',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 40,
+          line: 4,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -509,11 +568,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'NODE_ENV=production node setup.js' }),
       errors: [
         {
+          column: 21,
           data: {
             platforms: 'Windows with aube, npm, pnpm, pnpm v10, upm, and Yarn v1',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 40,
+          line: 3,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -531,12 +593,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ clean: 'del dist' }, { devDependencies: { 'del-cli': '^6.0.0' } }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows',
             reason: "cmd.exe's builtin `del` takes precedence over del-cli's `del` binary",
             suggestion: 'Use `del-cli` instead.',
             syntax: '`del`',
           },
+          endColumn: 18,
+          line: 6,
           messageId: 'inconsistentBehavior',
           suggestions: [
             {
@@ -586,11 +651,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'open http://localhost' }, { os: true }),
       errors: [
         {
+          column: 21,
           data: {
             command: 'open',
             platforms: 'Linux and Windows',
             suggestion: DEFAULT_SUGGESTION,
           },
+          endColumn: 25,
+          line: 4,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -600,7 +668,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'open http://localhost' }, { os: ['!win32', '!darwin', 1] }),
       errors: [
         {
+          column: 21,
           data: { command: 'open', platforms: 'Linux', suggestion: DEFAULT_SUGGESTION },
+          endColumn: 25,
+          line: 8,
           messageId: 'unsupportedCommand',
         },
       ],
@@ -613,12 +684,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 31,
           data: {
             platforms: 'Windows',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 36,
+          line: 4,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -628,12 +702,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'cross-env CACHE=$HOME/.cache tsc' }),
       errors: [
         {
+          column: 31,
           data: {
             platforms: 'Windows with pnpm',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 36,
+          line: 3,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -647,12 +724,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 31,
           data: {
             platforms: 'Windows',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 36,
+          line: 9,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -665,12 +745,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 31,
           data: {
             platforms: 'Windows',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 36,
+          line: 4,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -680,12 +763,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ prepare: 'cross-env CACHE=$HOME/.cache tsc' }, { os: ['win32'] }),
       errors: [
         {
+          column: 33,
           data: {
             platforms: 'Windows with aube, pnpm, upm, and Yarn v1',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 38,
+          line: 6,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -698,12 +784,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 21,
           data: {
             platforms: 'Windows with aube, npm, pnpm, pnpm v10, and upm',
             suggestion:
               'cmd.exe treats `/` as an option prefix; run files with `node`, and binaries by their name instead.',
             syntax: 'Running a command by its path (`./node_modules/.bin/patch-package`)',
           },
+          endColumn: 54,
+          line: 4,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -725,7 +814,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'rm -rf dist' }, { os: ['any'] }),
       errors: [
         {
+          column: 21,
           data: { command: 'rm', platforms: 'Windows', suggestion: RM_SUGGESTION },
+          endColumn: 23,
+          line: 6,
           messageId: 'unsupportedCommand',
           suggestions: [
             {
@@ -742,11 +834,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ postinstall: 'NODE_ENV=production node setup.js' }),
       errors: [
         {
+          column: 21,
           data: {
             platforms: 'Windows with aube, npm, pnpm, pnpm v10, upm, and Yarn v1',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 40,
+          line: 3,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -764,11 +859,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'NODE_ENV=production tsc' }, { packageManager: 'npm@11.0.0' }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 34,
+          line: 4,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -789,12 +887,15 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'cross-env CACHE=$HOME/.cache tsc' }),
       errors: [
         {
+          column: 31,
           data: {
             platforms: 'Windows',
             reason: "Windows doesn't set it, so `cross-env` replaces it with an empty string",
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The variable `$HOME`',
           },
+          endColumn: 36,
+          line: 3,
           messageId: 'inconsistentBehavior',
         },
       ],
@@ -805,11 +906,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       code: packageJson({ build: 'NODE_ENV=production tsc' }),
       errors: [
         {
+          column: 15,
           data: {
             platforms: 'Windows with Yarn v1',
             suggestion: CROSS_ENV_SUGGESTION,
             syntax: 'The inline environment variable assignment `NODE_ENV=production`',
           },
+          endColumn: 34,
+          line: 3,
           messageId: 'unsupportedSyntax',
           suggestions: [
             {
@@ -831,11 +935,14 @@ ruleTester.run('no-nonportable-scripts', rule, {
       ),
       errors: [
         {
+          column: 21,
           data: {
             platforms: 'macOS and Linux with Yarn',
             suggestion: 'Use a Node.js script instead.',
             syntax: 'The shell `if` statement',
           },
+          endColumn: 23,
+          line: 7,
           messageId: 'unsupportedSyntax',
         },
       ],
@@ -867,6 +974,10 @@ ruleTester.run('no-nonportable-scripts', rule, {
     packageJson(
       { build: 'cross-env CACHE=$HOME/.cache tsc' },
       { devEngines: { packageManager: { name: 'pnpm', version: '^10.0.0' } } },
+    ),
+    packageJson(
+      { build: 'cross-env CACHE=$HOME/.cache tsc' },
+      { devEngines: { packageManager: { name: 'pnpm', version: '<11.0.0' } } },
     ),
     packageJson({ prepare: 'cross-env CACHE=$HOME/.cache tsc' }, { private: true }),
     // Unknown package managers run the scripts like npm
