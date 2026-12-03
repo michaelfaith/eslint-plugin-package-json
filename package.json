@@ -127,7 +127,7 @@
       "optional": true
     }
   },
-  "packageManager": "pnpm@12.24.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": "^22.22.2 || >=24.15.0"
   }
