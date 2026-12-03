@@ -10,6 +10,7 @@ import consistentPropertyAliases from './rules/consistent-property-aliases.ts';
 import exportsSubpathsStyle from './rules/exports-subpaths-style.ts';
 import noEmptyFields from './rules/no-empty-fields.ts';
 import noLocalDependencies from './rules/no-local-dependencies.ts';
+import noNonportableScripts from './rules/no-nonportable-scripts.ts';
 import noRedundantFiles from './rules/no-redundant-files.ts';
 import noRedundantPublishConfig from './rules/no-redundant-publishConfig.ts';
 import orderProperties from './rules/order-properties.ts';
@@ -42,6 +43,7 @@ const rules: Record<string, PackageJsonRuleModule> = {
   'exports-subpaths-style': exportsSubpathsStyle,
   'no-empty-fields': noEmptyFields,
   'no-local-dependencies': noLocalDependencies,
+  'no-nonportable-scripts': noNonportableScripts,
   'no-redundant-files': noRedundantFiles,
   'no-redundant-publishConfig': noRedundantPublishConfig,
   'order-properties': orderProperties,

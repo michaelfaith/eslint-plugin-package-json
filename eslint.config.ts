@@ -114,6 +114,7 @@ const config: ConfigObject[] = defineConfig(
     },
     rules: {
       'node-dependencies/no-deprecated': ['error', { devDependencies: true }],
+      'package-json/no-nonportable-scripts': 'error',
     },
   },
   {

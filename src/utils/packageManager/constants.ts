@@ -10,7 +10,8 @@ export interface DetectResult {
   name: AgentName;
 
   /**
-   * Specific version of the agent, read from `packageManager` field in package.json.
+   * Version or version range of the agent, read from the `packageManager` or
+   * `devEngines.packageManager` field in package.json, or from the user agent.
    */
   version?: string;
 }

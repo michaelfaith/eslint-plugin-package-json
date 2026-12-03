@@ -4,7 +4,8 @@ import process from 'node:process';
 
 import { type AgentName, AGENTS, type DetectResult, LOCK_FILES } from './constants.ts';
 
-let packageManagerCache: DetectResult | undefined;
+/** Detected package managers (or `null` if none) by the directory that the lookup starts in */
+const packageManagerCache = new Map<string, DetectResult | null>();
 
 const userAgentRegex = /^(.+?)\/(\S+)?/;
 
@@ -23,11 +24,6 @@ function getPackageManagerFromUserAgent(): DetectResult | null {
   return null;
 }
 
-function setPackageManagerCache(result: DetectResult) {
-  packageManagerCache = result;
-  return packageManagerCache;
-}
-
 function* lookup(cwd: string = process.cwd()): Generator<string> {
   let directory = path.resolve(cwd);
   const { root } = path.parse(directory);
@@ -44,15 +40,22 @@ function parsePackageJson(filepath: string): DetectResult | null {
 }
 
 /**
- * Detects the package manager used in the project.
+ * Detects the package manager used in the project. The result is cached for each `cwd`.
+ * @param cwd The directory to start looking from, e.g. ESLint's `cwd`
  * @returns The detected package manager or `null` if not found.
  */
-export function detectPackageManager(): DetectResult | null {
-  if (packageManagerCache) {
-    return packageManagerCache;
+export function detectPackageManager(cwd: string = process.cwd()): DetectResult | null {
+  const cached = packageManagerCache.get(cwd);
+  if (cached !== undefined) {
+    return cached;
   }
 
-  const cwd = process.cwd();
+  const result = findPackageManager(cwd);
+  packageManagerCache.set(cwd, result);
+  return result;
+}
+
+function findPackageManager(cwd: string): DetectResult | null {
   const strategies = ['lockfile', 'packageManager-field', 'user-agent'];
 
   for (const directory of lookup(cwd)) {
@@ -62,7 +65,7 @@ export function detectPackageManager(): DetectResult | null {
           // Rush monorepos wrap pnpm with `rush-pnpm`; detect them before
           // falling back to the regular lock file lookup.
           if (fs.existsSync(path.join(directory, 'rush.json'))) {
-            return setPackageManagerCache({ name: 'pnpm' });
+            return { name: 'pnpm' };
           }
           // Look up for lock files
           // eslint-disable-next-line unicorn/prefer-object-iterable-methods
@@ -70,7 +73,7 @@ export function detectPackageManager(): DetectResult | null {
             if (fs.existsSync(path.join(directory, lock))) {
               const name = LOCK_FILES[lock];
               const result = parsePackageJson(path.join(directory, 'package.json'));
-              return setPackageManagerCache(result ?? { name });
+              return result ?? { name };
             }
           }
           break;
@@ -79,14 +82,14 @@ export function detectPackageManager(): DetectResult | null {
           // Look up for package.json
           const result = parsePackageJson(path.join(directory, 'package.json'));
           if (result) {
-            return setPackageManagerCache(result);
+            return result;
           }
           break;
         }
         case 'user-agent': {
           const result = getPackageManagerFromUserAgent();
           if (result) {
-            return setPackageManagerCache(result);
+            return result;
           }
           break;
         }
@@ -102,18 +105,25 @@ interface PackageJson {
   devEngines?: { packageManager?: { name?: string; version?: string } };
 }
 
-function getNameAndVersion(pkg: PackageJson) {
-  const normalizeVersion = (version: string | undefined) =>
-    version?.match(/\d+(?:\.\d+){0,2}/)?.[0] ?? version;
+/**
+ * Gets the package manager that a package.json declares in `packageManager`, or else in
+ * `devEngines.packageManager`.
+ * @param pkg The package.json's contents
+ * @returns The name and the version, or `undefined` if neither field declares one. A version
+ * range is kept as is, since e.g. `>=10` also allows versions after 10.
+ */
+export function getNameAndVersion(
+  pkg: PackageJson,
+): { name: string; version: string | undefined } | undefined {
   if (typeof pkg.packageManager === 'string') {
+    // e.g. `pnpm@10.0.0+sha512.abc`, without the hash
     const [name, version] = pkg.packageManager.replace(/^\^/, '').split('@', 2);
-    return { name, version: normalizeVersion(version) };
+    return { name, version: version ? version.split('+', 1)[0] : undefined };
   }
-  return typeof pkg.devEngines?.packageManager?.name === 'string'
-    ? {
-        name: pkg.devEngines.packageManager.name,
-        version: normalizeVersion(pkg.devEngines.packageManager.version),
-      }
+
+  const { name, version } = pkg.devEngines?.packageManager ?? {};
+  return typeof name === 'string'
+    ? { name, version: typeof version === 'string' ? version : undefined }
     : undefined;
 }
 

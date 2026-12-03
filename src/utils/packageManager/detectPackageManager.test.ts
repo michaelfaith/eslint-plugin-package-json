@@ -118,6 +118,49 @@ describe('detectPackageManager', () => {
     expect(detectPackageManager()).toEqual({ name: 'bun', version: '1.2.3' });
   });
 
+  it('keeps devEngines.packageManager version ranges as they are', async () => {
+    const cwd = path.resolve('/workspace/project');
+    const packageJsonPath = path.join(cwd, 'package.json');
+
+    cwdMock.mockReturnValue(cwd);
+    existsSyncMock.mockImplementation((filepath: string) => filepath === packageJsonPath);
+    readFileSyncMock.mockImplementation((filepath: string) => {
+      if (filepath === packageJsonPath) {
+        return JSON.stringify({
+          devEngines: { packageManager: { name: 'pnpm', version: '>=10' } },
+        });
+      }
+
+      throw new Error(`Unexpected file: ${filepath}`);
+    });
+
+    const { detectPackageManager } = await importDetectPackageManager();
+
+    expect(detectPackageManager()).toEqual({ name: 'pnpm', version: '>=10' });
+  });
+
+  it.each([
+    ['packageManager', { packageManager: 'pnpm' }],
+    ['devEngines.packageManager', { devEngines: { packageManager: { name: 'pnpm' } } }],
+  ])('detects %s values without a version', async (_field, packageJson) => {
+    const cwd = path.resolve('/workspace/project');
+    const packageJsonPath = path.join(cwd, 'package.json');
+
+    cwdMock.mockReturnValue(cwd);
+    existsSyncMock.mockImplementation((filepath: string) => filepath === packageJsonPath);
+    readFileSyncMock.mockImplementation((filepath: string) => {
+      if (filepath === packageJsonPath) {
+        return JSON.stringify(packageJson);
+      }
+
+      throw new Error(`Unexpected file: ${filepath}`);
+    });
+
+    const { detectPackageManager } = await importDetectPackageManager();
+
+    expect(detectPackageManager()).toStrictEqual({ name: 'pnpm', version: undefined });
+  });
+
   it('detects packageManager field values from package.json with sha hash version', async () => {
     const cwd = path.resolve('/workspace/project');
     const packageJsonPath = path.join(cwd, 'package.json');
@@ -267,5 +310,42 @@ describe('detectPackageManager', () => {
     expect(firstResult).toEqual({ name: 'npm', version: '10.2.0' });
     expect(secondResult).toEqual(firstResult);
     expect(readFileSyncMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('detects and caches the package manager for each directory separately', async () => {
+    const first = path.resolve('/workspace/first');
+    const second = path.resolve('/workspace/second');
+
+    existsSyncMock.mockImplementation(
+      (filepath: string) =>
+        filepath === path.join(first, 'pnpm-lock.yaml') ||
+        filepath === path.join(second, 'yarn.lock'),
+    );
+
+    const { detectPackageManager } = await importDetectPackageManager();
+
+    expect(detectPackageManager(first)).toEqual({ name: 'pnpm' });
+    expect(detectPackageManager(second)).toEqual({ name: 'yarn' });
+
+    existsSyncMock.mockReturnValue(false);
+
+    expect(detectPackageManager(first)).toEqual({ name: 'pnpm' });
+    expect(detectPackageManager(second)).toEqual({ name: 'yarn' });
+  });
+
+  it('caches not finding a package manager', async () => {
+    const cwd = path.resolve('/workspace/project');
+
+    cwdMock.mockReturnValue(cwd);
+
+    const { detectPackageManager } = await importDetectPackageManager();
+
+    expect(detectPackageManager()).toBeNull();
+
+    existsSyncMock.mockImplementation(
+      (filepath: string) => filepath === path.join(cwd, 'pnpm-lock.yaml'),
+    );
+
+    expect(detectPackageManager()).toBeNull();
   });
 });
