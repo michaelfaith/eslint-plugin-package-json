@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.14.1...v1.15.0) (2026-12-03)
+
+
+### 🚀 Features
+
+* add `no-nonportable-scripts` rule ([#2558](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2558)) ([23ccb62](https://github.com/michaelfaith/eslint-plugin-package-json/commit/23ccb6289985fc9b18c809d0f32cba7c0189daf9))
+
 ## [1.14.1](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.14.0...v1.14.1) (2026-11-30)
 
 
