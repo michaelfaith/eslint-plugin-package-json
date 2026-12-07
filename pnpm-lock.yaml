@@ -208,7 +208,7 @@ importers:
         version: 0.4.4(@types/estree@1.0.11)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-json-compat-utils:
         specifier: ^0.2.3
-        version: 0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
+        version: 0.2.3(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
       jsonc-eslint-parser:
         specifier: ^3.1.0
         version: 3.3.2
@@ -250,8 +250,8 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       '@eslint/json':
-        specifier: 2.1.1
-        version: 2.1.1
+        specifier: 2.1.2
+        version: 2.1.2
       '@eslint/markdown':
         specifier: 9.0.0
         version: 9.0.0(supports-color@10.2.2)
@@ -293,13 +293,13 @@ importers:
         version: 65.7.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)
       eslint-plugin-jsonc:
         specifier: 3.4.2
-        version: 3.4.2(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
+        version: 3.4.2(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-n:
         specifier: 18.6.0
         version: 18.6.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-node-dependencies:
         specifier: 2.4.0
-        version: 2.4.0(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
+        version: 2.4.0(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.0.2)
@@ -786,8 +786,8 @@ packages:
       eslint:
         optional: true
 
-  '@eslint/json@2.1.1':
-    resolution: {integrity: sha512-ffVzPZALaJzxuo46ggBtJ9c8YBWKLMh/R35aFBHk/dRobmFNortJlHJfBWbHGuydoFeVZbvPy0PLX2wvCI9T9w==}
+  '@eslint/json@2.1.2':
+    resolution: {integrity: sha512-PwlV4KEEAD+Yni9wBIFb7/Pv/Hl0QoncfgkrDV5QixenlOFSzuNA9OCq4TXwbQxaII6ouMWSdAxvpvA/frW7OA==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/markdown@9.0.0':
@@ -4875,7 +4875,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
 
-  '@eslint/json@2.1.1':
+  '@eslint/json@2.1.2':
     dependencies:
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
@@ -6274,13 +6274,13 @@ snapshots:
     optionalDependencies:
       '@types/estree': 1.0.11
 
-  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2):
+  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2):
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.2
     optionalDependencies:
-      '@eslint/json': 2.1.1
+      '@eslint/json': 2.1.2
 
   eslint-plugin-es-x@7.8.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
@@ -6320,7 +6320,7 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  eslint-plugin-jsonc@3.4.2(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-jsonc@3.4.2(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))
       '@eslint/core': 1.2.1
@@ -6328,7 +6328,7 @@ snapshots:
       '@ota-meshi/ast-token-store': 0.3.0
       diff-sequences: 29.6.3
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
-      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
+      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
       jsonc-eslint-parser: 3.3.2
       natural-compare: 1.4.0
       synckit: 0.11.13
@@ -6350,10 +6350,10 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  eslint-plugin-node-dependencies@2.4.0(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
+  eslint-plugin-node-dependencies@2.4.0(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2)):
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
-      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.1)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
+      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
       jsonc-eslint-parser: 3.3.2
       npm-package-arg: 13.0.2
       package-json: 10.0.1
