@@ -3,6 +3,8 @@ description: Report a bug trying to run the code
 
 title: '🐛 Bug: <short description of the bug>'
 
+type: 'Bug'
+
 labels:
   - 'status: in discussion'
   - 'type: bug'
