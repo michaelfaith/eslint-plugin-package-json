@@ -3,6 +3,8 @@ description: Request that a new feature be added or an existing feature improved
 
 title: '🚀 Feature: <short description of the feature>'
 
+type: 'Feature'
+
 labels:
   - 'status: in discussion'
   - 'type: feature'
