@@ -5,7 +5,7 @@ const config: KnipConfig = {
   ignoreDependencies: ['@eslint/json'],
   ignoreExportsUsedInFile: { interface: true, type: true },
   ignoreUnresolved: ['^~/'],
-  project: ['src/**/*.ts'],
+  project: ['src/**/*.ts!', '!src/tests/rules/ruleTester.ts!'],
 };
 
 export default config;
