@@ -5,6 +5,7 @@ import {
 } from '../utils/createSimpleRequirePropertyRule.ts';
 import { getGitAuthor } from '../utils/git/getGitAuthor.ts';
 
+/** @internal */
 export const propertyConfig: [name: string, options?: CreateRequirePropertyRuleOptions][] = [
   [
     'author',

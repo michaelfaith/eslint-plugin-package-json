@@ -4,6 +4,7 @@ import { isValidRange } from 'verkit';
 import { createRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
+/** @internal */
 export const DEPENDENCY_TYPES = [
   'dependencies',
   'devDependencies',
