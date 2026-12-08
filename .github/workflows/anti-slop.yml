@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - uses: peakoss/anti-slop@v0.3.0
+      - uses: peakoss/anti-slop@v0.4.0
         with:
           blocked-paths: ''
           blocked-terms: SASSAFRAS
