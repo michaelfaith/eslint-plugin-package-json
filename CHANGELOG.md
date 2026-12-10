@@ -1,5 +1,47 @@
 # Changelog
 
+## [1.0.0-beta.7](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.0.0-beta.6...v1.0.0-beta.7) (2026-12-10)
+
+
+### 🚀 Features
+
+* add `consistent-package-manager-declaration` rule ([#2356](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2356)) ([968fc5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/968fc5f21ac8b121b18b9acd842e54853b9404aa))
+* add `consistent-property-aliases` rule ([#2342](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2342)) ([2615a5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2615a5f8103191c030ae94a1e1562e042312bf79))
+* add `no-nonportable-scripts` rule ([#2558](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2558)) ([23ccb62](https://github.com/michaelfaith/eslint-plugin-package-json/commit/23ccb6289985fc9b18c809d0f32cba7c0189daf9))
+* add `prefer-rolling-workspace-spec` rule ([#2095](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2095)) ([160b4d3](https://github.com/michaelfaith/eslint-plugin-package-json/commit/160b4d3f880444da732f23803119d65d531f5c5b))
+* add `prefer-scoped-name` rule ([#2415](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2415)) ([304ba67](https://github.com/michaelfaith/eslint-plugin-package-json/commit/304ba67cdd13f0e1413419fbdfff263353e0d737)), closes [#1875](https://github.com/michaelfaith/eslint-plugin-package-json/issues/1875)
+* add `require-override-restrictions` rule ([#2411](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2411)) ([27da213](https://github.com/michaelfaith/eslint-plugin-package-json/commit/27da21344bda4cfbfb892d7251fdc24acab56236)), closes [#1702](https://github.com/michaelfaith/eslint-plugin-package-json/issues/1702)
+* add `require-package-json-export` rule ([#2232](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2232)) ([6dd9c0a](https://github.com/michaelfaith/eslint-plugin-package-json/commit/6dd9c0a86ad485a3d0b477d3195441f94ca1a20d))
+* add `restrict-dist-tags` rule ([#2189](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2189)) ([f4df744](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f4df7449cdd1d7d96825085368b864a230fb660e))
+* **restrict-dependency-ranges:** add `<`, `<=`, `>`, `>=` as possible `rangeTypes` ([#2054](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2054)) ([558f31e](https://github.com/michaelfaith/eslint-plugin-package-json/commit/558f31e0c179145dd7467bc25e4cda50c17866af))
+* **scripts-name-casing:** add options for ignoring scripts ([#2073](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2073)) ([5ec1ee7](https://github.com/michaelfaith/eslint-plugin-package-json/commit/5ec1ee752c7dd2c9a3f2f0b8afdff9290b1d1745))
+* **sort-collections:** sort objects inside arrays with `<key>.*` ([#2383](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2383)) ([013a92c](https://github.com/michaelfaith/eslint-plugin-package-json/commit/013a92c90015481f59edd8e7d884b83f37b5c175))
+
+
+### 🩹 Bug Fixes
+
+* do not rewrite null exports in `exports-subpaths-style` ([#2178](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2178)) ([fad7f58](https://github.com/michaelfaith/eslint-plugin-package-json/commit/fad7f58123e82e9ccecad0ccb8db3466defa9aff))
+* don't bundle estree types ([#2035](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2035)) ([36adeb2](https://github.com/michaelfaith/eslint-plugin-package-json/commit/36adeb29a3869708f493a1a197162844059adfd5))
+* export `package.json` ([#2211](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2211)) ([d9feb05](https://github.com/michaelfaith/eslint-plugin-package-json/commit/d9feb05b1ee872e123c0e9eef0acb351de4c3934))
+* make `@types/estree` regular dependency ([#2038](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2038)) ([da110cd](https://github.com/michaelfaith/eslint-plugin-package-json/commit/da110cd629400c9fa4bc7bdfdcd01c33f8930e41))
+* **no-local-dependencies:** exempt `bundle(d)Dependencies` from check ([#2051](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2051)) ([8b91beb](https://github.com/michaelfaith/eslint-plugin-package-json/commit/8b91beb397ce340f3d31488af65b93afa6774fba))
+* **order-properties:** only report on the first mis-ordered property ([#2263](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2263)) ([22ada3f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/22ada3fc29e48c9d6f910a9e3242a6ef2da1b67b))
+* **order-properties:** sort `bundleDependencies` and `license` aliases properly ([#2342](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2342)) ([2615a5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2615a5f8103191c030ae94a1e1562e042312bf79))
+* **require-bundleDependencies:** allow the `bundledDependencies` alias to satisfy the rule ([#2342](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2342)) ([2615a5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2615a5f8103191c030ae94a1e1562e042312bf79))
+* **require-license:** allow the `licence` alias to satisfy the rule ([#2342](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2342)) ([2615a5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2615a5f8103191c030ae94a1e1562e042312bf79))
+* **scripts-name-casing:** support "hidden" scripts and `pnpm:devPreinstall` ([#2066](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2066)) ([c6173e4](https://github.com/michaelfaith/eslint-plugin-package-json/commit/c6173e45a3bd22178a8cfe2bbd8eae683c77466d))
+* **specify-peers-locally:** allow `dependencies` to satisfy local install if peer is optional ([#2427](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2427)) ([99f9b53](https://github.com/michaelfaith/eslint-plugin-package-json/commit/99f9b532d1fd571a523af0304d1c23aacb7661d5))
+* **unique-dependencies:** allow optional peers with a dependencies fallback ([#2426](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2426)) ([68c2168](https://github.com/michaelfaith/eslint-plugin-package-json/commit/68c2168de32a0843b611d7e0a681f713501368f6))
+* **valid-dependencies:** improve package manager detection ([#2070](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2070)) ([7b486a8](https://github.com/michaelfaith/eslint-plugin-package-json/commit/7b486a8ac60a4a117cb6b307f053e239163cdb50))
+* **valid-dependencies:** package manager detection should support ranges ([#2092](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2092)) ([424e4eb](https://github.com/michaelfaith/eslint-plugin-package-json/commit/424e4eb24281b61aa59c67498082f96906604a43))
+* **valid-dependencies:** support pnpm's named registries ([#2060](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2060)) ([f85e0f6](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f85e0f685384fb2ff7ecd782773ff6b7887c1aff))
+* **valid-license:** also validate the `licence` alias ([#2342](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2342)) ([2615a5f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2615a5f8103191c030ae94a1e1562e042312bf79))
+
+
+### 🏁 Performance Improvements
+
+* replace `semver` with `verkit` ([#2542](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2542)) ([d36e1e4](https://github.com/michaelfaith/eslint-plugin-package-json/commit/d36e1e4d0865abd061677b52db7a9af7fc7371cc))
+
 ## [1.15.0](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.14.1...v1.15.0) (2026-12-03)
 
 
