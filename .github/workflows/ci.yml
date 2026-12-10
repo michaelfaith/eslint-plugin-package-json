@@ -129,8 +129,9 @@ jobs:
       contents: read
     steps:
       - uses: $/.github/actions/setup
+      - run: pnpm build
       - run: pnpm knip
-      - run: pnpm knip --production
+      - run: pnpm knip:strict
 
   lint:
     name: Lint

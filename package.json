@@ -47,6 +47,7 @@
     "build": "tsdown",
     "docs:generate": "pnpm build --no-dts && eslint-doc-generator --ignore-config recommended-publishable",
     "format": "oxfmt",
+    "knip:strict": "knip --strict --config knip.strict.config.ts",
     "lint": "eslint . --max-warnings 0",
     "prepare": "simple-git-hooks",
     "site:build": "astro build",
