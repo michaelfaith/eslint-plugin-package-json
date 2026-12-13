@@ -340,8 +340,8 @@ importers:
         specifier: 0.4.1
         version: 0.4.1(@astrojs/starlight@0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2))
       starlight-links-validator:
-        specifier: 0.27.1
-        version: 0.27.1(@astrojs/starlight@0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2)
+        specifier: 0.27.2
+        version: 0.27.2(@astrojs/starlight@0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2)
       tsdown:
         specifier: 0.23.9
         version: 0.23.9(@arethetypeswrong/core@0.18.5)(@typescript/typescript6@6.0.2)(@volar/typescript@2.4.31(@typescript/typescript6@6.0.2))(oxc-resolver@11.25.0)
@@ -3875,8 +3875,8 @@ packages:
     peerDependencies:
       '@astrojs/starlight': '>=0.39.0'
 
-  starlight-links-validator@0.27.1:
-    resolution: {integrity: sha512-NMAEEjVR50oyeJNiQyUwfH2D0Zlp12W1n2XFilMprVW2GnUuBMBW7savItDo8zlBOZ0qHOJJ71Hm7u6TETymmA==}
+  starlight-links-validator@0.27.2:
+    resolution: {integrity: sha512-GgypMPmVcKfwIKKgOQXaCFWxOxF06uAaSSGLDjz8ymSue7Q3uLfg8qTvcqZKL0fmL04muoe2No3sZDvytETjrg==}
     peerDependencies:
       '@astrojs/starlight': '>=0.42.0'
       astro: '>=7.2.10'
@@ -8178,7 +8178,7 @@ snapshots:
       '@astrojs/starlight': 0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2)
       github-slugger: 2.0.0
 
-  starlight-links-validator@0.27.1(@astrojs/starlight@0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2):
+  starlight-links-validator@0.27.2(@astrojs/starlight@0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2))(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2):
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/starlight': 0.43.2(@typescript/typescript6@6.0.2)(astro@7.4.14(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(supports-color@10.2.2)
