@@ -86,7 +86,7 @@
     "@eslint/js": "10.0.1",
     "@eslint/json": "2.1.2",
     "@eslint/markdown": "9.0.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
