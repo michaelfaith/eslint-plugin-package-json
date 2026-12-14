@@ -7,7 +7,7 @@ description: 'Disallows unnecessary properties in private packages.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule disallows unnecessary properties in private packages that are never published to npm.
 
@@ -26,8 +26,8 @@ For non-empty values, the rule provides a suggestion that can be applied in your
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -55,8 +55,8 @@ For non-empty values, the rule provides a suggestion that can be applied in your
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -72,8 +72,8 @@ For non-empty values, the rule provides a suggestion that can be applied in your
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

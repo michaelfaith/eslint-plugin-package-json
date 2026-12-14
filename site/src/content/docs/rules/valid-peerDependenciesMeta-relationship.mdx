@@ -9,7 +9,7 @@ description: "Enforces that any dependencies declared in `peerDependenciesMeta` 
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that every dependency declared inside `peerDependenciesMeta` is also declared in `peerDependencies`.
 
@@ -18,8 +18,8 @@ So entries that do not correspond to an existing `peerDependencies` entry are re
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -31,8 +31,8 @@ So entries that do not correspond to an existing `peerDependencies` entry are re
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -55,8 +55,8 @@ So entries that do not correspond to an existing `peerDependencies` entry are re
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

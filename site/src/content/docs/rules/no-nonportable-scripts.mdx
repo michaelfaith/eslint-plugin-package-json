@@ -7,7 +7,8 @@ description: "Reports individual `scripts` that likely won't work on all platfor
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 Package managers run `scripts` with `sh` on macOS and Linux, but with cmd.exe on Windows, so a script that works on your machine may fail on someone else's.
 This rule uses [`package-json-scripts-portability`](https://npmx.dev/package-json-scripts-portability) to find scripts that likely don't work on all platforms.
@@ -40,8 +41,8 @@ If you encounter a common pattern of false positives, please file a [Bug Report]
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -54,8 +55,8 @@ If you encounter a common pattern of false positives, please file a [Bug Report]
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -68,8 +69,8 @@ If you encounter a common pattern of false positives, please file a [Bug Report]
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

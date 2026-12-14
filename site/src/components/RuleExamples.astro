@@ -1,0 +1,12 @@
+---
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+---
+
+<Tabs>
+  <TabItem icon="close" label="Incorrect">
+    <slot name="incorrect" />
+  </TabItem>
+  <TabItem icon="approve-check" label="Correct">
+    <slot name="correct" />
+  </TabItem>
+</Tabs>

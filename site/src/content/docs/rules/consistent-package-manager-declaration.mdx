@@ -7,7 +7,8 @@ description: 'Enforce that the package manager is declared in either `packageMan
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces where a package's package manager is declared: in the top-level `packageManager` field, or in `devEngines.packageManager`.
 
@@ -56,8 +57,8 @@ Using one form consistently makes it clear which one tools should read.
 
 ### With Default Options (prefer: "devEngines")
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -77,8 +78,8 @@ Using one form consistently makes it clear which one tools should read.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -91,13 +92,13 @@ Using one form consistently makes it clear which one tools should read.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ### With prefer: "packageManager"
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -122,8 +123,8 @@ Using one form consistently makes it clear which one tools should read.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -143,8 +144,8 @@ Using one form consistently makes it clear which one tools should read.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

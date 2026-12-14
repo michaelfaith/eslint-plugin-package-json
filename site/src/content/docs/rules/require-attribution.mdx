@@ -9,7 +9,7 @@ description: 'Ensures that proper attribution is included, requiring that either
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule ensures that proper attribution is included in a package, requiring that either `author` or `contributors` is defined.
 If `contributors` is present, it should include at least one contributor.
@@ -28,8 +28,8 @@ npm supports two ways of defining attribution in a `package.json`:
 
 ### With Default Options (preferContributorsOnly: false)
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -44,8 +44,8 @@ npm supports two ways of defining attribution in a `package.json`:
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -102,13 +102,13 @@ npm supports two ways of defining attribution in a `package.json`:
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ### With preferContributorsOnly: true
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -161,8 +161,8 @@ npm supports two ways of defining attribution in a `package.json`:
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -181,8 +181,8 @@ npm supports two ways of defining attribution in a `package.json`:
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

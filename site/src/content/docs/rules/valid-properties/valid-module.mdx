@@ -7,14 +7,15 @@ description: 'Enforce that the `module` property is valid.'
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule checks that, if present, the `module` property is a non-empty string.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -22,8 +23,8 @@ This rule checks that, if present, the `module` property is a non-empty string.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -31,8 +32,8 @@ This rule checks that, if present, the `module` property is a non-empty string.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

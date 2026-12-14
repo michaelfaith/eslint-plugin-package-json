@@ -7,7 +7,8 @@ description: 'Ensures that if a package specifies `exports` (or `publishConfig.e
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule requires that if a `package.json` includes `exports` (or `publishConfig.exports`) that an explicit `./package.json` export is included.
 
@@ -25,8 +26,8 @@ If the package does not export the `package.json`, it makes it harder for tools 
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -51,8 +52,8 @@ If the package does not export the `package.json`, it makes it harder for tools 
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -75,8 +76,8 @@ If the package does not export the `package.json`, it makes it harder for tools 
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## When Not to Use It
 

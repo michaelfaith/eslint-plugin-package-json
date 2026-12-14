@@ -7,14 +7,14 @@ description: 'Enforce that the `libc` property is valid.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 The rule checks that, if present, the `libc` property is a string or an Array of strings.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -24,8 +24,8 @@ The rule checks that, if present, the `libc` property is a string or an Array of
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -39,8 +39,8 @@ The rule checks that, if present, the `libc` property is a string or an Array of
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

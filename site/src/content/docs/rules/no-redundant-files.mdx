@@ -9,7 +9,7 @@ description: 'Prevents adding unnecessary / redundant files.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule checks that the `files` property doesn't contain any redundant or unnecessary file entries.
 By default, [npm will automatically](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#files) include certain files, based on a number of circumstances.
@@ -29,8 +29,8 @@ It will also check for duplicate entries.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -39,8 +39,8 @@ It will also check for duplicate entries.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -49,8 +49,8 @@ It will also check for duplicate entries.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

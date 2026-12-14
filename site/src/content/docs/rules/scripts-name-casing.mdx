@@ -9,15 +9,15 @@ description: 'Enforce that names for `scripts` are in kebab case (optionally sep
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that the keys of the `scripts` object (representing the commands for each script) should be in [kebab case](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) (e.g. `"my-script"`).
 It also permits kebab case segments separated by colons (e.g. `"test:my-script"`).
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -28,8 +28,8 @@ It also permits kebab case segments separated by colons (e.g. `"test:my-script"`
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -40,8 +40,8 @@ It also permits kebab case segments separated by colons (e.g. `"test:my-script"`
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

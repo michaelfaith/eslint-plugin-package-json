@@ -9,7 +9,7 @@ description: 'Selected collections must be in a consistent order (lexicographica
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that specified collections (e.g. `dependencies`, `scripts`, etc.) are sorted in a consistent order.
 
@@ -28,8 +28,8 @@ This rule therefore aims to keep the configured collections sorted deterministic
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -54,8 +54,8 @@ This rule therefore aims to keep the configured collections sorted deterministic
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -80,8 +80,8 @@ This rule therefore aims to keep the configured collections sorted deterministic
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Scripts Lifecycle Ordering
 
@@ -110,8 +110,8 @@ Missing main script (`install`); group still kept together:
 
 Incorrect vs. correct ordering of a complete lifecycle group:
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -123,8 +123,8 @@ Incorrect vs. correct ordering of a complete lifecycle group:
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -136,8 +136,8 @@ Incorrect vs. correct ordering of a complete lifecycle group:
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

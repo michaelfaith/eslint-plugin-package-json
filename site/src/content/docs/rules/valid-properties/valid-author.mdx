@@ -9,15 +9,15 @@ description: 'Enforce that the `author` property is valid.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule uses [`package-json-validator`](https://github.com/michaelfaith/package-json-validator) to validate the `author` property in `package.json` files against the npm specification.
 The field can be either a string or an object with `name` and optionally `email` or `url` properties.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -73,8 +73,8 @@ The field can be either a string or an object with `name` and optionally `email`
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -128,8 +128,8 @@ The field can be either a string or an object with `name` and optionally `email`
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Fixing
 

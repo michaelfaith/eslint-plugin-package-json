@@ -9,7 +9,7 @@ description: 'Warns when publishConfig.access is used in unscoped packages.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule warns when `publishConfig.access` is used in unscoped packages, as it has no effect.
 
@@ -24,8 +24,8 @@ It will ignore the property for scoped packages (e.g. `@org/name`).
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -51,8 +51,8 @@ It will ignore the property for scoped packages (e.g. `@org/name`).
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -83,8 +83,8 @@ It will ignore the property for scoped packages (e.g. `@org/name`).
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## When Not to Use It
 
