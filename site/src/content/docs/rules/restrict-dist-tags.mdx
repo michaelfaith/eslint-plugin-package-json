@@ -5,7 +5,8 @@ description: 'Restricts dependency dist-tags to an allowed list and selected dep
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule restricts npm dist-tags used in dependency declarations.
 
@@ -27,27 +28,30 @@ Any dist-tags not included in the `allowed` list are reported.
   non-string dependency values.
 </Aside>
 
-<Tabs>
-  <TabItem label="❌ Incorrect">
-    ```json
-    {
-      "dependencies": {
-        "package-a": "stable"
-      }
-    }
-    ```
-  </TabItem>
+<RuleExamples>
+  <div slot="incorrect">
 
-  <TabItem label="✅ Correct">
-    ```json
-    {
-      "dependencies": {
-        "package-a": "latest"
-      }
-    }
-    ```
-  </TabItem>
-</Tabs>
+```json
+{
+  "dependencies": {
+    "package-a": "stable"
+  }
+}
+```
+
+  </div>
+  <div slot="correct">
+
+```json
+{
+  "dependencies": {
+    "package-a": "latest"
+  }
+}
+```
+
+  </div>
+</RuleExamples>
 
 ## Options
 
@@ -129,34 +133,37 @@ export default [
 ];
 ```
 
-<Tabs>
-  <TabItem label="❌ Incorrect">
-    ```json
-    {
-      "dependencies": {
-        "package-a": "canary"
-      },
-      "devDependencies": {
-        "package-b": "alpha"
-      },
-      "peerDependencies": {
-        "package-c": "rc"
-      }
-    }
-    ```
-  </TabItem>
+<RuleExamples>
+  <div slot="incorrect">
 
-  <TabItem label="✅ Correct">
-    ```json
-    {
-      "devDependencies": {
-        "package-a": "canary",
-        "package-b": "rc"
-      }
-    }
-    ```
-  </TabItem>
-</Tabs>
+```json
+{
+  "dependencies": {
+    "package-a": "canary"
+  },
+  "devDependencies": {
+    "package-b": "alpha"
+  },
+  "peerDependencies": {
+    "package-c": "rc"
+  }
+}
+```
+
+  </div>
+  <div slot="correct">
+
+```json
+{
+  "devDependencies": {
+    "package-a": "canary",
+    "package-b": "rc"
+  }
+}
+```
+
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

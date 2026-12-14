@@ -5,7 +5,7 @@ description: 'Requires that dependencies do not use local file paths, which will
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that no `dependencies` are declared with local file paths, since this will likely result in errors when installing from a registry.
 This includes any paths that start with `file:`, `link:`, `./`, or `../`.
@@ -17,8 +17,8 @@ The `bundledDependencies` alias is only consulted when `bundleDependencies` is a
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -30,8 +30,8 @@ The `bundledDependencies` alias is only consulted when `bundleDependencies` is a
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -52,8 +52,8 @@ The `bundledDependencies` alias is only consulted when `bundleDependencies` is a
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

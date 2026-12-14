@@ -9,15 +9,16 @@ description: 'Reports on unnecessary empty arrays and objects.'
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule flags all empty Arrays and objects, as such empty expressions do nothing and are often the result of a mistake.
 It will report both named properties that are empty, as well as nested arrays and objects that are empty.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -31,8 +32,8 @@ It will report both named properties that are empty, as well as nested arrays an
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -43,8 +44,8 @@ It will report both named properties that are empty, as well as nested arrays an
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

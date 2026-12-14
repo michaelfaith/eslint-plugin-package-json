@@ -7,7 +7,8 @@ description: 'Requires the `author` property to be present.'
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule checks for the existence of the `author` property in a `package.json`, and reports a violation if it doesn't exist.
 
@@ -18,8 +19,8 @@ This rule checks for the existence of the `author` property in a `package.json`,
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -28,8 +29,8 @@ This rule checks for the existence of the `author` property in a `package.json`,
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -39,8 +40,8 @@ This rule checks for the existence of the `author` property in a `package.json`,
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 
@@ -65,8 +66,8 @@ This rule checks for the existence of the `author` property in a `package.json`,
 
 ### Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 Example of **incorrect** code for this rule with the `{ "ignorePrivate": false }` option:
 
@@ -88,8 +89,8 @@ Examples of **incorrect** code for this rule with the `{ "ignorePrivate": true }
 {}
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 Example of **correct** code for this rule with the `{ "ignorePrivate": false }` option:
 
@@ -108,8 +109,8 @@ Example of **correct** code for this rule with the `{ "ignorePrivate": true }` o
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Fixing
 

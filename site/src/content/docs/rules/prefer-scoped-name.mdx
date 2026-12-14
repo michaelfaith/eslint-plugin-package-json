@@ -7,7 +7,7 @@ description: 'Enforce that package names use a specific scope or set of scopes.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that package names use a specific scope or one from a set of allowed scopes.
 It is opt-in and does not belong to the recommended configuration.
@@ -33,8 +33,8 @@ export default [
 ];
 ```
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -42,8 +42,8 @@ export default [
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -51,8 +51,8 @@ export default [
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

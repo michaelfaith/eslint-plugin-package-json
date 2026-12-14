@@ -9,7 +9,7 @@ description: 'Enforce that if repository directory is specified, it matches the 
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that `"repository"` > `"directory"` points to the right directory for a `package.json`.
 If `"directory"` isn't specified, this rule will do nothing.
@@ -18,8 +18,8 @@ If `"directory"` isn't specified, this rule will do nothing.
 
 For a `package.json` located at `packages/example/package.json`:
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -29,8 +29,8 @@ For a `package.json` located at `packages/example/package.json`:
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -40,8 +40,8 @@ For a `package.json` located at `packages/example/package.json`:
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

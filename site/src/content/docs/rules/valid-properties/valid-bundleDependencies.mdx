@@ -7,7 +7,7 @@ description: 'Enforce that the `bundleDependencies` property (or its alias `bund
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule uses [`package-json-validator`](https://github.com/michaelfaith/package-json-validator) to validate the `bundleDependencies` property (as well as its alias `bundledDependencies`) in a `package.json` against the following criteria:
 
@@ -20,8 +20,8 @@ Example of **correct** code for this rule:
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -31,8 +31,8 @@ Example of **correct** code for this rule:
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -46,8 +46,8 @@ Example of **correct** code for this rule:
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

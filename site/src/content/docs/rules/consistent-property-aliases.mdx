@@ -7,7 +7,8 @@ description: 'Enforce a consistent spelling for properties that have a well-know
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 The following `package.json` properties are recognized under two spellings:
 
@@ -28,8 +29,8 @@ So when both are present, the alternative spelling is ignored.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -50,8 +51,8 @@ So when both are present, the alternative spelling is ignored.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -65,8 +66,8 @@ So when both are present, the alternative spelling is ignored.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

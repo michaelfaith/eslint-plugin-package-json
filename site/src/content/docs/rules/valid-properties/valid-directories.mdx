@@ -7,14 +7,14 @@ description: 'Enforce that the `directories` property is valid.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 The rule checks that, if present, the `directories` property is an object.
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -22,8 +22,8 @@ The rule checks that, if present, the `directories` property is an object.
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -34,8 +34,8 @@ The rule checks that, if present, the `directories` property is an object.
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

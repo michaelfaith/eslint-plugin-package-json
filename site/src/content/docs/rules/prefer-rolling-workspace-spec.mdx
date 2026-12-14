@@ -7,7 +7,8 @@ description: 'Require that dependencies declared with workspace protocol use a r
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule requires that dependencies declared with workspace protocol use a rolling workspace spec instead of a specific semver range.
 
@@ -48,8 +49,8 @@ But in case your project standards are to have all packages published together, 
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -65,8 +66,8 @@ But in case your project standards are to have all packages published together, 
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -78,8 +79,8 @@ But in case your project standards are to have all packages published together, 
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 

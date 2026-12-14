@@ -7,7 +7,8 @@ description: 'Enforce that the `peerDependenciesMeta` property is valid.'
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule uses [`package-json-validator`](https://github.com/michaelfaith/package-json-validator) to validate the `peerDependenciesMeta` property, if present, against the following criteria:
 
@@ -26,8 +27,8 @@ This rule uses [`package-json-validator`](https://github.com/michaelfaith/packag
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -37,8 +38,8 @@ This rule uses [`package-json-validator`](https://github.com/michaelfaith/packag
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -50,8 +51,8 @@ This rule uses [`package-json-validator`](https://github.com/michaelfaith/packag
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

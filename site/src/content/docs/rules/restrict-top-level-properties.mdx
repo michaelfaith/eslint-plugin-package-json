@@ -7,7 +7,7 @@ description: 'Disallows specified top-level properties in package.json.'
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule allows you to disallow specific top-level properties.
 This is useful when you want to keep your`package.json` minimal and enforce that certain tool configurations live in their own dedicated files.
@@ -58,8 +58,8 @@ If the same property is listed multiple times, the last declaration takes preced
 
 Given the above configuration...
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -81,8 +81,8 @@ Given the above configuration...
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -91,8 +91,8 @@ Given the above configuration...
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Common Tool-Specific Properties
 

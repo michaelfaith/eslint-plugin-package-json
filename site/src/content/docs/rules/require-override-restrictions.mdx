@@ -5,7 +5,7 @@ description: 'Reports unrestricted npm override selectors that can affect multip
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This experimental, opt-in rule reports npm `overrides` entries without a dependency version restriction.
 It aims to prevent a root-level override from unintentionally replacing multiple major versions of a transitive dependency.
@@ -25,8 +25,8 @@ export default [
 ];
 ```
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -38,8 +38,8 @@ export default [
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -53,8 +53,8 @@ export default [
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 Nested override keys are scoped by the version-restricted parent key and are not reported.
 Only the root npm `overrides` property is checked; `pnpm.overrides` is not affected.

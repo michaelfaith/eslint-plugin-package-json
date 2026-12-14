@@ -9,7 +9,8 @@ description: 'Enforce consistent format for the exports field (implicit or expli
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces consistent formatting for the `exports` property, ensuring either explicit sub-path notation with `"."` or implicit root-level exports.
 
@@ -46,8 +47,8 @@ Both formats are functionally equivalent for a single root export, but using one
 
 ### With Default Options (prefer: "explicit")
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -64,8 +65,8 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -95,13 +96,13 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ### With prefer: "implicit"
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -122,8 +123,8 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -149,8 +150,8 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 <Aside>
   Multiple sub-paths always require the explicit object format and are not transformed by this rule.

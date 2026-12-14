@@ -7,7 +7,7 @@ description: 'Restricts the range of dependencies to allow or disallow specific 
 
 {/* end auto-generated rule header */}
 
-import { TabItem, Tabs } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule allows you to require that specific dependencies use a particular kind of semver range (e.g. `^`).
 There are several options for specifying which dependencies a range type restriction should be applied to, including dependency type, package name (or name regex pattern), and version range (e.g. `'<1'`).
@@ -161,8 +161,8 @@ export default [
 ];
 ```
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -174,8 +174,8 @@ export default [
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -187,8 +187,8 @@ export default [
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Related Rules
 

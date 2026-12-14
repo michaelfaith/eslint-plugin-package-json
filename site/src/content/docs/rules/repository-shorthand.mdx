@@ -9,7 +9,8 @@ description: 'Enforce either object or shorthand declaration for repository.'
 
 {/* end auto-generated rule header */}
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This rule enforces that the `repository` property uses either object _(default)_ or shorthand notation to refer to GitHub repositories.
 
@@ -18,8 +19,8 @@ However, current versions of npm now normalize that form to the object longhand 
 
 ## Examples
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -27,8 +28,8 @@ However, current versions of npm now normalize that form to the object longhand 
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -39,8 +40,8 @@ However, current versions of npm now normalize that form to the object longhand 
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 ## Options
 
