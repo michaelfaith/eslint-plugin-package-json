@@ -197,7 +197,7 @@ packages:
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
-      eslint: '>=9.0.0'
+      eslint: '>=9.15.0'
     peerDependenciesMeta:
       '@eslint/json':
         optional: true
