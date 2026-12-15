@@ -133,7 +133,7 @@ const config: ConfigObject[] = defineConfig(
     rules: { '@typescript-eslint/no-unsafe-assignment': 'off' },
   },
   {
-    extends: [yml.configs.recommended, yml.configs.prettier],
+    extends: [yml.configs.standard, yml.configs.prettier],
     files: ['**/*.{yml,yaml}'],
     rules: {
       'yml/file-extension': ['error', { extension: 'yml' }],

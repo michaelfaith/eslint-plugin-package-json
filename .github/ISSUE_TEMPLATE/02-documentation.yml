@@ -3,7 +3,7 @@ description: Report a typo or missing area of documentation
 
 title: '📝 Documentation: <short description of the request>'
 
-type: 'Chore'
+type: Chore
 
 labels:
   - 'area: documentation'

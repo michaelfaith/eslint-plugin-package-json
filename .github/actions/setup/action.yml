@@ -21,7 +21,7 @@ inputs:
     required: false
   working-directory:
     description: Working directory to run commands in
-    default: '.'
+    default: .
     required: false
 
 runs:
