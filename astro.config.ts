@@ -32,6 +32,14 @@ const config: AstroUserConfig = defineConfig({
           label: 'Rules',
         },
         {
+          items: [
+            {
+              autogenerate: { directory: 'migrations' },
+            },
+          ],
+          label: 'Migration Guides',
+        },
+        {
           collapsed: true,
           items: [
             {
