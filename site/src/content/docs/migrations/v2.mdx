@@ -3,7 +3,9 @@ title: Migrating v1 to v2
 description: 'How to migrate usage of v1 to v2.'
 ---
 
-import { Aside, TabItem, Tabs } from '@astrojs/starlight/components';
+import { Aside } from '@astrojs/starlight/components';
+
+import RuleExamples from '~/components/RuleExamples.astro';
 
 This guide should include everything you need to know in order to upgrade `eslint-plugin-package-json` from v1 to v2.
 
@@ -21,7 +23,7 @@ The steps are broken down by type of usage.
 
 If you're using any of our configs, and aren't setting up the `parser` manually, then there's genuinely nothing for you to do, other than upgrade this package.
 We've installed `@eslint/json` and set up the language in the config.
-Congrats for being cool 😎.
+Congrats for being so cool 😎.
 
 ### No-config Usage
 
@@ -102,8 +104,8 @@ If you'd like to continue using these rules, you can enable them manually in you
 
 The `exports-subpaths-style` rule now applies to `publishConfig.exports` as well as the top-level `exports` property.
 
-<Tabs>
-<TabItem label="❌ Incorrect">
+<RuleExamples>
+  <div slot="incorrect">
 
 ```json
 {
@@ -129,8 +131,8 @@ The `exports-subpaths-style` rule now applies to `publishConfig.exports` as well
 }
 ```
 
-</TabItem>
-<TabItem label="✅ Correct">
+  </div>
+  <div slot="correct">
 
 ```json
 {
@@ -164,8 +166,8 @@ The `exports-subpaths-style` rule now applies to `publishConfig.exports` as well
 }
 ```
 
-</TabItem>
-</Tabs>
+  </div>
+</RuleExamples>
 
 See the [rule docs](https://eslint-plugin-package-json.dev/rules/exports-subpaths-style/) for more information.
 
