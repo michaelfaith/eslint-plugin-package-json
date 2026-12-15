@@ -1,4 +1,4 @@
-name: 'Close Stale Issues and PRs'
+name: Close Stale Issues and PRs
 on:
   schedule:
     - cron: '13 13 * * *'
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/stale@v11.0.0
         with:
-          exempt-assignees: 'michaelfaith'
+          exempt-assignees: michaelfaith
           exempt-all-milestones: true
           exempt-issue-labels: 'status: blocked, status: accepting prs, type: admin, status: tracking'
           exempt-pr-labels: 'autorelease: pending'
