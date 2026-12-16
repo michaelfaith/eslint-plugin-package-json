@@ -10,7 +10,7 @@ export interface CreateRequirePropertyRuleOptions {
   /**
    * The category for this rule.
    */
-  category?: 'Publishable' | (string & {});
+  category?: string;
 
   /** The value to use when fixing a violation when this property is missing */
   fixValue?: unknown;
