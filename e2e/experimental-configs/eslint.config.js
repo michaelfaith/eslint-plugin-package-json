@@ -1,4 +1,4 @@
-import packageJson from 'eslint-plugin-package-json/experimental';
+import packageJson from 'eslint-plugin-package-json';
 import { defineConfig } from 'eslint/config';
 
 export default defineConfig([

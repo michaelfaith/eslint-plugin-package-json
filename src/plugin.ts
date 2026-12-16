@@ -1,7 +1,8 @@
 import { createRequire } from 'node:module';
 
+import jsonPlugin from '@eslint/json';
 import { type ESLint, type Linter } from 'eslint';
-import * as parserJsonc from 'jsonc-eslint-parser';
+import { toCompatRule } from 'eslint-json-compat-utils';
 
 import type { PackageJsonRuleModule } from './createRule.ts';
 import binNameCasing from './rules/bin-name-casing.ts';
@@ -36,7 +37,8 @@ import validRepositoryDirectory from './rules/valid-repository-directory.ts';
 
 const require = createRequire(import.meta.url);
 
-const rules: Record<string, PackageJsonRuleModule> = {
+/** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
+const legacyRules: Record<string, PackageJsonRuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
@@ -68,6 +70,20 @@ const rules: Record<string, PackageJsonRuleModule> = {
   'valid-repository-directory': validRepositoryDirectory,
 };
 
+const language = 'json/json';
+
+/** Rules wrapped by `eslint-json-compat-utils` to work with \@eslint/json. */
+const rules = Object.fromEntries(
+  Object.entries(legacyRules).map(([name, rule]) => [name, toCompatRule(rule)]),
+);
+
+// Add `meta.languages` to enforce use of the json/json language.
+for (const rule of Object.values(rules)) {
+  // Manually add the `languages` property in the types, since ESLint v9 types doesn't include it (resulting in a type check error in CI).
+  // Rework this once we've dropped v9 support.
+  (rule.meta as { languages?: string[] }).languages ??= [language];
+}
+
 const recommendedRules = {
   ...Object.fromEntries(
     Object.entries(rules)
@@ -93,11 +109,10 @@ export const plugin = {
   configs: {
     recommended: {
       files: ['**/package.json'],
-      languageOptions: {
-        parser: parserJsonc,
-      },
+      language,
       name: 'package-json/recommended',
       plugins: {
+        json: jsonPlugin,
         get 'package-json'(): ESLint.Plugin {
           return plugin;
         },
@@ -106,11 +121,10 @@ export const plugin = {
     },
     stylistic: {
       files: ['**/package.json'],
-      languageOptions: {
-        parser: parserJsonc,
-      },
+      language,
       name: 'package-json/stylistic',
       plugins: {
+        json: jsonPlugin,
         get 'package-json'(): ESLint.Plugin {
           return plugin;
         },
