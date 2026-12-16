@@ -1,3 +1,4 @@
+import jsonPlugin from '@eslint/json';
 import type { ESLint } from 'eslint';
 import { toCompatRule } from 'eslint-json-compat-utils';
 
@@ -22,6 +23,7 @@ export const plugin = {
       language,
       name: 'package-json/experimental-recommended',
       plugins: {
+        json: jsonPlugin,
         get 'package-json'(): ESLint.Plugin {
           return plugin;
         },
@@ -33,6 +35,7 @@ export const plugin = {
       language,
       name: 'package-json/experimental-stylistic',
       plugins: {
+        json: jsonPlugin,
         get 'package-json'(): ESLint.Plugin {
           return plugin;
         },

@@ -19,6 +19,9 @@ importers:
 
   experimental-rules:
     devDependencies:
+      '@eslint/json':
+        specifier: 2.1.2
+        version: 2.1.2
       eslint:
         specifier: 10.17.0
         version: 10.17.0
