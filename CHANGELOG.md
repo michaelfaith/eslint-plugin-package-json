@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.0.0-beta.0](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.1...v2.0.0-beta.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove deprecated `recommended-publishable` config ([#2632](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2632))
+* update engines to `^22.22.2 || ^24.15.0 || >=26.13.0` ([#2630](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2630))
+* update minimum eslint support to `9.15.0` ([#2628](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2628))
+
+### 🚀 Features
+
+* remove deprecated `recommended-publishable` config ([#2632](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2632)) ([f35102b](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f35102b7ead332fe63339aa57b4f000921fbc78c))
+* update engines to `^22.22.2 || ^24.15.0 || >=26.13.0` ([#2630](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2630)) ([71bf564](https://github.com/michaelfaith/eslint-plugin-package-json/commit/71bf5641619fff589f2270ef7ae6d67b761edcf6))
+* update minimum eslint support to `9.15.0` ([#2628](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2628)) ([30103b5](https://github.com/michaelfaith/eslint-plugin-package-json/commit/30103b580668db072822c7fbbef1a35056d67ff3))
+
 ## [1.15.1](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.0...v1.15.1) (2026-12-15)
 
 
