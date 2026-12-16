@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-beta.2](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2026-12-16)
+
+
+### 🩹 Bug Fixes
+
+* add missing dep ([#2641](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2641)) ([d3489e4](https://github.com/michaelfaith/eslint-plugin-package-json/commit/d3489e4a4d518042cb2ac71475dee07b35b0dedc))
+
 ## [2.0.0-beta.1](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.0...v2.0.0-beta.1) (2026-12-16)
 
 
