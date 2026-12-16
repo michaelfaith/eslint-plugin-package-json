@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0-beta.1](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.0...v2.0.0-beta.1) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* the plugin now works with the `@eslint/json` language instead of `jsonc-eslint-parser` ([#2637](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2637))
+
+### 🚀 Features
+
+* add `@eslint/json` plugin to experimental configs and add dependency ([#2633](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2633)) ([ab33ac0](https://github.com/michaelfaith/eslint-plugin-package-json/commit/ab33ac004db992bc484c71f0b10b3364d7621a56))
+* the plugin now works with the `@eslint/json` language instead of `jsonc-eslint-parser` ([#2637](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2637)) ([a56a6ac](https://github.com/michaelfaith/eslint-plugin-package-json/commit/a56a6acf6954baa486d203dc6778694426b1d607))
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update `package-json-validator` to v2 ([#2636](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2636)) ([6e575c1](https://github.com/michaelfaith/eslint-plugin-package-json/commit/6e575c1bec28ac7e816fa3c46a63af1c8271025b))
+
 ## [2.0.0-beta.0](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.1...v2.0.0-beta.0) (2026-12-16)
 
 
