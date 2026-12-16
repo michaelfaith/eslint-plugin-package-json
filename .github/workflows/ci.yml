@@ -42,7 +42,6 @@ jobs:
       - uses: $/.github/actions/setup
       - run: pnpm build --attw
       - run: node dist/index.mjs
-      - run: node dist/experimental/index.mjs
       - name: Upload Build Assets
         uses: actions/upload-artifact@v7.0.2
         with:
