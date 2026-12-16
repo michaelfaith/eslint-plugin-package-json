@@ -212,6 +212,9 @@ importers:
       eslint-json-compat-utils:
         specifier: ^0.2.3
         version: 0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
+      json-schema-to-ts:
+        specifier: ^3.1.1
+        version: 3.1.1
       jsonc-eslint-parser:
         specifier: ^3.1.0
         version: 3.3.2
@@ -315,9 +318,6 @@ importers:
       jiti:
         specifier: 2.7.0
         version: 2.7.0
-      json-schema-to-ts:
-        specifier: 3.1.1
-        version: 3.1.1
       knip:
         specifier: 6.55.0
         version: 6.55.0(@clack/prompts@1.9.0)
