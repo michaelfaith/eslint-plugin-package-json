@@ -6,10 +6,6 @@
   "bugs": {
     "url": "https://github.com/michaelfaith/eslint-plugin-package-json/issues"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/michaelfaith/eslint-plugin-package-json.git"
-  },
   "license": "MIT",
   "contributors": [
     {
@@ -26,15 +22,19 @@
       "url": "https://michael.faith"
     }
   ],
-  "sideEffects": false,
-  "type": "module",
-  "exports": {
-    ".": "./dist/index.mjs",
-    "./package.json": "./package.json"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michaelfaith/eslint-plugin-package-json.git"
   },
   "files": [
     "dist/"
   ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "tsdown",
     "docs:generate": "pnpm build --no-dts && eslint-doc-generator --ignore-config recommended-publishable",
@@ -49,9 +49,6 @@
     "site:sync": "astro sync",
     "test": "vitest",
     "typecheck": "tsc"
-  },
-  "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "dependencies": {
     "@altano/repository-tools": "^2.0.1",
@@ -121,8 +118,11 @@
       "optional": true
     }
   },
-  "packageManager": "pnpm@12.29.0",
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
+  },
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.13.0"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

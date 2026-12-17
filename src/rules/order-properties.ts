@@ -81,7 +81,7 @@ const rule = createRule({
       },
     ],
     docs: {
-      category: 'Stylistic',
+      category: 'Consistency',
       description: 'Enforces that package properties are declared in a consistent order.',
     },
     fixable: 'code',
