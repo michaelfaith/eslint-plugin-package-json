@@ -141,10 +141,9 @@ const rule = createRule({
   meta: {
     defaultOptions: [Array.from(defaultCollections)],
     docs: {
-      category: 'Best Practices',
+      category: 'Stylistic',
       description:
         'Selected collections must be in a consistent order (lexicographical for most; lifecycle-aware for scripts).',
-      recommended: true,
     },
     fixable: 'code',
     messages: {
