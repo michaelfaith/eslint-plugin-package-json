@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/michaelfaith/eslint-plugin-package-json/blob/main/LICENSE.md" target="_blank"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-21bb42.svg" /></a>
-	<a href="https://npmx.dev/package/eslint-plugin-package-json" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/eslint-plugin-package-json" /></a>
+	<a href="https://npmx.dev/package/eslint-plugin-package-json" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/eslint-plugin-package-json?style=shieldsio" /></a>
 	<!-- prettier-ignore-start -->
 	<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 	<a href="#contributors" target="_blank"><img alt="Contributors: 49" src="https://img.shields.io/github/all-contributors/michaelfaith/eslint-plugin-package-json?style=flat-square&color=cba6f7" /></a>
