@@ -85,7 +85,9 @@ It was identical to the `recommended` config, and so you can safely switch to us
 - `sort-collections` was removed from the `recommended` config
 - `order-properties` was removed from the `stylistic` config
 
-If you'd like to continue using these rules, you can enable them manually in your configuration.
+We decided to remove these from their respective configs to avoid conflicts with formatters like `oxfmt`, that have package.json sorting built-in.
+If you'd like to continue using these rules, however, you can still enable them manually in your configuration.
+We have no plans to remove them at this time.
 
 ```diff
 {
