@@ -80,14 +80,28 @@ It was identical to the `recommended` config, and so you can safely switch to us
 },
 ```
 
-### Rule Removals
+### `sort-collection` Moved to `stylistic`
 
-- `sort-collections` was removed from the `recommended` config
-- `order-properties` was removed from the `stylistic` config
+`sort-collections` was moved from the `recommended` config to the `stylistic` config.
+Since sorting is generally a stylistic concern, we felt the rule was better aligned with the `stylistic` config.
+If you only use the `recommended` config and would still like to use this rule, you enable it manually in your configuration.
 
-We decided to remove these from their respective configs to avoid conflicts with formatters like `oxfmt`, that have package.json sorting built-in.
-If you'd like to continue using these rules, however, you can still enable them manually in your configuration.
-We have no plans to remove them at this time.
+```diff
+{
+  extends: [packageJson.configs.recommended],
+  files: ['**/package.json'],
++  rules: {
++    'sort-collections': 'error',
++  },
+},
+```
+
+#### `order-properties` Removed from `stylistic`
+
+`order-properties` was removed from the `stylistic` config.
+We decided to do this to avoid conflicts with formatters like `oxfmt`, that have top-level package.json property sorting built-in.
+If you'd like to continue using it, however, you can enable it manually in your configuration.
+We have no plans to remove it from the plugin at this time.
 
 ```diff
 {
@@ -95,7 +109,6 @@ We have no plans to remove them at this time.
   files: ['**/package.json'],
 +  rules: {
 +    'order-properties': 'error',
-+    'sort-collections': 'error',
 +  },
 },
 ```
