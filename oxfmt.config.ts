@@ -12,7 +12,6 @@ const config: OxfmtConfig = defineConfig({
   overrides: [{ files: ['.nvmrc'], options: { parser: 'yaml' } }],
   singleQuote: true,
   sortImports: true,
-  sortPackageJson: false,
 });
 
 export default config;
