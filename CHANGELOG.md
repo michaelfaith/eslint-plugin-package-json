@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.0-beta.3](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.2...v2.0.0-beta.3) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* add `no-local-dependencies` to the recommended config ([#2650](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2650))
+* move `sort-collections` from `recommended` to `stylistic` ([#2649](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2649))
+
+### 🚀 Features
+
+* add `no-local-dependencies` to the recommended config ([#2650](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2650)) ([75d8b7f](https://github.com/michaelfaith/eslint-plugin-package-json/commit/75d8b7fe1265984ad880118e0895d619fb432c82))
+* move `sort-collections` from `recommended` to `stylistic` ([#2649](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2649)) ([8e21857](https://github.com/michaelfaith/eslint-plugin-package-json/commit/8e21857d21b76183c7250a2f07d0a05c0f5c670d))
+* remove `order-properties` from the `stylistic` config ([#2647](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2647)) ([ce2fe87](https://github.com/michaelfaith/eslint-plugin-package-json/commit/ce2fe872c59b34d03c6683e9079b4c5732c35ada))
+
 ## [2.0.0-beta.2](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.1...v2.0.0-beta.2) (2026-12-16)
 
 
