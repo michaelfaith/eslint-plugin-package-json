@@ -111,6 +111,7 @@ const rule = createRule({
     docs: {
       description:
         'Requires that dependencies do not use local file paths, which will likely result in errors when installing from a registry.',
+      recommended: true,
     },
     messages: {
       localDependencyFound: 'Local dependency "{{ name }}" is not allowed.',

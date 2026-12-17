@@ -3,6 +3,8 @@ title: 'no-local-dependencies'
 description: 'Requires that dependencies do not use local file paths, which will likely result in errors when installing from a registry.'
 ---
 
+💼 This rule is enabled in the ✅ `recommended` config.
+
 {/* end auto-generated rule header */}
 
 import RuleExamples from '~/components/RuleExamples.astro';
@@ -13,7 +15,7 @@ This includes any paths that start with `file:`, `link:`, `./`, or `../`.
 Dependencies listed in [`bundleDependencies`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json#bundledependencies) (or its `bundledDependencies` alias) are exempt, since their contents are published within the package's own tarball and so remain resolvable when installed from a registry.
 Setting `bundleDependencies` to `true` bundles every dependency, and likewise exempts them all.
 
-The `bundledDependencies` alias is only consulted when `bundleDependencies` is absent or falsy, matching how npm resolves the two.
+The `bundledDependencies` alias is only considered when `bundleDependencies` is absent or falsy, matching how npm resolves the two.
 
 ## Examples
 
