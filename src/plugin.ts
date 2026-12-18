@@ -73,7 +73,7 @@ const legacyRules: Record<string, PackageJsonRuleModule> = {
 const language = 'json/json';
 
 /** Rules wrapped by `eslint-json-compat-utils` to work with \@eslint/json. */
-const rules = Object.fromEntries(
+const rules: Record<string, PackageJsonRuleModule> = Object.fromEntries(
   Object.entries(legacyRules).map(([name, rule]) => [name, toCompatRule(rule)]),
 );
 
@@ -84,28 +84,42 @@ for (const rule of Object.values(rules)) {
   (rule.meta as { languages?: string[] }).languages ??= [language];
 }
 
-const recommendedRules = {
+const recommendedRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
       .filter(([, rule]) => rule.meta.docs?.recommended)
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
-} satisfies Linter.RulesRecord;
+};
 
-const stylisticRules = {
+const stylisticRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
       .filter(([, rule]) => rule.meta.docs?.category === 'Stylistic')
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
-} satisfies Linter.RulesRecord;
+};
 
 const { name, version } = require('../package.json') as {
   name: string;
   version: string;
 };
 
-export const plugin = {
+export interface Configs extends NonNullable<ESLint.Plugin['configs']> {
+  recommended: Linter.Config;
+  stylistic: Linter.Config;
+}
+
+export interface Plugin {
+  configs: Configs;
+  meta: {
+    name: string;
+    version: string;
+  };
+  rules: Record<string, PackageJsonRuleModule>;
+}
+
+export const plugin: Plugin = {
   configs: {
     recommended: {
       files: ['**/package.json'],
@@ -113,7 +127,7 @@ export const plugin = {
       name: 'package-json/recommended',
       plugins: {
         json: jsonPlugin,
-        get 'package-json'(): ESLint.Plugin {
+        get 'package-json'() {
           return plugin;
         },
       },
@@ -125,7 +139,7 @@ export const plugin = {
       name: 'package-json/stylistic',
       plugins: {
         json: jsonPlugin,
-        get 'package-json'(): ESLint.Plugin {
+        get 'package-json'() {
           return plugin;
         },
       },
@@ -137,4 +151,4 @@ export const plugin = {
     version,
   },
   rules,
-} satisfies ESLint.Plugin;
+};

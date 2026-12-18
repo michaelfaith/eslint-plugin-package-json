@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { ESLint, type Linter } from 'eslint';
+import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
 
 import plugin from '../index.ts';
@@ -9,7 +9,7 @@ import plugin from '../index.ts';
 describe('configs', () => {
   it('recommended config works properly', async () => {
     const eslint = new ESLint({
-      baseConfig: plugin.configs.recommended as Linter.Config,
+      baseConfig: plugin.configs.recommended,
       fix: true,
       overrideConfigFile: true,
     });
@@ -30,7 +30,7 @@ describe('configs', () => {
 
   it('stylistic config works properly', async () => {
     const eslint = new ESLint({
-      baseConfig: plugin.configs.stylistic as Linter.Config,
+      baseConfig: plugin.configs.stylistic,
       fix: true,
       overrideConfigFile: true,
     });
