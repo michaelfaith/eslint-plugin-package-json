@@ -78,9 +78,8 @@ const rule = createRule({
   meta: {
     defaultOptions: [{}],
     docs: {
-      category: 'Best Practices',
+      category: 'Stylistic',
       description: 'Enforce a consistent spelling for properties that have a well-known alias.',
-      recommended: false,
     },
     fixable: 'code',
     hasSuggestions: true,
