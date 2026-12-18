@@ -3,7 +3,6 @@ import { createRequire } from 'node:module';
 import jsonPlugin from '@eslint/json';
 import { type ESLint, type Linter } from 'eslint';
 import { toCompatRule } from 'eslint-json-compat-utils';
-import type { ConfigObject } from 'eslint/config';
 
 import type { PackageJsonRuleModule } from './createRule.ts';
 import binNameCasing from './rules/bin-name-casing.ts';
@@ -107,8 +106,8 @@ const { name, version } = require('../package.json') as {
 };
 
 export interface Configs extends NonNullable<ESLint.Plugin['configs']> {
-  recommended: ConfigObject;
-  stylistic: ConfigObject;
+  recommended: Linter.Config;
+  stylistic: Linter.Config;
 }
 
 export interface Plugin {
