@@ -121,6 +121,7 @@ const rule = createRule({
       category: 'Best Practices',
       description:
         'Ensures that if a package specifies `exports` (or `publishConfig.exports`), an explicit `package.json` export is included.',
+      recommended: true,
     },
     hasSuggestions: true,
     messages: {
