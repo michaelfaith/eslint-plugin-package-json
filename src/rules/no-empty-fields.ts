@@ -2,7 +2,7 @@ import { fixRemoveArrayElement, fixRemoveObjectProperty } from 'eslint-fix-utils
 import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule, type PackageJsonRuleContext } from '../createRule.ts';
+import { createRule, type RuleContext } from '../createRule.ts';
 
 const getDataAndMessageId = (
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
@@ -36,7 +36,7 @@ const getDataAndMessageId = (
 };
 
 const report = (
-  context: PackageJsonRuleContext,
+  context: RuleContext,
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
 ) => {
   const { data, messageId } = getDataAndMessageId(node);

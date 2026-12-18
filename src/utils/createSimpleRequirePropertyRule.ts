@@ -1,6 +1,6 @@
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule, type PackageJsonRuleModule } from '../createRule.ts';
+import { createRule, type RuleModule } from '../createRule.ts';
 import { isJSONStringLiteral } from './predicates/index.ts';
 
 export interface CreateRequirePropertyRuleOptions {
@@ -42,7 +42,7 @@ export const createSimpleRequirePropertyRule = (
     isRecommended,
   }: CreateRequirePropertyRuleOptions = {},
 ): {
-  rule: PackageJsonRuleModule;
+  rule: RuleModule;
   ruleName: string;
 } => {
   const ruleName = `require-${propertyName}`;

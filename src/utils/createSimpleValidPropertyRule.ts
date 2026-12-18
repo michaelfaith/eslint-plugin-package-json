@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 import type { Result } from 'package-json-validator';
 
-import { createRule, type PackageJsonRuleModule } from '../createRule.ts';
+import { createRule, type RuleModule } from '../createRule.ts';
 
 // TODO: move this type upstream to `package-json-validator`
 export type ValidationFunction = (value: unknown) => Result;
@@ -29,7 +29,7 @@ export const createSimpleValidPropertyRule = (
   validationFunction: ValidationFunction,
   { aliases = [], isRecommended = true }: CreateValidPropertyRuleOptions = {},
 ): {
-  rule: PackageJsonRuleModule;
+  rule: RuleModule;
   ruleName: string;
 } => {
   const ruleName = `valid-${propertyName}`;
