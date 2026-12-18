@@ -1,4 +1,4 @@
-import type { AST as ESLintAST, Rule, SourceCode } from 'eslint';
+import type { AST as ESLintAST, SourceCode as EslintSourceCode, Rule } from 'eslint';
 import type * as ESTree from 'estree';
 import type { FromSchema as InferJsonSchemaType, JSONSchema } from 'json-schema-to-ts';
 import type { AST, RuleListener } from 'jsonc-eslint-parser';
@@ -21,7 +21,7 @@ export interface PackageAST extends ESLintAST.Program {
   body: [ASTBodyStatement];
 }
 
-export interface PackageJsonPluginSettings {
+export interface PluginSettings {
   /**
    * Whether `require-*` rules, if used, should enforce the presence of
    * the corresponding property *in package.json files with `"private": true`*.
@@ -31,20 +31,19 @@ export interface PackageJsonPluginSettings {
   enforceForPrivate?: boolean;
 }
 
-export interface PackageJsonRuleContext<Options extends unknown[] = unknown[]>
-  extends Rule.RuleContext {
+export interface RuleContext<Options extends unknown[] = unknown[]> extends Rule.RuleContext {
   options: Options;
   settings: {
-    packageJson?: PackageJsonPluginSettings;
+    packageJson?: PluginSettings;
   };
-  sourceCode: PackageJsonSourceCode;
+  sourceCode: SourceCode;
 }
 
-export interface PackageJsonRuleModule<
+export interface RuleModule<
   Options extends unknown[] = unknown[],
   Schema extends JSONSchema[] = JSONSchema[],
 > {
-  create(context: PackageJsonRuleContext<Options>): RuleListener;
+  create(context: RuleContext<Options>): RuleListener;
   meta: Omit<Rule.RuleMetaData, 'defaultOptions' | 'docs' | 'schema'> & {
     defaultOptions?: NoInfer<Options>;
     docs?: Rule.RuleMetaData['docs'] & {
@@ -56,7 +55,7 @@ export interface PackageJsonRuleModule<
   };
 }
 
-export interface PackageJsonSourceCode extends SourceCode {
+export interface SourceCode extends EslintSourceCode {
   ast: PackageAST;
 }
 
@@ -76,8 +75,8 @@ export function createRule<
     ? InferJsonSchemasTupleType<Schema>
     : OptionsOverride,
 >(
-  rule: PackageJsonRuleModule<_OptionsResolved, Schema> & { name: string },
-): PackageJsonRuleModule<_OptionsResolved, Schema> {
+  rule: RuleModule<_OptionsResolved, Schema> & { name: string },
+): RuleModule<_OptionsResolved, Schema> {
   const ruleGroup = rule.meta.docs?.ruleGroup;
   return {
     create(context) {

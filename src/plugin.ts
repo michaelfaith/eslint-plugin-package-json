@@ -4,7 +4,7 @@ import jsonPlugin from '@eslint/json';
 import { type ESLint, type Linter } from 'eslint';
 import { toCompatRule } from 'eslint-json-compat-utils';
 
-import type { PackageJsonRuleModule } from './createRule.ts';
+import type { RuleModule } from './createRule.ts';
 import binNameCasing from './rules/bin-name-casing.ts';
 import consistentPackageManagerDeclaration from './rules/consistent-package-manager-declaration.ts';
 import consistentPropertyAliases from './rules/consistent-property-aliases.ts';
@@ -38,7 +38,7 @@ import validRepositoryDirectory from './rules/valid-repository-directory.ts';
 const require = createRequire(import.meta.url);
 
 /** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
-const legacyRules: Record<string, PackageJsonRuleModule> = {
+const legacyRules: Record<string, RuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
@@ -73,7 +73,7 @@ const legacyRules: Record<string, PackageJsonRuleModule> = {
 const language = 'json/json';
 
 /** Rules wrapped by `eslint-json-compat-utils` to work with \@eslint/json. */
-const rules: Record<string, PackageJsonRuleModule> = Object.fromEntries(
+const rules: Record<string, RuleModule> = Object.fromEntries(
   Object.entries(legacyRules).map(([name, rule]) => [name, toCompatRule(rule)]),
 );
 
@@ -116,7 +116,7 @@ export interface Plugin {
     name: string;
     version: string;
   };
-  rules: Record<string, PackageJsonRuleModule>;
+  rules: Record<string, RuleModule>;
 }
 
 export const plugin: Plugin = {

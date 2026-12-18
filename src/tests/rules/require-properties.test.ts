@@ -1,4 +1,4 @@
-import type { PackageJsonPluginSettings } from '../../createRule.ts';
+import type { PluginSettings } from '../../createRule.ts';
 import rules, { propertyConfig } from '../../rules/require-properties.ts';
 import { ruleTester } from './ruleTester.ts';
 
@@ -112,7 +112,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -136,7 +136,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -238,7 +238,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -263,7 +263,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -285,7 +285,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -310,7 +310,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -335,7 +335,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -360,7 +360,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
           ]),
@@ -390,7 +390,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -401,7 +401,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -452,7 +452,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -465,7 +465,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: true,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -477,7 +477,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
             {
@@ -490,7 +490,7 @@ for (const ruleName of ruleNames) {
               settings: {
                 packageJson: {
                   enforceForPrivate: false,
-                } satisfies PackageJsonPluginSettings,
+                } satisfies PluginSettings,
               },
             },
           ]),
