@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.0.0-beta.4](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.3...v2.0.0-beta.4) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* export explicit `Plugin` and `Configs` types ([#2658](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2658))
+* add `consistent-property-aliases` to the stylistic config ([#2657](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2657))
+* add `require-package-json-exports` to the recommended config ([#2654](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2654))
+
+### 🚀 Features
+
+* add `consistent-property-aliases` to the stylistic config ([#2657](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2657)) ([dae6bc4](https://github.com/michaelfaith/eslint-plugin-package-json/commit/dae6bc473c432426bc0edb722dbce6f4f5b6090f))
+* add `require-package-json-exports` to the recommended config ([#2654](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2654)) ([7e266e9](https://github.com/michaelfaith/eslint-plugin-package-json/commit/7e266e9c8bdb9e58c0d2997f0de3fe3b84e60672))
+* export explicit `Plugin` and `Configs` types ([#2658](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2658)) ([2cf6ffb](https://github.com/michaelfaith/eslint-plugin-package-json/commit/2cf6ffb411ecac4fc1d17e0e9c15944fb4d2d2ef))
+
+
+### 🩹 Bug Fixes
+
+* deprecate `PackageJsonPluginSettings` in favor of `PluginSettings` ([#2659](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2659)) ([5e9bbd1](https://github.com/michaelfaith/eslint-plugin-package-json/commit/5e9bbd145108442143b278c036c2c66ea5ff7699))
+
 ## [2.0.0-beta.3](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.2...v2.0.0-beta.3) (2026-12-17)
 
 
