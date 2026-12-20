@@ -50,9 +50,8 @@ const config: ConfigObject[] = defineConfig(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ['*.config.*s', '.simple-git-hooks.js'],
+          allowDefaultProject: ['*.config.*s'],
         },
-        tsconfigRootDir: import.meta.dirname,
       },
     },
     plugins: {
