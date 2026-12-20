@@ -1,0 +1,45 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+
+const repoUrl = 'https://github.com/michaelfaith/eslint-plugin-package-json';
+
+const ruleSources = Object.keys(import.meta.glob('../../../src/rules/*.ts'));
+const ruleNames = new Set(ruleSources.map((path) => path.split('/').pop()?.replace(/\.ts$/, '')));
+
+const docPath = Astro.locals.starlightRoute.entry.filePath ?? '';
+const ruleDoc = /(?:^|\/)content\/docs\/rules\/(?:([^/]+)\/)?([^/]+)\.mdx?$/.exec(docPath);
+
+let sourceUrl: string | undefined;
+if (ruleDoc) {
+  const [, group, name] = ruleDoc;
+  const sourceName = ruleNames.has(name) ? name : group;
+  if (sourceName && ruleNames.has(sourceName)) {
+    sourceUrl = `${repoUrl}/blob/main/src/rules/${sourceName}.ts`;
+  }
+}
+---
+
+<DefaultPageTitle />
+
+{sourceUrl && (
+  <a class="rule-source sl-flex" href={sourceUrl}>
+    <Icon name="github" size="1.1em" />
+    View rule source
+  </a>
+)}
+
+<style>
+  .rule-source {
+    align-items: center;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .rule-source:hover {
+    color: var(--sl-color-white);
+  }
+</style>

@@ -16,6 +16,7 @@ const config: AstroUserConfig = defineConfig({
     starlight({
       components: {
         Head: './src/components/Head.astro',
+        PageTitle: './src/components/PageTitle.astro',
       },
       favicon: '/images/favicon.svg',
       logo: {
