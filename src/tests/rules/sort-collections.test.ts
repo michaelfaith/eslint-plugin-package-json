@@ -474,6 +474,89 @@ ruleTester.run('sort-collections', rule, {
   }
 }`,
     },
+    {
+      code: `{
+  "keywords": ["typescript", "eslint", "package-json"]
+}`,
+      errors: [
+        {
+          column: 15,
+          data: { key: 'keywords' },
+          line: 2,
+          messageId: 'unsortedElements',
+        },
+      ],
+      name: 'string arrays: default collections are sorted lexicographically',
+      output: `{
+  "keywords": [
+    "eslint",
+    "package-json",
+    "typescript"
+  ]
+}`,
+    },
+    {
+      code: `{
+  "platforms": ["zebra", "win32", "alpha", "darwin"]
+}`,
+      errors: [
+        {
+          column: 16,
+          data: { key: 'platforms' },
+          line: 2,
+          messageId: 'unsortedElementsCustom',
+        },
+      ],
+      name: 'string arrays: custom order precedes lexicographical unlisted values',
+      options: [[{ key: 'platforms', order: ['win32', 'darwin'] }]],
+      output: `{
+  "platforms": [
+    "win32",
+    "darwin",
+    "alpha",
+    "zebra"
+  ]
+}`,
+    },
+    {
+      code: `{
+  "files": ["z.txt", "a.txt"]
+}`.replaceAll('\n', '\r\n'),
+      errors: [
+        {
+          column: 12,
+          data: { key: 'files' },
+          line: 2,
+          messageId: 'unsortedElements',
+        },
+      ],
+      name: 'string arrays: replacement preserves CRLF newlines',
+      output: `{
+  "files": [
+    "a.txt",
+    "z.txt"
+  ]
+}`.replaceAll('\n', '\r\n'),
+    },
+    {
+      code: `{
+	"files": ["z.txt", "a.txt"]
+}`,
+      errors: [
+        {
+          data: { key: 'files' },
+          line: 2,
+          messageId: 'unsortedElements',
+        },
+      ],
+      name: 'string arrays: replacement preserves tab indentation',
+      output: `{
+	"files": [
+		"a.txt",
+		"z.txt"
+	]
+}`,
+    },
   ],
 
   valid: [
@@ -738,6 +821,74 @@ ruleTester.run('sort-collections', rule, {
 }`,
       name: 'wildcard: only matches objects directly inside the array',
       options: [['foo.*']],
+    },
+    {
+      code: `{
+  "keywords": ["eslint", "package-json", "typescript"]
+}`,
+      name: 'string arrays: already lexicographically sorted',
+    },
+    {
+      code: `{
+  "keywords": ["duplicate", "duplicate"]
+}`,
+      name: 'string arrays: duplicate values are already sorted',
+    },
+    {
+      code: `{
+  "platforms": ["win32", "darwin", "alpha", "zebra"]
+}`,
+      name: 'string arrays: already in custom order with unlisted values sorted',
+      options: [[{ key: 'platforms', order: ['win32', 'darwin'] }]],
+    },
+    {
+      code: `{
+  "files": []
+}`,
+      name: 'string arrays: empty array is ignored',
+    },
+    {
+      code: `{
+  "files": ["only-one"]
+}`,
+      name: 'string arrays: single element array is ignored',
+    },
+    {
+      code: `{
+  "files": ["z.txt", 1, "a.txt"]
+}`,
+      name: 'string arrays: arrays containing non-string values are ignored',
+    },
+    {
+      code: `{
+  "other": ["z", "a"]
+}`,
+      name: 'string arrays: properties not included in the options are ignored',
+      options: [['files']],
+    },
+    {
+      code: `{
+  "files": [["z.txt", "a.txt"]]
+}`,
+      name: 'string arrays: nested arrays are not treated as collections',
+    },
+    {
+      code: `{
+  "files": [
+    {
+      "keywords": ["z", "a"]
+    }
+  ]
+}`,
+      name: 'string arrays: properties nested in array elements are not sorted',
+      options: [['keywords']],
+    },
+    {
+      code: `{
+  files: ["z.txt", "a.txt"]
+}`,
+      name: 'string arrays: non-literal property keys are ignored',
+      options: [['files']],
     },
   ],
 });
