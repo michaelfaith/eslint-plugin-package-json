@@ -8,7 +8,7 @@ ruleTester.run('exports-subpaths-style', rule, {
     // ============================================================
     {
       code: `{ "exports": "./index.js" }`,
-      errors: [{ messageId: 'preferExplicit' }],
+      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
       output: `{ "exports": {
   ".": "./index.js"
 } }`,
@@ -20,7 +20,7 @@ ruleTester.run('exports-subpaths-style', rule, {
 					"require": "./index.cjs"
 				}
 			}`,
-      errors: [{ messageId: 'preferExplicit' }],
+      errors: [{ column: 16, line: 2, messageId: 'preferExplicit' }],
       output: `{
 				"exports": {
   ".": {
@@ -32,14 +32,14 @@ ruleTester.run('exports-subpaths-style', rule, {
     },
     {
       code: `{ "exports": 123 }`,
-      errors: [{ messageId: 'preferExplicit' }],
+      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
       output: `{ "exports": {
   ".": 123
 } }`,
     },
     {
       code: `{ "exports": true }`,
-      errors: [{ messageId: 'preferExplicit' }],
+      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
       output: `{ "exports": {
   ".": true
 } }`,
@@ -47,11 +47,28 @@ ruleTester.run('exports-subpaths-style', rule, {
     // With explicit option
     {
       code: `{ "exports": "./index.js" }`,
-      errors: [{ messageId: 'preferExplicit' }],
+      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
       options: [{ prefer: 'explicit' }],
       output: `{ "exports": {
   ".": "./index.js"
 } }`,
+    },
+    // publishConfig.exports with explicit option
+    {
+      code: `{
+  "publishConfig": {
+    "exports": "./index.js"
+  }
+}`,
+      errors: [{ column: 16, line: 3, messageId: 'preferExplicit' }],
+      options: [{ prefer: 'explicit' }],
+      output: `{
+  "publishConfig": {
+    "exports": {
+  ".": "./index.js"
+}
+  }
+}`,
     },
 
     // ============================================================
@@ -63,7 +80,7 @@ ruleTester.run('exports-subpaths-style', rule, {
 					".": "./index.js"
 				}
 			}`,
-      errors: [{ messageId: 'preferImplicit' }],
+      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": "./index.js"
@@ -78,7 +95,7 @@ ruleTester.run('exports-subpaths-style', rule, {
 					}
 				}
 			}`,
-      errors: [{ messageId: 'preferImplicit' }],
+      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": {
@@ -93,13 +110,30 @@ ruleTester.run('exports-subpaths-style', rule, {
 					".": ["./index.js"]
 				}
 			}`,
-      errors: [{ messageId: 'preferImplicit' }],
+      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": [
   "./index.js"
 ]
 			}`,
+    },
+    // publishConfig.exports with implicit option
+    {
+      code: `{
+  "publishConfig": {
+    "exports": {
+      ".": "./index.js"
+    }
+  }
+}`,
+      errors: [{ column: 16, line: 3, messageId: 'preferImplicit' }],
+      options: [{ prefer: 'implicit' }],
+      output: `{
+  "publishConfig": {
+    "exports": "./index.js"
+  }
+}`,
     },
   ],
   valid: [
@@ -179,6 +213,29 @@ ruleTester.run('exports-subpaths-style', rule, {
 					"./foo": "./foo.js"
 				}
 			}`,
+      options: [{ prefer: 'implicit' }],
+    },
+    // publishConfig.exports already uses explicit format
+    {
+      code: `{
+  "publishConfig": {
+      "exports": {
+        ".": "./index.js"
+      }
+  }
+}`,
+      options: [{ prefer: 'explicit' }],
+    },
+    // publishConfig.exports already uses implicit format
+    {
+      code: `{
+  "publishConfig": {
+      "exports": {
+        "import": "./index.mjs",
+        "require": "./index.cjs"
+      }
+  }
+}`,
       options: [{ prefer: 'implicit' }],
     },
     // Root-level arrays are implicit format
