@@ -4,18 +4,72 @@ import type { AST } from 'jsonc-eslint-parser';
 import sortPackageJson from 'sort-package-json';
 
 import { createRule } from '../createRule.ts';
+import { isJSONStringLiteralArray } from '../utils/predicates/isJSONStringLiteral.ts';
 
 const defaultCollections = new Set([
+  'bundleDependencies',
+  'bundledDependencies',
   'config',
+  'cpu',
   'dependencies',
   'devDependencies',
   'exports',
+  'files',
+  'keywords',
   'optionalDependencies',
+  'os',
   'overrides',
   'peerDependencies',
   'peerDependenciesMeta',
   'scripts',
 ]);
+
+const getFullyQualifiedKey = (
+  node: AST.JSONProperty,
+  isArrayElement = false,
+): string | undefined => {
+  if (node.key.type !== 'JSONLiteral') {
+    return;
+  }
+
+  const keyPartsReversed = isArrayElement ? ['*', node.key.value] : [node.key.value];
+  for (
+    let currNode: AST.JSONNode | null | undefined = node.parent;
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    currNode;
+    currNode = currNode.parent
+  ) {
+    if (currNode.type === 'JSONProperty' && currNode.key.type === 'JSONLiteral') {
+      keyPartsReversed.push(currNode.key.value);
+    } else if (currNode.type === 'JSONArrayExpression') {
+      return;
+    }
+  }
+  return keyPartsReversed.reverse().join('.');
+};
+
+const lexicographicCompare = (a: string, b: string) => (a > b ? 1 : a < b ? -1 : 0);
+
+const sortEntries = <T>(
+  entries: T[],
+  getValue: (entry: T) => string,
+  customOrder: string[] | null,
+  compareFn: (a: string, b: string) => number = lexicographicCompare,
+): T[] => {
+  const orderIndex = new Map((customOrder ?? []).map((key, index) => [key, index]));
+
+  const rank = (key: string) => orderIndex.get(key) ?? orderIndex.size;
+
+  return entries.toSorted((a, b) => {
+    const aValue = getValue(a);
+    const bValue = getValue(b);
+
+    const ai = rank(aValue);
+    const bi = rank(bValue);
+
+    return ai === bi ? compareFn(aValue, bValue) : ai - bi;
+  });
+};
 
 const rule = createRule({
   create(context) {
@@ -25,8 +79,77 @@ const rule = createRule({
       ),
     );
 
+    const formatReplacement = (replacementJson: string, collection: AST.JSONExpression): string => {
+      const { text } = context.sourceCode;
+      const newline = detectNewlineGraceful(text);
+
+      const jsonLines = replacementJson.split('\n');
+
+      const collectionStartLine = collection.loc.start.line;
+      const lineText = context.sourceCode.lines[collectionStartLine - 1];
+      const leadingWhitespaceMatch = /^\s*/.exec(lineText);
+      const leadingWhitespace = leadingWhitespaceMatch ? leadingWhitespaceMatch[0] : '';
+
+      return jsonLines.map((l, i) => (i === 0 ? l : leadingWhitespace + l)).join(newline);
+    };
+
     return {
-      'JSONObjectExpression:exit'(collection) {
+      'JSONArrayExpression:exit': (collection) => {
+        const node = collection.parent;
+
+        if (node.type !== 'JSONProperty') {
+          return;
+        }
+
+        const key = getFullyQualifiedKey(node);
+        if (key === undefined) {
+          return;
+        }
+
+        // `undefined` means the key isn't configured for sorting; `null` means
+        // sort it the default way; an array is a custom order.
+        const customOrder = toSort.get(key);
+        if (customOrder === undefined) {
+          return;
+        }
+
+        const currentOrder = collection.elements;
+
+        // Bail if the elements aren't all strings.
+        // We'll only operate on an array that's entirely comprised of strings.
+        // Also, bail if the length is one or less.
+        if (currentOrder.length <= 1 || !isJSONStringLiteralArray(currentOrder)) {
+          return;
+        }
+
+        const desiredOrder = sortEntries(currentOrder, (element) => element.value, customOrder);
+
+        if (currentOrder.some((element, i) => desiredOrder[i] !== element)) {
+          context.report({
+            data: {
+              key,
+            },
+            fix: (fixer) => {
+              const { text } = context.sourceCode;
+              const { indent, type } = detectIndent(text);
+              const indentUnit = type === 'tab' ? '\t' : indent;
+
+              const replacementJson = JSON.stringify(
+                desiredOrder.map((element) => element.value),
+                null,
+                indentUnit,
+              );
+
+              const result = formatReplacement(replacementJson, collection);
+              return fixer.replaceText(collection, result);
+            },
+            loc: collection.loc,
+            messageId: customOrder ? 'unsortedElementsCustom' : 'unsortedElements',
+            node,
+          });
+        }
+      },
+      'JSONObjectExpression:exit': (collection) => {
         // A collection is either the value of a property, or an object directly
         // inside an array that is the value of a property (matched by `<key>.*`).
         const isArrayElement = collection.parent.type === 'JSONArrayExpression';
@@ -36,20 +159,11 @@ const rule = createRule({
           return;
         }
 
-        const keyPartsReversed = isArrayElement ? ['*', node.key.value] : [node.key.value];
-        for (
-          let currNode: AST.JSONNode | null | undefined = node.parent;
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          currNode;
-          currNode = currNode.parent
-        ) {
-          if (currNode.type === 'JSONProperty' && currNode.key.type === 'JSONLiteral') {
-            keyPartsReversed.push(currNode.key.value);
-          } else if (currNode.type === 'JSONArrayExpression') {
-            return;
-          }
+        const key = getFullyQualifiedKey(node, isArrayElement);
+        if (key === undefined) {
+          return;
         }
-        const key = keyPartsReversed.reverse().join('.');
+
         // `undefined` means the key isn't configured for sorting; `null` means
         // sort it the default way; an array is a custom order.
         const customOrder = toSort.get(key);
@@ -59,7 +173,7 @@ const rule = createRule({
 
         const currentOrder = collection.properties;
 
-        const isScripts = keyPartsReversed.at(-1) === 'scripts';
+        const isScripts = node.key.value === 'scripts';
 
         // The "natural" order for keys not pinned by a custom order: `scripts`
         // are lifecycle-aware (via `sort-package-json`), everything else is
@@ -74,32 +188,26 @@ const rule = createRule({
           const lifecycleIndex = new Map(Object.keys(sortedScripts).map((k, i) => [k, i]));
           naturalCompare = (a, b) => (lifecycleIndex.get(a) ?? 0) - (lifecycleIndex.get(b) ?? 0);
         } else {
-          naturalCompare = (a, b) => (a > b ? 1 : -1);
+          naturalCompare = lexicographicCompare;
         }
 
         // Custom order (if any) takes precedence; keys not listed in it fall
         // back to the natural order above (lifecycle-aware for `scripts`).
-        const orderIndex = new Map((customOrder ?? []).map((k, i) => [k, i]));
-        const rank = (k: string) => orderIndex.get(k) ?? orderIndex.size;
-
-        const desiredOrder = currentOrder.toSorted((a, b) => {
-          const aKey = (a.key as AST.JSONStringLiteral).value;
-          const bKey = (b.key as AST.JSONStringLiteral).value;
-          const ai = rank(aKey);
-          const bi = rank(bKey);
-
-          return ai === bi ? naturalCompare(aKey, bKey) : ai - bi;
-        });
+        const desiredOrder = sortEntries(
+          currentOrder,
+          (propertyNode) => (propertyNode.key as AST.JSONStringLiteral).value,
+          customOrder,
+          naturalCompare,
+        );
 
         if (currentOrder.some((property, i) => desiredOrder[i] !== property)) {
           context.report({
             data: {
               key,
             },
-            fix(fixer) {
+            fix: (fixer) => {
               const { text } = context.sourceCode;
               const { indent, type } = detectIndent(text);
-              const newline = detectNewlineGraceful(text);
               const indentUnit = type === 'tab' ? '\t' : indent;
 
               const replacementJson = JSON.stringify(
@@ -113,17 +221,7 @@ const rule = createRule({
                 indentUnit,
               );
 
-              const jsonLines = replacementJson.split('\n');
-
-              const collectionStartLine = collection.loc.start.line;
-              const lineText = context.sourceCode.lines[collectionStartLine - 1];
-              const leadingWhitespaceMatch = /^\s*/.exec(lineText);
-              const leadingWhitespace = leadingWhitespaceMatch ? leadingWhitespaceMatch[0] : '';
-
-              const result = jsonLines
-                .map((l, i) => (i === 0 ? l : leadingWhitespace + l))
-                .join(newline);
-
+              const result = formatReplacement(replacementJson, collection);
               return fixer.replaceText(collection, result);
             },
             loc: collection.loc,
@@ -147,15 +245,17 @@ const rule = createRule({
     },
     fixable: 'code',
     messages: {
+      unsortedElements: "Elements in '{{ key }}' are not in lexicographical order",
+      unsortedElementsCustom: "Elements in '{{ key }}' are not in the specified order",
       unsortedKeys: "Entries in '{{ key }}' are not in lexicographical order",
       unsortedOrder: "Entries in '{{ key }}' are not in the specified order",
       unsortedScripts:
-        "Entries in 'scripts' are not in lexicographical order and grouped by lifecycles",
+        "Entries in 'scripts' are not in lexicographical order and grouped by lifecycle",
     },
     schema: [
       {
         description:
-          'Array of package properties to require sorting. Provide a string to sort that collection lexicographically (lifecycle-aware for `scripts`), or an object to sort it by a specified order.',
+          'Array of package properties to require sorting. Object properties and string arrays are sorted lexicographically (lifecycle-aware for `scripts`), unless a custom order is specified.',
         items: {
           anyOf: [
             {
@@ -165,12 +265,12 @@ const rule = createRule({
               additionalProperties: false,
               properties: {
                 key: {
-                  description: 'The collection property to sort.',
+                  description: 'The package property containing the collection to sort.',
                   type: 'string',
                 },
                 order: {
                   description:
-                    'The order to sort the collection by. Keys not listed are appended in lexicographical order.',
+                    'The order to sort the collection by. Key or element values not listed here are appended in lexicographical order.',
                   items: {
                     type: 'string',
                   },

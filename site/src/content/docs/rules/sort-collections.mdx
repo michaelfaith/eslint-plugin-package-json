@@ -11,7 +11,7 @@ description: 'Selected collections must be in a consistent order (lexicographica
 
 import RuleExamples from '~/components/RuleExamples.astro';
 
-This rule enforces that specified collections (e.g. `dependencies`, `scripts`, etc.) are sorted in a consistent order.
+This rule enforces that specified collections (e.g. `dependencies`, `scripts`, and `keywords`) are sorted in a consistent order.
 
 ## More Details
 
@@ -19,12 +19,17 @@ When npm changes package dependencies through `npm install`, it sorts (lexicogra
 However, developers will manually update `package.json` and unintentionally leave dependencies out of order.
 Doing so leads to "noise" in commits when a later change re-sorts the packages.
 
-For most collections (`dependencies`, `peerDependencies`, etc.) this rule enforces a simple ascending lexicographical ordering (based on raw string keys).
+For object collections (`dependencies`, `peerDependencies`, etc.) this rule enforces ascending lexicographical ordering based on property names.
+It can also sort arrays of strings, such as `keywords` and `files`, in ascending lexicographical order.
 
 `scripts` is an exception: it uses a lifecycle-aware ordering, which groups `pre<name>` / `<name>` / `post<name>` together (even if the middle one is missing).
 See [Scripts Lifecycle Ordering](#scripts-lifecycle-ordering) for more details and examples.
 
-This rule therefore aims to keep the configured collections sorted deterministically and to colocate lifecycle hook scripts for readability.
+String arrays are sorted only when every element is a string.
+Arrays containing other value types are left unchanged.
+A custom `order` applies to either object property names or array string values; unlisted names and values are appended in lexicographical order.
+
+This rule therefore aims to keep configured collections sorted deterministically and to colocate lifecycle hook scripts for readability.
 
 ## Examples
 
@@ -77,6 +82,31 @@ This rule therefore aims to keep the configured collections sorted deterministic
     "nyc": "^13.1.0",
     "prettier": "^1.14.3"
   }
+}
+```
+
+  </div>
+</RuleExamples>
+
+### String Arrays
+
+By default, string arrays in `bundleDependencies`, `bundledDependencies`, `cpu`, `files`, `keywords`, and `os` are sorted lexicographically.
+
+<RuleExamples>
+  <div slot="incorrect">
+
+```json
+{
+  "keywords": ["typescript", "eslint", "package-json"]
+}
+```
+
+  </div>
+  <div slot="correct">
+
+```json
+{
+  "keywords": ["eslint", "package-json", "typescript"]
 }
 ```
 
@@ -143,24 +173,24 @@ Incorrect vs. correct ordering of a complete lifecycle group:
 
 {/* begin auto-generated rule options list */}
 
-| Name    | Description                                                                                 | Type     | Required |
-| :------ | :------------------------------------------------------------------------------------------ | :------- | :------- |
-| `key`   | The collection property to sort.                                                            | String   | Yes      |
-| `order` | The order to sort the collection by. Keys not listed are appended in lexicographical order. | String[] | Yes      |
+| Name    | Description                                                                                                       | Type     | Required |
+| :------ | :---------------------------------------------------------------------------------------------------------------- | :------- | :------- |
+| `key`   | The package property containing the collection to sort.                                                           | String   | Yes      |
+| `order` | The order to sort the collection by. Key or element values not listed here are appended in lexicographical order. | String[] | Yes      |
 
 {/* end auto-generated rule options list */}
 
 Pass an array of package properties to require sorting on those collections.
 To specify a nested property, use dot notation.
-All of their values must be objects.
+Configured properties can contain objects or arrays made entirely of strings.
 
 To sort the keys of each object inside an array (e.g. `contributors`), add `.*` to the end of the array's key (e.g. `contributors.*`).
 The wildcard can only be used as the last segment of the key, and it only applies to objects that are direct elements of that array.
 
 Each entry is either:
 
-- A string: the collection to sort the default way (lexicographically, or lifecycle-aware for `scripts`)
-- An object (`{ key: string; order: string[] }`): sort the collection named by `key` using the given `order`; keys not listed in `order` are appended afterwards, sorted lexicographically
+- A string: the collection to sort the default way (object keys or string array values lexicographically, or lifecycle-aware for `scripts`)
+- An object (`{ key: string; order: string[] }`): sort the collection named by `key` using the given `order`; keys or values not listed in `order` are appended afterwards, sorted lexicographically
 
 Example of only sorting `devDependencies` and `pnpm.patchedDependencies`:
 
@@ -196,11 +226,17 @@ Default:
 
 ```json
 [
+  "bundleDependencies",
+  "bundledDependencies",
   "config",
+  "cpu",
   "dependencies",
   "devDependencies",
   "exports",
+  "files",
+  "keywords",
   "optionalDependencies",
+  "os",
   "overrides",
   "peerDependencies",
   "peerDependenciesMeta",
