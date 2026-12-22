@@ -86,15 +86,18 @@ const rule = createRule({
     }
 
     return {
-      JSONProperty(node) {
-        if (
-          node.key.type !== 'JSONLiteral' ||
-          node.key.value !== 'exports' ||
-          node.parent.parent.parent.type !== 'Program'
-        ) {
-          return;
+      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=exports]'(
+        node: AST.JSONProperty,
+      ) {
+        if (prefer === 'explicit') {
+          validateForExplicit(node);
+        } else {
+          validateForImplicit(node);
         }
-
+      },
+      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=publishConfig] > JSONObjectExpression > JSONProperty[key.value=exports]'(
+        node: AST.JSONProperty,
+      ) {
         if (prefer === 'explicit') {
           validateForExplicit(node);
         } else {

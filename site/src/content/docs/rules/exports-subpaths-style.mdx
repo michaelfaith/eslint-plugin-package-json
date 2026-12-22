@@ -12,7 +12,7 @@ description: 'Enforce consistent format for the exports field (implicit or expli
 import { Aside } from '@astrojs/starlight/components';
 import RuleExamples from '~/components/RuleExamples.astro';
 
-This rule enforces consistent formatting for the `exports` property, ensuring either explicit sub-path notation with `"."` or implicit root-level exports.
+This rule enforces consistent formatting for the `exports` and `publishConfig.exports` property, ensuring either explicit sub-path notation with `"."` or implicit root-level exports.
 
 ## More Details
 
@@ -65,6 +65,14 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
+```json
+{
+  "publishConfig": {
+    "exports": "./index.js"
+  }
+}
+```
+
   </div>
   <div slot="correct">
 
@@ -82,6 +90,16 @@ Both formats are functionally equivalent for a single root export, but using one
     ".": {
       "import": "./index.mjs",
       "require": "./index.cjs"
+    }
+  }
+}
+```
+
+```json
+{
+  "publishConfig": {
+    "exports": {
+      ".": "./index.js"
     }
   }
 }
@@ -123,6 +141,16 @@ Both formats are functionally equivalent for a single root export, but using one
 }
 ```
 
+```json
+{
+  "publishConfig": {
+    "exports": {
+      ".": "./index.js"
+    }
+  }
+}
+```
+
   </div>
   <div slot="correct">
 
@@ -137,6 +165,14 @@ Both formats are functionally equivalent for a single root export, but using one
   "exports": {
     "import": "./index.mjs",
     "require": "./index.cjs"
+  }
+}
+```
+
+```json
+{
+  "publishConfig": {
+    "exports": "./index.js"
   }
 }
 ```
