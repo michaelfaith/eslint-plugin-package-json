@@ -2,10 +2,11 @@ import { fixRemoveObjectProperty, type ObjectProperty } from 'eslint-fix-utils';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { PROPERTY_ALIASES } from '../constants.ts';
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const prefer = context.options[0]?.prefer ?? {};
 

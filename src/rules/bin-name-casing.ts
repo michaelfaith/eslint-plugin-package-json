@@ -1,9 +1,10 @@
 import { kebabCase } from 'change-case';
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     return {
       'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=bin]'(

@@ -1,13 +1,14 @@
 import type { AST } from 'jsonc-eslint-parser';
 import { tryParse } from 'verkit';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/isJSONStringLiteral.ts';
 
 const rollingWorkspaceSpecRegex = /^workspace:[*^~]?$/;
 const convertibleSpecRegex = /^(workspace:[~^])/;
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const { ignoreDependencies = [], ignorePatterns = [] } = context.options[0] ?? {};
     const ignoreRegexes = ignorePatterns.map((pattern) => new RegExp(pattern));

@@ -1,6 +1,6 @@
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
@@ -48,7 +48,8 @@ const createUrl = (shorthand: string): string => {
   return `${providerUrls.github}${shorthand}`;
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const [{ form = 'object' } = {}] = context.options;
 

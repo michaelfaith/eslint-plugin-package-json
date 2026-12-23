@@ -4,7 +4,7 @@ import type { Rule } from 'eslint';
 import { type AST, getStaticJSONValue } from 'jsonc-eslint-parser';
 import { normalize } from 'verkit';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
@@ -86,7 +86,8 @@ const removeProperty = (fixer: Rule.RuleFixer, property: AST.JSONProperty) => {
   );
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const prefer: PreferValue = context.options[0]?.prefer ?? 'devEngines';
 

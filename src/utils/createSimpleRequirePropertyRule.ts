@@ -1,6 +1,6 @@
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule, type RuleModule } from '../createRule.ts';
+import { createLegacyRule, type LegacyRuleModule } from '../createRule.ts';
 import { isJSONStringLiteral } from './predicates/index.ts';
 
 export interface CreateRequirePropertyRuleOptions {
@@ -42,12 +42,13 @@ export const createSimpleRequirePropertyRule = (
     isRecommended,
   }: CreateRequirePropertyRuleOptions = {},
 ): {
-  rule: RuleModule;
+  rule: LegacyRuleModule;
   ruleName: string;
 } => {
   const ruleName = `require-${propertyName}`;
   const propertyNames = new Set([propertyName, ...aliases]);
-  const rule = createRule({
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
+  const rule = createLegacyRule({
     create(context) {
       const enforceForPrivate = context.settings.packageJson?.enforceForPrivate;
 

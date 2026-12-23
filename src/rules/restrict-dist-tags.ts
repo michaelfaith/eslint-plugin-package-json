@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 import { isValidRange } from 'verkit';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 /** @internal */
@@ -19,7 +19,8 @@ function isDistTag(value: string): boolean {
   return !isValidRange(value) && distTagPattern.test(value);
 }
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const { allowed = DEFAULT_ALLOWED_TAGS, allowedFor } = context.options[0] ?? {};
 
