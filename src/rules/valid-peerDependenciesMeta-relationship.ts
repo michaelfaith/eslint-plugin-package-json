@@ -2,10 +2,11 @@ import { fixRemoveObjectProperty } from 'eslint-fix-utils';
 import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const peerDependencies = new Set<string>();
     const peerDependenciesMeta = new Map<string, AST.JSONProperty>();

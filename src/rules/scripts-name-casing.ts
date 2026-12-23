@@ -1,7 +1,7 @@
 import { kebabCase } from 'change-case';
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 
 const BUILT_IN_SCRIPTS_IN_CAMEL_CASE = new Set([
   // See https://docs.npmjs.com/cli/v11/using-npm/scripts
@@ -10,7 +10,8 @@ const BUILT_IN_SCRIPTS_IN_CAMEL_CASE = new Set([
   'pnpm:devPreinstall',
 ]);
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const { ignoreNames = [], ignorePatterns = [] } = context.options[0] ?? {};
     const ignoreRegexes = ignorePatterns.map((pattern) => new RegExp(pattern));

@@ -3,7 +3,7 @@ import { detectNewlineGraceful } from 'detect-newline';
 import type { AST } from 'jsonc-eslint-parser';
 import sortPackageJson from 'sort-package-json';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteralArray } from '../utils/predicates/isJSONStringLiteral.ts';
 
 const defaultCollections = new Set([
@@ -71,7 +71,8 @@ const sortEntries = <T>(
   });
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const toSort = new Map<string, null | string[]>(
       (context.options[0] ?? Array.from(defaultCollections)).map((entry) =>

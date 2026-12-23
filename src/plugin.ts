@@ -4,7 +4,7 @@ import jsonPlugin from '@eslint/json';
 import { type ESLint, type Linter } from 'eslint';
 import { toCompatRule } from 'eslint-json-compat-utils';
 
-import type { RuleModule } from './createRule.ts';
+import type { LegacyRuleModule, RuleModule } from './createRule.ts';
 import binNameCasing from './rules/bin-name-casing.ts';
 import consistentPackageManagerDeclaration from './rules/consistent-package-manager-declaration.ts';
 import consistentPropertyAliases from './rules/consistent-property-aliases.ts';
@@ -38,7 +38,7 @@ import validRepositoryDirectory from './rules/valid-repository-directory.ts';
 const require = createRequire(import.meta.url);
 
 /** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
-const legacyRules: Record<string, RuleModule> = {
+const legacyRules: Record<string, LegacyRuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
@@ -73,16 +73,19 @@ const legacyRules: Record<string, RuleModule> = {
 const language = 'json/json';
 
 /** Rules wrapped by `eslint-json-compat-utils` to work with \@eslint/json. */
-const rules: Record<string, RuleModule> = Object.fromEntries(
+const wrappedRules: Record<string, LegacyRuleModule> = Object.fromEntries(
   Object.entries(legacyRules).map(([name, rule]) => [name, toCompatRule(rule)]),
 );
 
 // Add `meta.languages` to enforce use of the json/json language.
-for (const rule of Object.values(rules)) {
+for (const rule of Object.values(wrappedRules)) {
   // Manually add the `languages` property in the types, since ESLint v9 types doesn't include it (resulting in a type check error in CI).
   // Rework this once we've dropped v9 support.
   (rule.meta as { languages?: string[] }).languages ??= [language];
 }
+
+// All rules: New rules and Legacy rules wrapped by `eslint-json-compat-utils`
+const rules: Record<string, RuleModule> = { ...wrappedRules };
 
 const recommendedRules: Linter.RulesRecord = {
   ...Object.fromEntries(

@@ -12,7 +12,7 @@ import {
   RUNNERS,
 } from 'package-json-scripts-portability';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
 import { mapStringLiteralOffsets } from '../utils/mapStringLiteralOffsets.ts';
 import {
@@ -124,7 +124,8 @@ const getPackageRunners = (
   return packageManager.name === 'yarn' ? YARN_RUNNERS : undefined;
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const {
       ignoreCommands = [],

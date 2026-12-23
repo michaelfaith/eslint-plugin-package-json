@@ -5,7 +5,7 @@ import sortObjectKeys from 'sort-object-keys';
 import { sortOrder } from 'sort-package-json';
 
 import { PROPERTY_ALIASES } from '../constants.ts';
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 
 const ALIASES_BY_CANONICAL: ReadonlyMap<string, string> = new Map(Object.entries(PROPERTY_ALIASES));
 
@@ -20,7 +20,8 @@ const withAliases = (order: readonly string[]) => {
 
 const SORT_PACKAGE_JSON_ORDER: readonly string[] = withAliases(sortOrder);
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     return {
       'Program:exit'() {

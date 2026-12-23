@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 import { normalizeRange } from 'verkit';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 /** An npm override selector is restricted only if it names a package and a non-universal version range. */
@@ -17,7 +17,8 @@ const hasVersionRestriction = (selector: string): boolean => {
   return range !== null && range !== '*';
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     return {
       'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=overrides]'(

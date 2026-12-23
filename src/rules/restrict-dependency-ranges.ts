@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 import { isValidRange, normalizeRange, satisfies, tryParse } from 'verkit';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const DEPENDENCY_TYPES = [
@@ -130,7 +130,8 @@ const isVersionSupported = (version: string): boolean => {
 
 const POSSIBLE_WORKSPACE_SPEC_REGEX = /(?:workspace:)?[^~]?/;
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     // Bail early if no options were provided
     if (!context.options[0]) {

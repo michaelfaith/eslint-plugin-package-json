@@ -1,6 +1,6 @@
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { isJSONStringLiteral, isNotNullish } from '../utils/predicates/index.ts';
 
 const isLocalDependency = (value: string) =>
@@ -23,7 +23,8 @@ const getBundledDependencyNames = (value: AST.JSONProperty['value'] | undefined)
   return names;
 };
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const ignorePrivate = context.options[0]?.ignorePrivate ?? true;
     let isPrivate = false;

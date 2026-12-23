@@ -2,7 +2,7 @@ import { fixRemoveArrayElement, fixRemoveObjectProperty } from 'eslint-fix-utils
 import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
-import { createRule, type RuleContext } from '../createRule.ts';
+import { createLegacyRule, type LegacyRuleContext } from '../createRule.ts';
 
 const getDataAndMessageId = (
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
@@ -36,7 +36,7 @@ const getDataAndMessageId = (
 };
 
 const report = (
-  context: RuleContext,
+  context: LegacyRuleContext,
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
 ) => {
   const { data, messageId } = getDataAndMessageId(node);
@@ -77,7 +77,8 @@ const getTopLevelProperty = (
 // `files` can be empty since its contents can be inferred by `npm pack`
 const defaultIgnoreProperties = ['files'];
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const ignoreProperties = new Set(
       context.options[0]?.ignoreProperties ?? defaultIgnoreProperties,

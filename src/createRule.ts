@@ -31,7 +31,7 @@ export interface PluginSettings {
   enforceForPrivate?: boolean;
 }
 
-export interface RuleContext<Options extends unknown[] = unknown[]> extends Rule.RuleContext {
+export interface LegacyRuleContext<Options extends unknown[] = unknown[]> extends Rule.RuleContext {
   options: Options;
   settings: {
     packageJson?: PluginSettings;
@@ -39,11 +39,11 @@ export interface RuleContext<Options extends unknown[] = unknown[]> extends Rule
   sourceCode: SourceCode;
 }
 
-export interface RuleModule<
+export interface LegacyRuleModule<
   Options extends unknown[] = unknown[],
   Schema extends JSONSchema[] = JSONSchema[],
 > {
-  create(context: RuleContext<Options>): RuleListener;
+  create(context: LegacyRuleContext<Options>): RuleListener;
   meta: Omit<Rule.RuleMetaData, 'defaultOptions' | 'docs' | 'schema'> & {
     defaultOptions?: NoInfer<Options>;
     docs?: Rule.RuleMetaData['docs'] & {
@@ -54,6 +54,7 @@ export interface RuleModule<
     schema?: Schema;
   };
 }
+export type RuleModule = LegacyRuleModule; // | NewRuleModule;
 
 export interface SourceCode extends EslintSourceCode {
   ast: PackageAST;
@@ -66,8 +67,9 @@ type InferJsonSchemasTupleType<T extends JSONSchema[]> = {
 /**
  * Rule options type is inferred from the JSON schema by [json-schema-to-ts](https://www.npmjs.com/package/json-schema-to-ts).
  * If you're not satisfied with the inferred type, you may specify it manually in the first type parameter.
+ * @deprecated please don't create new jsonc-eslint-parser based rules.  Used createRule instead.
  */
-export function createRule<
+export function createLegacyRule<
   OptionsOverride extends unknown[] = never,
   const Schema extends JSONSchema[] = JSONSchema[],
   // `[T] extends [never]` correctly checks if `T` is `never`, see https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#distributive-conditional-types
@@ -75,8 +77,8 @@ export function createRule<
     ? InferJsonSchemasTupleType<Schema>
     : OptionsOverride,
 >(
-  rule: RuleModule<_OptionsResolved, Schema> & { name: string },
-): RuleModule<_OptionsResolved, Schema> {
+  rule: LegacyRuleModule<_OptionsResolved, Schema> & { name: string },
+): LegacyRuleModule<_OptionsResolved, Schema> {
   const ruleGroup = rule.meta.docs?.ruleGroup;
   return {
     create(context) {

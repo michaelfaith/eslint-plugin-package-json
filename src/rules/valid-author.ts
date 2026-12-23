@@ -2,11 +2,12 @@ import type { Rule } from 'eslint';
 import type { AST } from 'jsonc-eslint-parser';
 import { type Result, validateAuthor } from 'package-json-validator';
 
-import { createRule } from '../createRule.ts';
+import { createLegacyRule } from '../createRule.ts';
 import { getGitAuthor } from '../utils/git/index.ts';
 import { isJSONStringLiteral } from '../utils/predicates/isJSONStringLiteral.ts';
 
-const rule = createRule({
+// eslint-disable-next-line @typescript-eslint/no-deprecated
+const rule = createLegacyRule({
   create(context) {
     const createFixer = (
       propertyName: string,
