@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0-beta.5](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.4...v2.0.0-beta.5) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **exports-subpaths-style:** enforce for `publishConfig.exports` also ([#2680](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2680))
+* **sort-collections:** support sorting of string arrays ([#2678](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2678))
+
+### 🚀 Features
+
+* **sort-collections:** support sorting of string arrays ([#2678](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2678)) ([1dec8c7](https://github.com/michaelfaith/eslint-plugin-package-json/commit/1dec8c7264fcd9f1a9eb3089248bb01d7901fe42))
+
+
+### 🩹 Bug Fixes
+
+* **deps:** update dependency detect-indent to v8 ([#2664](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2664)) ([29bde94](https://github.com/michaelfaith/eslint-plugin-package-json/commit/29bde948d204564e58f259c848970c8cce359436))
+* **exports-subpaths-style:** enforce for `publishConfig.exports` also ([#2680](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2680)) ([3b1600d](https://github.com/michaelfaith/eslint-plugin-package-json/commit/3b1600d9892c2fae8d946bb223f4add3f1abdd7d))
+
 ## [2.0.0-beta.4](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.3...v2.0.0-beta.4) (2026-12-18)
 
 
