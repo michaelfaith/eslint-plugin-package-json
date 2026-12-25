@@ -24,7 +24,7 @@ jobs:
     steps:
       - name: Create Token
         id: create_token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.FAITHBOT_APP_CLIENT_ID }}
           permission-contents: write
@@ -33,7 +33,7 @@ jobs:
 
       - name: Release Please
         id: release
-        uses: googleapis/release-please-action@v5.0.3
+        uses: googleapis/release-please-action@v5.0.4
         with:
           config-file: .github/release-please/release-please-config.${{ github.ref_name }}.json
           manifest-file: .github/release-please/release-please-manifest.${{ github.ref_name }}.json

@@ -4,6 +4,6 @@
   "description": "e2e tests for eslint-plugin-package-json",
   "type": "module",
   "scripts": {
-    "test": "pnpm -r --parallel --workspace-concurrency=4 lint"
+    "test": "pnpm -r --parallel --workspace-concurrency=4 \"/^(lint|typecheck)$/\""
   }
 }
