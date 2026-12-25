@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-package-json",
-  "version": "1.15.1",
+  "version": "1.15.2",
   "description": "Rules for consistent, readable, and valid package.json files. 🗂️",
   "homepage": "https://eslint-plugin-package-json.dev/",
   "bugs": {
