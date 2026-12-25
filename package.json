@@ -2,7 +2,7 @@
   "name": "eslint-plugin-package-json",
   "version": "1.15.1",
   "description": "Rules for consistent, readable, and valid package.json files. 🗂️",
-  "homepage": "https://github.com/michaelfaith/eslint-plugin-package-json#readme",
+  "homepage": "https://eslint-plugin-package-json.dev/",
   "bugs": {
     "url": "https://github.com/michaelfaith/eslint-plugin-package-json/issues"
   },
