@@ -1,7 +1,7 @@
-import { fixRemoveObjectProperty, type ObjectProperty } from 'eslint-fix-utils';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const rule = createRule({
@@ -34,7 +34,7 @@ const rule = createRule({
               node: property.key,
               suggest: [
                 {
-                  fix: fixRemoveObjectProperty(context, property as unknown as ObjectProperty),
+                  fix: fixRemoveNode(context, property),
                   messageId: 'removePropertySuggestion',
                 },
               ],

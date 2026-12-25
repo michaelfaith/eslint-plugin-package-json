@@ -1,8 +1,7 @@
-import { fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const rule = createRule({
@@ -42,7 +41,7 @@ const rule = createRule({
               node: propertyNode,
               suggest: [
                 {
-                  fix: fixRemoveObjectProperty(context, propertyNode as unknown as ESTree.Property),
+                  fix: fixRemoveNode(context, propertyNode),
                   messageId: 'removePeerDependencyMeta',
                 },
               ],

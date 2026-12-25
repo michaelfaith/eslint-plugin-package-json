@@ -1,8 +1,7 @@
-import { fixRemoveArrayElement } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral, isNotNullish } from '../utils/predicates/index.ts';
 
 const defaultFiles = [
@@ -53,11 +52,7 @@ const rule = createRule({
           node: element,
           suggest: [
             {
-              fix: fixRemoveArrayElement(
-                context,
-                index,
-                elements as unknown as ESTree.Expression[],
-              ),
+              fix: fixRemoveNode(context, element),
               messageId: 'remove',
             },
           ],

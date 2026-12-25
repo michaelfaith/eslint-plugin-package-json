@@ -1,8 +1,7 @@
-import { fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 
 const rule = createRule({
   create(context) {
@@ -54,10 +53,7 @@ const rule = createRule({
               node: authorPropertyNode,
               suggest: [
                 {
-                  fix: fixRemoveObjectProperty(
-                    context,
-                    authorPropertyNode as unknown as ESTree.Property,
-                  ),
+                  fix: fixRemoveNode(context, authorPropertyNode),
                   messageId: 'removeAuthor',
                 },
               ],
