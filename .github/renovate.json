@@ -13,6 +13,12 @@
     {
       "matchSourceUrls": ["https://github.com/withastro/starlight"],
       "groupName": "astro"
+    },
+    {
+      "description": "Keep ESLint pinned in the e2e project that checks our types against ESLint 9",
+      "matchFileNames": ["e2e/types-eslint-9/package.json"],
+      "matchPackageNames": ["eslint"],
+      "enabled": false
     }
   ]
 }
