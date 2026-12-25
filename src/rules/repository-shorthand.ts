@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findLegacyPropertyWithKeyValue } from '../utils/findMemberWithNameValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findLegacyPropertyWithKeyValue.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const providerRegexes = {

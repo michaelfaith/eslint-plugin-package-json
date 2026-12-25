@@ -55,7 +55,35 @@ export interface LegacyRuleModule<
     schema?: Schema;
   };
 }
-export type RuleModule = JSONRuleDefinition | LegacyRuleModule;
+
+type JSONRule<
+  MessageIds extends string = string,
+  Options extends unknown[] = unknown[],
+> = JSONRuleDefinition<{
+  ExtRuleDocs: {
+    category?: string;
+    /** An optional route segment to group this rule under */
+    ruleGroup?: string;
+  };
+  MessageIds: MessageIds;
+  RuleOptions: Options;
+}>;
+
+/** A rule for the `json/json` language, as returned by `createRule`. */
+export interface JSONRuleModule extends JSONRule {
+  meta: NonNullable<JSONRule['meta']>;
+}
+
+type JSONRuleContext<MessageIds extends string, Options extends unknown[]> = Omit<
+  Parameters<JSONRule<MessageIds, Options>['create']>[0],
+  'settings'
+> & {
+  settings: {
+    packageJson?: PluginSettings;
+  };
+};
+
+export type RuleModule = JSONRuleModule | LegacyRuleModule;
 
 export interface LegacySourceCode extends EslintSourceCode {
   ast: PackageAST;
@@ -68,7 +96,7 @@ type InferJsonSchemasTupleType<T extends JSONSchema[]> = {
 /**
  * Rule options type is inferred from the JSON schema by [json-schema-to-ts](https://www.npmjs.com/package/json-schema-to-ts).
  * If you're not satisfied with the inferred type, you may specify it manually in the first type parameter.
- * @deprecated please don't create new jsonc-eslint-parser based rules.  Used createRule instead.
+ * @deprecated please don't create new jsonc-eslint-parser based rules.  Use createRule instead.
  */
 export const createLegacyRule = <
   OptionsOverride extends unknown[] = never,
@@ -95,23 +123,60 @@ export const createLegacyRule = <
   };
 };
 
+/** Marks the properties of an option that are set in `defaultOptions` as always present. */
+type WithDefaults<Option, Default> = Option extends readonly unknown[]
+  ? Option
+  : Option extends object
+    ? Option & Required<Pick<Option, keyof Default & keyof Option>>
+    : Option;
+
 /**
- * Create a `JSONRuleDefinition`, given a definition and rule name.
- * If the rule has message ids and / or options, the type(s) for those, need to be passed in.
+ * The options a rule receives, after ESLint has merged the user's options with `defaultOptions`.
+ * Anything that `defaultOptions` doesn't cover may be `undefined`.
  */
-export const createRule = <MessageIds extends string, RuleOptions extends unknown[] = unknown[]>(
-  rule: JSONRuleDefinition<{ MessageIds: MessageIds; RuleOptions: RuleOptions }> & { name: string },
-): JSONRuleDefinition<{ MessageIds: MessageIds; RuleOptions: RuleOptions }> => {
-  const ruleGroup = rule.meta?.docs?.ruleGroup;
+type ResolvedOptions<Schema extends JSONSchema[], Defaults extends unknown[]> = {
+  [K in keyof Schema]: K extends keyof Defaults
+    ? WithDefaults<InferJsonSchemaType<Schema[K]>, Defaults[K]>
+    : InferJsonSchemaType<Schema[K]> | undefined;
+};
+
+/**
+ * Create a rule for the `json/json` language, given a definition and rule name.
+ * `meta.languages` is set automatically, so rules don't need to declare it themselves.
+ *
+ * The types are inferred, so there's no need to pass any in:
+ * - message ids, from `meta.messages`
+ * - options, from `meta.schema` and `meta.defaultOptions`
+ */
+export const createRule = <
+  MessageIds extends string,
+  const Schema extends JSONSchema[] = [],
+  Defaults extends unknown[] = [],
+>(rule: {
+  create(
+    context: JSONRuleContext<MessageIds, ResolvedOptions<Schema, Defaults>>,
+  ): ReturnType<JSONRule['create']>;
+  meta: Omit<JSONRuleModule['meta'], 'defaultOptions' | 'messages' | 'schema'> & {
+    defaultOptions?: Defaults & NoInfer<InferJsonSchemasTupleType<Schema>>;
+    messages: Record<MessageIds, string>;
+    schema?: Schema;
+  };
+  name: string;
+}): JSONRuleModule => {
+  const ruleGroup = rule.meta.docs?.ruleGroup;
   return {
     create(context) {
-      return isPackageJson(context.filename) ? rule.create(context) : {};
+      return isPackageJson(context.filename)
+        ? // ESLint validates the options against the schema, but only knows them as `unknown[]`
+          rule.create(context as JSONRuleContext<MessageIds, ResolvedOptions<Schema, Defaults>>)
+        : {};
     },
     meta: {
+      languages: ['json/json'],
       ...rule.meta,
       docs: {
-        ...rule.meta?.docs,
-        url: `https://eslint-plugin-package-json.dev/rules/${typeof ruleGroup === 'string' ? `${ruleGroup}/` : ''}${rule.name}/`,
+        ...rule.meta.docs,
+        url: `https://eslint-plugin-package-json.dev/rules/${ruleGroup ? `${ruleGroup}/` : ''}${rule.name}/`,
       },
     },
   };

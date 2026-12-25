@@ -92,7 +92,7 @@ const rules: Record<string, RuleModule> = {
 const recommendedRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
-      .filter(([, rule]) => rule.meta?.docs?.recommended)
+      .filter(([, rule]) => rule.meta.docs?.recommended)
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
 };
@@ -100,7 +100,7 @@ const recommendedRules: Linter.RulesRecord = {
 const stylisticRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
-      .filter(([, rule]) => rule.meta?.docs?.category === 'Stylistic')
+      .filter(([, rule]) => rule.meta.docs?.category === 'Stylistic')
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
 };

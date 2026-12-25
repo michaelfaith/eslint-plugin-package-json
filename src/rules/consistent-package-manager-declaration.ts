@@ -1,15 +1,13 @@
-import type { JSONRuleDefinition } from '@eslint/json';
 import type { AnyNode, MemberNode, ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 import detectIndent from 'detect-indent';
 import { detectNewlineGraceful } from 'detect-newline';
 import type { Rule } from 'eslint';
 import { normalize } from 'verkit';
 
-import { createRule } from '../createRule.ts';
-import { findMembersWithNames, findMemberWithName } from '../utils/findMemberWithNameValue.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMembersWithNames, findMemberWithName } from '../utils/findMemberWithName.ts';
 
 const PREFER_VALUES = ['devEngines', 'packageManager'] as const;
-type PreferValue = (typeof PREFER_VALUES)[number];
 
 interface PackageManagerSpec {
   name: string;
@@ -75,18 +73,7 @@ const isRedundantWith = (source?: PackageManagerSpec, target?: PackageManagerSpe
   source.name === target.name &&
   source.version === target.version;
 
-type MessageIds =
-  | 'moveToDevEngines'
-  | 'moveToPackageManager'
-  | 'preferDevEngines'
-  | 'preferPackageManager'
-  | 'removeDevEnginesPackageManager'
-  | 'removePackageManager';
-interface RuleOptions {
-  prefer: PreferValue;
-}
-
-const rule: JSONRuleDefinition = createRule<MessageIds, [RuleOptions]>({
+const rule: JSONRuleModule = createRule({
   create(context) {
     const prefer = context.options[0].prefer;
 
@@ -165,11 +152,7 @@ const rule: JSONRuleDefinition = createRule<MessageIds, [RuleOptions]>({
     };
 
     return {
-      Object: (node) => {
-        // Bail out if this is not the root object node.
-        if (sourceCode.getParent(node)?.type !== 'Document') {
-          return;
-        }
+      'Document > Object': (node: ObjectNode) => {
         const packageManagerProperty = findMemberWithName(node.members, 'packageManager');
         const devEnginesProperty = findMemberWithName(node.members, 'devEngines');
         const devEngines =
@@ -281,7 +264,6 @@ const rule: JSONRuleDefinition = createRule<MessageIds, [RuleOptions]>({
     },
     fixable: 'code',
     hasSuggestions: true,
-    languages: ['json/json'],
     messages: {
       moveToDevEngines: 'Move the package manager declaration to `devEngines.packageManager`.',
       moveToPackageManager: 'Move the package manager declaration to `packageManager`.',

@@ -13,7 +13,7 @@ import {
 } from 'package-json-scripts-portability';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findLegacyPropertyWithKeyValue } from '../utils/findMemberWithNameValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findLegacyPropertyWithKeyValue.ts';
 import { mapStringLiteralOffsets } from '../utils/mapStringLiteralOffsets.ts';
 import {
   detectPackageManager,

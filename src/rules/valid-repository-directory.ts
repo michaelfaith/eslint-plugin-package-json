@@ -5,7 +5,7 @@ import { findRootSync } from '@altano/repository-tools';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findLegacyPropertyWithKeyValue } from '../utils/findMemberWithNameValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findLegacyPropertyWithKeyValue.ts';
 
 /**
  * Checks if the child path appears at the end of the parent path.
