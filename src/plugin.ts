@@ -156,8 +156,5 @@ export const plugin: Plugin = {
     name,
     version,
   },
-  // ESLint v9's rule type isn't compatible with the types for `json` language rules, so it needs a cast.
-  // Remove when v9 support is dropped.
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- only unnecessary with v10+ types
-  rules: rules as Plugin['rules'],
+  rules,
 };
