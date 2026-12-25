@@ -70,7 +70,6 @@
     "change-case": "^5.4.4",
     "detect-indent": "^8.0.0",
     "detect-newline": "^4.0.1",
-    "eslint-fix-utils": "~0.5.0",
     "eslint-json-compat-utils": "^0.2.3",
     "jsonc-eslint-parser": "^3.1.0",
     "package-json-scripts-portability": "^0.0.4",
