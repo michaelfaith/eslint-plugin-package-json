@@ -121,7 +121,8 @@ export interface Plugin {
     name: string;
     version: string;
   };
-  rules: Record<string, RuleModule>;
+  /** Typed with ESLint's own rule type, so that it matches whichever version of ESLint is installed. */
+  rules: NonNullable<ESLint.Plugin['rules']>;
 }
 
 export const plugin: Plugin = {
@@ -155,5 +156,8 @@ export const plugin: Plugin = {
     name,
     version,
   },
-  rules,
+  // ESLint v9's rule type isn't compatible with the types for `json` language rules, so it needs a cast.
+  // Remove when v9 support is dropped.
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- only unnecessary with v10+ types
+  rules: rules as Plugin['rules'],
 };
