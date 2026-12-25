@@ -1,10 +1,16 @@
+import type { Linter } from 'eslint';
 import packageJson from 'eslint-plugin-package-json';
-import { defineConfig } from 'eslint/config';
 
-export default defineConfig([
+// This project is pinned to the minimum version of ESLint that we support, which
+// doesn't have `defineConfig` (added in v9.22.0).
+const config: Linter.Config[] = [
   // Shared configs
   {
-    extends: [packageJson.configs.recommended, packageJson.configs.stylistic],
+    ...packageJson.configs.recommended,
+    files: ['package.json'],
+  },
+  {
+    ...packageJson.configs.stylistic,
     files: ['package.json'],
   },
   // Direct registration. Only this form checks that the plugin itself is
@@ -18,4 +24,6 @@ export default defineConfig([
       'package-json/require-name': 'error',
     },
   },
-]);
+];
+
+export default config;

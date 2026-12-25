@@ -15,7 +15,7 @@ importers:
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-package-json:
         specifier: file:../..
-        version: file:..(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))
+        version: file:..(eslint@10.17.0(supports-color@7.2.0))
 
   experimental-rules:
     devDependencies:
@@ -27,7 +27,7 @@ importers:
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-package-json:
         specifier: file:../..
-        version: file:..(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))
+        version: file:..(eslint@10.17.0(supports-color@7.2.0))
 
   types-eslint-10:
     devDependencies:
@@ -36,7 +36,7 @@ importers:
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-package-json:
         specifier: file:../..
-        version: file:..(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))
+        version: file:..(eslint@10.17.0(supports-color@7.2.0))
       typescript:
         specifier: 7.1.2
         version: 7.1.2
@@ -44,11 +44,11 @@ importers:
   types-eslint-9:
     devDependencies:
       eslint:
-        specifier: 9.39.5
-        version: 9.39.5(supports-color@7.2.0)
+        specifier: 9.15.0
+        version: 9.15.0(supports-color@7.2.0)
       eslint-plugin-package-json:
         specifier: file:../..
-        version: file:..(@eslint/json@2.1.2)(eslint@9.39.5(supports-color@7.2.0))
+        version: file:..(eslint@9.15.0(supports-color@7.2.0))
       typescript:
         specifier: 7.1.2
         version: 7.1.2
@@ -78,24 +78,24 @@ packages:
     resolution: {integrity: sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==}
     engines: {node: ^12.0.0 || ^14.0.0 || >=16.0.0}
 
-  '@eslint/config-array@0.21.2':
-    resolution: {integrity: sha512-nJl2KGTlrf9GjLimgIru+V/mzgSK0ABCDQRvxw5BjURL7WfH5uoWmizbH7QB6MmnMBd8cIC9uceWnezL1VZWWw==}
+  '@eslint/config-array@0.19.2':
+    resolution: {integrity: sha512-GNKqxfHG2ySmJOBSHg7LxeUx4xpuCoFjacmlCoYWEbaPXLwvfIjixRI12xCQZeULksQb23uiA8F40w5TojpV7w==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@eslint/config-array@0.23.7':
     resolution: {integrity: sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/config-helpers@0.4.2':
-    resolution: {integrity: sha512-gBrxN88gOIf3R7ja5K9slwNayVcZgK6SOUORm2uBzTeIEfeVaIhOpCtTox3P6R7o2jLFwLFTLnC7kU/RGcYEgw==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
-
   '@eslint/config-helpers@0.7.0':
     resolution: {integrity: sha512-DObd/KKUsU+FaFv4PLxSRenpXfQWmPXXP3pPZ6/K1PCrMu2vQpMDMuQe/BqYeoLcz8ro0bVDF1RxOJgfVEdhUw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/core@0.17.0':
-    resolution: {integrity: sha512-yL/sLrpmtDaFEiUj1osRP4TI2MDz1AddJL+jZ7KSqvBuliN4xqYY54IfdN8qD8Toa6g1iloph1fxQNkjOxrrpQ==}
+  '@eslint/core@0.13.0':
+    resolution: {integrity: sha512-yfkgDw1KR66rkT5A8ci4irzDysN7FRpq3ttJolR88OqQikAWqwA8j5VZyas+vjyBNFIJ7MfybJ9plMILI2UrCw==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@eslint/core@0.9.1':
+    resolution: {integrity: sha512-GuUdqkyyzQI5RMIWkHhvTWLCyLo1jNK3vzkSyaExH5kHPDHcuL2VOpHjmMY+y3+NC69qAKToBqldTBgYeLSr9Q==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@eslint/core@1.2.1':
@@ -106,8 +106,8 @@ packages:
     resolution: {integrity: sha512-F42g89Qd5oAWtp0k0nnSrjziAKza7w8SVT4mStc18LZMaRb4J1HQAHLCalEtDCxrTuksx7NU9qsmeLwpOfPqWw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@eslint/js@9.39.5':
-    resolution: {integrity: sha512-QywQuszQh77pIXCsq998c8hbhSTI/azTty1Z6N53dmAudKHhy573j3yvRLsX2BSp8YpLtoCEG8E9DJe+8zUh4A==}
+  '@eslint/js@9.15.0':
+    resolution: {integrity: sha512-tMTqrY+EzbXmKJR5ToI8lxu7jaN5EdmrBFJpQk5JmSlyLsx6o4t27r883K5xsLuCYCpfKBCGswMSWXsM+jB7lg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@eslint/json@2.1.2':
@@ -122,8 +122,8 @@ packages:
     resolution: {integrity: sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/plugin-kit@0.4.1':
-    resolution: {integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==}
+  '@eslint/plugin-kit@0.2.8':
+    resolution: {integrity: sha512-ZAoA40rNMPwSm+AeHpCq8STiNAwzWLJuP8Xv4CHIc9wv/PSuExjMrmjfYNj682vW0OOiZ1HKxzvjQr9XZIisQA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@eslint/plugin-kit@0.7.3':
@@ -446,8 +446,8 @@ packages:
       jiti:
         optional: true
 
-  eslint@9.39.5:
-    resolution: {integrity: sha512-DgZS62aPLXKlnxILS/AYCoRvHaZeXceIzlXPkkGGzJWSow1aEk0lbTlxUSlyjC8jcaKxAdOnTDz+o1JFSBsyjw==}
+  eslint@9.15.0:
+    resolution: {integrity: sha512-7CrWySmIibCgT1Os28lUU6upBshZ+GxybLOrmRzi08kS8MBuO8QA7pXEgYgY5W8vK3e74xv0lpjo9DbaGU9Rkw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     deprecated: This version is no longer supported. Please see https://eslint.org/version-support for other options.
     hasBin: true
@@ -583,6 +583,10 @@ packages:
   json-buffer@3.0.1:
     resolution: {integrity: sha512-4bV5BfR2mqfQTJm+V5tPPdf+ZpuhiIvTuAB5g8kcrXOZpTT/QwwVRWBywX1ozr6lEuPdbHxwaJlm9G6mI2sfSQ==}
 
+  json-schema-to-ts@3.1.1:
+    resolution: {integrity: sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==}
+    engines: {node: '>=16'}
+
   json-schema-traverse@0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
 
@@ -647,9 +651,9 @@ packages:
     resolution: {integrity: sha512-uTFLbf4VURfTIfU1Or1iA0DmF+bC5KmwPXK/kRCgGcHc8ctf7tMh4OvHqyHvd1jCEkjbop67J1sZmp+p4iDDnw==}
     engines: {node: '>=22'}
 
-  package-json-validator@1.6.1:
-    resolution: {integrity: sha512-eyl3DGFoxdUO0RA1Ym+H11S6P2XWIlA6Sy2PbvslbwFJ14kkz+FgX1Br3MaebrvLY3Q10Iih3PsL3741vsevrA==}
-    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+  package-json-validator@2.0.2:
+    resolution: {integrity: sha512-BQJaf3D4gnZ8XZfb5HJTAwU4Atwq+0g/nTTuXp//Y08w9/AWxMfn/l/FH/weNNVH7NKY+zjjVR2RRjlDOKXfjA==}
+    engines: {node: ^22.22.2 || ^24.15.0 || >= 26.0.0}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -801,14 +805,14 @@ snapshots:
       eslint: 10.17.0(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
-  '@eslint-community/eslint-utils@4.10.1(eslint@9.39.5(supports-color@7.2.0))':
+  '@eslint-community/eslint-utils@4.10.1(eslint@9.15.0(supports-color@7.2.0))':
     dependencies:
-      eslint: 9.39.5(supports-color@7.2.0)
+      eslint: 9.15.0(supports-color@7.2.0)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.4': {}
 
-  '@eslint/config-array@0.21.2(supports-color@7.2.0)':
+  '@eslint/config-array@0.19.2(supports-color@7.2.0)':
     dependencies:
       '@eslint/object-schema': 2.1.7
       debug: 4.4.3(supports-color@7.2.0)
@@ -824,15 +828,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@eslint/config-helpers@0.4.2':
-    dependencies:
-      '@eslint/core': 0.17.0
-
   '@eslint/config-helpers@0.7.0':
     dependencies:
       '@eslint/core': 1.2.1
 
-  '@eslint/core@0.17.0':
+  '@eslint/core@0.13.0':
+    dependencies:
+      '@types/json-schema': 7.0.15
+
+  '@eslint/core@0.9.1':
     dependencies:
       '@types/json-schema': 7.0.15
 
@@ -854,7 +858,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@eslint/js@9.39.5': {}
+  '@eslint/js@9.15.0': {}
 
   '@eslint/json@2.1.2':
     dependencies:
@@ -867,9 +871,9 @@ snapshots:
 
   '@eslint/object-schema@3.0.5': {}
 
-  '@eslint/plugin-kit@0.4.1':
+  '@eslint/plugin-kit@0.2.8':
     dependencies:
-      '@eslint/core': 0.17.0
+      '@eslint/core': 0.13.0
       levn: 0.4.1
 
   '@eslint/plugin-kit@0.7.3':
@@ -1056,10 +1060,10 @@ snapshots:
       '@types/estree': 1.0.11
       eslint: 10.17.0(supports-color@7.2.0)
 
-  eslint-fix-utils@0.5.0(@types/estree@1.0.11)(eslint@9.39.5(supports-color@7.2.0)):
+  eslint-fix-utils@0.5.0(@types/estree@1.0.11)(eslint@9.15.0(supports-color@7.2.0)):
     dependencies:
       '@types/estree': 1.0.11
-      eslint: 9.39.5(supports-color@7.2.0)
+      eslint: 9.15.0(supports-color@7.2.0)
 
   eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2):
     dependencies:
@@ -1069,15 +1073,15 @@ snapshots:
     optionalDependencies:
       '@eslint/json': 2.1.2
 
-  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@9.39.5(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2):
+  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@9.15.0(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2):
     dependencies:
-      eslint: 9.39.5(supports-color@7.2.0)
+      eslint: 9.15.0(supports-color@7.2.0)
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.2
     optionalDependencies:
       '@eslint/json': 2.1.2
 
-  eslint-plugin-package-json@file:..(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0)):
+  eslint-plugin-package-json@file:..(eslint@10.17.0(supports-color@7.2.0)):
     dependencies:
       '@altano/repository-tools': 2.1.3
       '@eslint/json': 2.1.2
@@ -1088,33 +1092,32 @@ snapshots:
       eslint: 10.17.0(supports-color@7.2.0)
       eslint-fix-utils: 0.5.0(@types/estree@1.0.11)(eslint@10.17.0(supports-color@7.2.0))
       eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
+      json-schema-to-ts: 3.1.1
       jsonc-eslint-parser: 3.3.2
       package-json-scripts-portability: 0.0.4
-      package-json-validator: 1.6.1
+      package-json-validator: 2.0.2
       sort-object-keys: 2.1.0
       sort-package-json: 4.1.0
       verkit: 0.5.0
-    optionalDependencies:
-      '@eslint/json': 2.1.2
 
-  eslint-plugin-package-json@file:..(@eslint/json@2.1.2)(eslint@9.39.5(supports-color@7.2.0)):
+  eslint-plugin-package-json@file:..(eslint@9.15.0(supports-color@7.2.0)):
     dependencies:
       '@altano/repository-tools': 2.1.3
+      '@eslint/json': 2.1.2
       '@types/estree': 1.0.11
       change-case: 5.4.4
       detect-indent: 8.0.0
       detect-newline: 4.0.1
-      eslint: 9.39.5(supports-color@7.2.0)
-      eslint-fix-utils: 0.5.0(@types/estree@1.0.11)(eslint@9.39.5(supports-color@7.2.0))
-      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@9.39.5(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
+      eslint: 9.15.0(supports-color@7.2.0)
+      eslint-fix-utils: 0.5.0(@types/estree@1.0.11)(eslint@9.15.0(supports-color@7.2.0))
+      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@9.15.0(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
+      json-schema-to-ts: 3.1.1
       jsonc-eslint-parser: 3.3.2
       package-json-scripts-portability: 0.0.4
-      package-json-validator: 1.6.1
+      package-json-validator: 2.0.2
       sort-object-keys: 2.1.0
       sort-package-json: 4.1.0
       verkit: 0.5.0
-    optionalDependencies:
-      '@eslint/json': 2.1.2
 
   eslint-scope@8.4.0:
     dependencies:
@@ -1167,20 +1170,20 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint@9.39.5(supports-color@7.2.0):
+  eslint@9.15.0(supports-color@7.2.0):
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@9.39.5(supports-color@7.2.0))
+      '@eslint-community/eslint-utils': 4.10.1(eslint@9.15.0(supports-color@7.2.0))
       '@eslint-community/regexpp': 4.12.4
-      '@eslint/config-array': 0.21.2(supports-color@7.2.0)
-      '@eslint/config-helpers': 0.4.2
-      '@eslint/core': 0.17.0
+      '@eslint/config-array': 0.19.2(supports-color@7.2.0)
+      '@eslint/core': 0.9.1
       '@eslint/eslintrc': 3.3.7(supports-color@7.2.0)
-      '@eslint/js': 9.39.5
-      '@eslint/plugin-kit': 0.4.1
+      '@eslint/js': 9.15.0
+      '@eslint/plugin-kit': 0.2.8
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
       '@types/estree': 1.0.11
+      '@types/json-schema': 7.0.15
       ajv: 6.15.0
       chalk: 4.1.2
       cross-spawn: 7.1.2
@@ -1313,6 +1316,11 @@ snapshots:
 
   json-buffer@3.0.1: {}
 
+  json-schema-to-ts@3.1.1:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      ts-algebra: 2.0.0
+
   json-schema-traverse@0.4.1: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
@@ -1387,10 +1395,10 @@ snapshots:
 
   package-json-validator@2.0.2:
     dependencies:
-      npm-package-arg: 13.0.2
-      semver: 7.8.6
-      validate-npm-package-license: 3.0.4
-      validate-npm-package-name: 7.0.2
+      npm-package-arg: 14.0.0
+      validate-npm-package-license: 4.0.0
+      validate-npm-package-name: 8.0.0
+      verkit: 0.5.0
 
   parent-module@1.0.1:
     dependencies:
