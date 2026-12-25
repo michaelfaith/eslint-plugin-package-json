@@ -40,7 +40,6 @@ const require = createRequire(import.meta.url);
 /** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
 const legacyRules: Record<string, LegacyRuleModule> = {
   'bin-name-casing': binNameCasing,
-  'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
   'exports-subpaths-style': exportsSubpathsStyle,
   'no-empty-fields': noEmptyFields,
@@ -85,12 +84,15 @@ for (const rule of Object.values(wrappedRules)) {
 }
 
 // All rules: New rules and Legacy rules wrapped by `eslint-json-compat-utils`
-const rules: Record<string, RuleModule> = { ...wrappedRules };
+const rules: Record<string, RuleModule> = {
+  'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
+  ...wrappedRules,
+};
 
 const recommendedRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
-      .filter(([, rule]) => rule.meta.docs?.recommended)
+      .filter(([, rule]) => rule.meta?.docs?.recommended)
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
 };
@@ -98,7 +100,7 @@ const recommendedRules: Linter.RulesRecord = {
 const stylisticRules: Linter.RulesRecord = {
   ...Object.fromEntries(
     Object.entries(rules)
-      .filter(([, rule]) => rule.meta.docs?.category === 'Stylistic')
+      .filter(([, rule]) => rule.meta?.docs?.category === 'Stylistic')
       .map(([name]) => ['package-json/' + name, 'error' as const]),
   ),
 };

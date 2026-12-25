@@ -1,7 +1,7 @@
 import rule from '../../rules/restrict-top-level-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('restrict-top-level-properties', rule, {
+legacyRuleTester.run('restrict-top-level-properties', rule, {
   invalid: [
     {
       code: `{

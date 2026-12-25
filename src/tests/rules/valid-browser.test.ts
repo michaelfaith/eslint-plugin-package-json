@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('valid-browser', rules['valid-browser'], {
+legacyRuleTester.run('valid-browser', rules['valid-browser'], {
   invalid: [
     {
       code: `{

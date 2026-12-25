@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findMemberWithNameValue.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const providerRegexes = {
@@ -104,16 +104,16 @@ const rule = createLegacyRule({
 
       const { properties } = node.value;
 
-      if (findPropertyWithKeyValue(properties, 'directory')) {
+      if (findLegacyPropertyWithKeyValue(properties, 'directory')) {
         return;
       }
 
-      const typeProperty = findPropertyWithKeyValue(properties, 'type');
+      const typeProperty = findLegacyPropertyWithKeyValue(properties, 'type');
       if (typeProperty?.value.type !== 'JSONLiteral' || typeProperty.value.value !== 'git') {
         return;
       }
 
-      const urlProperty = findPropertyWithKeyValue(properties, 'url');
+      const urlProperty = findLegacyPropertyWithKeyValue(properties, 'url');
 
       if (
         urlProperty?.value.type !== 'JSONLiteral' ||

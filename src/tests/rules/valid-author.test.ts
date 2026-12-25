@@ -2,7 +2,7 @@ import { beforeEach, describe, vi } from 'vitest';
 
 import rule from '../../rules/valid-author.ts';
 import { getGitAuthor } from '../../utils/git/index.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
 vi.mock('../../utils/git/index.ts', () => ({
   getGitAuthor: vi.fn(),
@@ -17,7 +17,7 @@ describe('valid-author', () => {
       });
     });
 
-    ruleTester.run('valid-author', rule, {
+    legacyRuleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{
@@ -423,7 +423,7 @@ describe('valid-author', () => {
       vi.mocked(getGitAuthor).mockReturnValue(undefined);
     });
 
-    ruleTester.run('valid-author', rule, {
+    legacyRuleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{

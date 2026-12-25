@@ -1,7 +1,7 @@
 import rule from '../../rules/require-override-restrictions.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('require-override-restrictions', rule, {
+legacyRuleTester.run('require-override-restrictions', rule, {
   invalid: [
     {
       code: '{"overrides":{"path-to-regexp":"0.1.13"}}',

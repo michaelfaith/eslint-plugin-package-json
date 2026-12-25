@@ -1,7 +1,7 @@
 import rule from '../../rules/restrict-private-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('restrict-private-properties', rule, {
+legacyRuleTester.run('restrict-private-properties', rule, {
   invalid: [
     // Default blocked properties: files (non-empty, with suggestion)
     {

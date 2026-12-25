@@ -1,3 +1,4 @@
+import type { JSONRuleDefinition } from '@eslint/json';
 import type { AST as ESLintAST, SourceCode as EslintSourceCode, Rule } from 'eslint';
 import type * as ESTree from 'estree';
 import type { FromSchema as InferJsonSchemaType, JSONSchema } from 'json-schema-to-ts';
@@ -36,7 +37,7 @@ export interface LegacyRuleContext<Options extends unknown[] = unknown[]> extend
   settings: {
     packageJson?: PluginSettings;
   };
-  sourceCode: SourceCode;
+  sourceCode: LegacySourceCode;
 }
 
 export interface LegacyRuleModule<
@@ -54,9 +55,9 @@ export interface LegacyRuleModule<
     schema?: Schema;
   };
 }
-export type RuleModule = LegacyRuleModule; // | NewRuleModule;
+export type RuleModule = JSONRuleDefinition | LegacyRuleModule;
 
-export interface SourceCode extends EslintSourceCode {
+export interface LegacySourceCode extends EslintSourceCode {
   ast: PackageAST;
 }
 
@@ -69,7 +70,7 @@ type InferJsonSchemasTupleType<T extends JSONSchema[]> = {
  * If you're not satisfied with the inferred type, you may specify it manually in the first type parameter.
  * @deprecated please don't create new jsonc-eslint-parser based rules.  Used createRule instead.
  */
-export function createLegacyRule<
+export const createLegacyRule = <
   OptionsOverride extends unknown[] = never,
   const Schema extends JSONSchema[] = JSONSchema[],
   // `[T] extends [never]` correctly checks if `T` is `never`, see https://www.typescriptlang.org/docs/handbook/2/conditional-types.html#distributive-conditional-types
@@ -78,7 +79,7 @@ export function createLegacyRule<
     : OptionsOverride,
 >(
   rule: LegacyRuleModule<_OptionsResolved, Schema> & { name: string },
-): LegacyRuleModule<_OptionsResolved, Schema> {
+): LegacyRuleModule<_OptionsResolved, Schema> => {
   const ruleGroup = rule.meta.docs?.ruleGroup;
   return {
     create(context) {
@@ -92,4 +93,26 @@ export function createLegacyRule<
       },
     },
   };
-}
+};
+
+/**
+ * Create a `JSONRuleDefinition`, given a definition and rule name.
+ * If the rule has message ids and / or options, the type(s) for those, need to be passed in.
+ */
+export const createRule = <MessageIds extends string, RuleOptions extends unknown[] = unknown[]>(
+  rule: JSONRuleDefinition<{ MessageIds: MessageIds; RuleOptions: RuleOptions }> & { name: string },
+): JSONRuleDefinition<{ MessageIds: MessageIds; RuleOptions: RuleOptions }> => {
+  const ruleGroup = rule.meta?.docs?.ruleGroup;
+  return {
+    create(context) {
+      return isPackageJson(context.filename) ? rule.create(context) : {};
+    },
+    meta: {
+      ...rule.meta,
+      docs: {
+        ...rule.meta?.docs,
+        url: `https://eslint-plugin-package-json.dev/rules/${typeof ruleGroup === 'string' ? `${ruleGroup}/` : ''}${rule.name}/`,
+      },
+    },
+  };
+};

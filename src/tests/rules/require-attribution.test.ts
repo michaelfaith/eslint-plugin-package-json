@@ -1,7 +1,7 @@
 import rule from '../../rules/require-attribution.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('require-attribution', rule, {
+legacyRuleTester.run('require-attribution', rule, {
   invalid: [
     {
       code: '{}',

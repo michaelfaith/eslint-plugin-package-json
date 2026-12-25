@@ -1,7 +1,7 @@
 import rule from '../../rules/no-redundant-files.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('no-redundant-files', rule, {
+legacyRuleTester.run('no-redundant-files', rule, {
   invalid: [
     {
       code: `{

@@ -1,7 +1,7 @@
 import rule from '../../rules/prefer-rolling-workspace-spec.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('prefer-rolling-workspace-spec', rule, {
+legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
   invalid: [
     ...['dependencies', 'devDependencies'].map((dependencyType) => ({
       code: `{

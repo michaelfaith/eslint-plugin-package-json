@@ -1,7 +1,7 @@
 import rule from '../../rules/scripts-name-casing.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('scripts-name-casing', rule, {
+legacyRuleTester.run('scripts-name-casing', rule, {
   invalid: [
     {
       code: `{

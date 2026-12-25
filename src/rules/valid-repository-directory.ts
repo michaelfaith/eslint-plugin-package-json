@@ -5,7 +5,7 @@ import { findRootSync } from '@altano/repository-tools';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findMemberWithNameValue.ts';
 
 /**
  * Checks if the child path appears at the end of the parent path.
@@ -42,7 +42,10 @@ const rule = createLegacyRule({
           value: AST.JSONObjectExpression;
         },
       ) {
-        const directoryProperty = findPropertyWithKeyValue(node.value.properties, 'directory');
+        const directoryProperty = findLegacyPropertyWithKeyValue(
+          node.value.properties,
+          'directory',
+        );
         if (
           directoryProperty?.value.type !== 'JSONLiteral' ||
           typeof directoryProperty.value.value !== 'string'

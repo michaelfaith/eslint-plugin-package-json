@@ -1,7 +1,7 @@
 import rule from '../../rules/bin-name-casing.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('bin-name-casing', rule, {
+legacyRuleTester.run('bin-name-casing', rule, {
   invalid: [
     {
       code: `{

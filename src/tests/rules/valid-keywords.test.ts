@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('valid-keywords', rules['valid-keywords'], {
+legacyRuleTester.run('valid-keywords', rules['valid-keywords'], {
   invalid: [
     {
       code: `{

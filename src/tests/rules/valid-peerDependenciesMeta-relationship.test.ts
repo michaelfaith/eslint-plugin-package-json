@@ -1,7 +1,7 @@
 import rule from '../../rules/valid-peerDependenciesMeta-relationship.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('valid-peerDependenciesMeta-relationship', rule, {
+legacyRuleTester.run('valid-peerDependenciesMeta-relationship', rule, {
   invalid: [
     {
       code: `{

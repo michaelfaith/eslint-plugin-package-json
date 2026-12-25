@@ -1,7 +1,7 @@
 import rule, { DEPENDENCY_TYPES } from '../../rules/restrict-dist-tags.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('restrict-dist-tags', rule, {
+legacyRuleTester.run('restrict-dist-tags', rule, {
   invalid: [
     ...DEPENDENCY_TYPES.map((dependencyType) => ({
       code: `{

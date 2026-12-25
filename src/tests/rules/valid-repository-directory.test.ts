@@ -1,9 +1,9 @@
 import path from 'node:path';
 
 import rule from '../../rules/valid-repository-directory.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('valid-repository-directory (no repository)', rule, {
+legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
   invalid: [
     {
       code: `{
@@ -103,7 +103,7 @@ ruleTester.run('valid-repository-directory (no repository)', rule, {
 });
 
 const thisRepoDirectory = path.resolve(import.meta.dirname, '..', '..', '..');
-ruleTester.run('valid-repository-directory (this repository)', rule, {
+legacyRuleTester.run('valid-repository-directory (this repository)', rule, {
   invalid: [
     {
       code: `{
