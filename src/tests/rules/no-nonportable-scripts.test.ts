@@ -5,7 +5,7 @@ import { expect, vi } from 'vitest';
 import rule from '../../rules/no-nonportable-scripts.ts';
 import type * as DetectPackageManager from '../../utils/packageManager/detectPackageManager.ts';
 import { detectPackageManager } from '../../utils/packageManager/detectPackageManager.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
 // Otherwise, packages that don't declare a package manager would get this repository's pnpm
 vi.mock('../../utils/packageManager/detectPackageManager.ts', async (importOriginal) => ({
@@ -47,7 +47,7 @@ function packageJson(scripts: Record<string, string>, extra: Record<string, unkn
   return JSON.stringify({ ...extra, scripts }, null, 2);
 }
 
-ruleTester.run('no-nonportable-scripts', rule, {
+legacyRuleTester.run('no-nonportable-scripts', rule, {
   invalid: [
     {
       code: `{

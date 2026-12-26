@@ -1,7 +1,7 @@
 import rule from '../../rules/consistent-property-aliases.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('consistent-property-aliases', rule, {
+legacyRuleTester.run('consistent-property-aliases', rule, {
   invalid: [
     {
       code: `{ "licence": "MIT" }`,

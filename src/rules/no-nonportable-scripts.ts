@@ -13,7 +13,7 @@ import {
 } from 'package-json-scripts-portability';
 
 import { createLegacyRule } from '../createRule.ts';
-import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
+import { findLegacyPropertyWithKeyValue } from '../utils/findLegacyPropertyWithKeyValue.ts';
 import { mapStringLiteralOffsets } from '../utils/mapStringLiteralOffsets.ts';
 import {
   detectPackageManager,
@@ -39,7 +39,7 @@ const DEPENDENCY_PROPERTIES: readonly string[] = [
  */
 const getDependencyNames = (node: AST.JSONObjectExpression) =>
   DEPENDENCY_PROPERTIES.flatMap((key) => {
-    const dependencies = findPropertyWithKeyValue(node.properties, key)?.value;
+    const dependencies = findLegacyPropertyWithKeyValue(node.properties, key)?.value;
     return dependencies?.type === 'JSONObjectExpression'
       ? dependencies.properties.flatMap((property) =>
           isJSONStringLiteral(property.key) ? [property.key.value] : [],
@@ -60,7 +60,7 @@ const PACKAGE_MANAGER_RUNNERS: readonly Runner[] = RUNNERS.filter((runner) => ru
  * @returns The supported platforms
  */
 const getPackagePlatforms = (node: AST.JSONObjectExpression): readonly Platform[] => {
-  const os = findPropertyWithKeyValue(node.properties, 'os')?.value;
+  const os = findLegacyPropertyWithKeyValue(node.properties, 'os')?.value;
   // Without any strings (e.g. without `os`), all platforms are allowed
   const values = (os?.type === 'JSONArrayExpression' ? os.elements : [os]).flatMap((element) =>
     element && isJSONStringLiteral(element) ? [element.value] : [],
@@ -99,8 +99,11 @@ const getPackageRunners = (
   node: AST.JSONObjectExpression,
   cwd: string,
 ): readonly Runner[] | undefined => {
-  const packageManagerField = findPropertyWithKeyValue(node.properties, 'packageManager')?.value;
-  const devEngines = findPropertyWithKeyValue(node.properties, 'devEngines')?.value;
+  const packageManagerField = findLegacyPropertyWithKeyValue(
+    node.properties,
+    'packageManager',
+  )?.value;
+  const devEngines = findLegacyPropertyWithKeyValue(node.properties, 'devEngines')?.value;
   const packageManager =
     getNameAndVersion({
       // Its shape is checked there
@@ -145,12 +148,12 @@ const rule = createLegacyRule({
 
     return {
       'Program > JSONExpressionStatement > JSONObjectExpression'(node: AST.JSONObjectExpression) {
-        const scripts = findPropertyWithKeyValue(node.properties, 'scripts')?.value;
+        const scripts = findLegacyPropertyWithKeyValue(node.properties, 'scripts')?.value;
         if (scripts?.type !== 'JSONObjectExpression') {
           return;
         }
 
-        const privateValue = findPropertyWithKeyValue(node.properties, 'private')?.value;
+        const privateValue = findLegacyPropertyWithKeyValue(node.properties, 'private')?.value;
         const isPublishable = !(
           privateValue?.type === 'JSONLiteral' && privateValue.value === true
         );

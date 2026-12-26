@@ -1,5 +1,5 @@
 import type { PluginSettings } from './createRule.ts';
-import { plugin } from './plugin.ts';
+import { type Plugin, plugin } from './plugin.ts';
 
 export type { Plugin } from './plugin.ts';
 
@@ -8,6 +8,6 @@ export type PackageJsonPluginSettings = PluginSettings;
 export type { PluginSettings };
 
 export const configs = plugin.configs;
-export const rules = plugin.rules;
+export const rules: Plugin['rules'] = plugin.rules;
 
 export default plugin;

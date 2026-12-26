@@ -1,7 +1,7 @@
 import rule from '../../rules/unique-dependencies.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('unique-dependencies', rule, {
+legacyRuleTester.run('unique-dependencies', rule, {
   invalid: [
     {
       code: `{

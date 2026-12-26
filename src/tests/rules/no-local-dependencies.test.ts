@@ -1,7 +1,7 @@
 import rule from '../../rules/no-local-dependencies.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('no-local-dependencies', rule, {
+legacyRuleTester.run('no-local-dependencies', rule, {
   invalid: [
     {
       code: `{

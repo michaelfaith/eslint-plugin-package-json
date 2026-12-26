@@ -1,7 +1,7 @@
 import rule from '../../rules/exports-subpaths-style.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('exports-subpaths-style', rule, {
+legacyRuleTester.run('exports-subpaths-style', rule, {
   invalid: [
     // ============================================================
     // Explicit mode (default) - implicit formats → explicit

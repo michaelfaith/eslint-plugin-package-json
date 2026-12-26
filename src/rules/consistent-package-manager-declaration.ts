@@ -1,15 +1,13 @@
+import type { AnyNode, MemberNode, ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 import detectIndent from 'detect-indent';
 import { detectNewlineGraceful } from 'detect-newline';
 import type { Rule } from 'eslint';
-import { type AST, getStaticJSONValue } from 'jsonc-eslint-parser';
 import { normalize } from 'verkit';
 
-import { createLegacyRule } from '../createRule.ts';
-import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMembersWithNames, findMemberWithName } from '../utils/findMemberWithName.ts';
 
 const PREFER_VALUES = ['devEngines', 'packageManager'] as const;
-type PreferValue = (typeof PREFER_VALUES)[number];
 
 interface PackageManagerSpec {
   name: string;
@@ -28,8 +26,8 @@ const PACKAGE_MANAGER_NAME_REGEX = /^[^@\s]+$/;
 
 const isExactVersion = (version: string) => normalize(version) === version;
 
-const parsePackageManagerField = (node: AST.JSONExpression): PackageManagerSpec | undefined => {
-  if (!isJSONStringLiteral(node)) {
+const parsePackageManagerField = (node: ValueNode): PackageManagerSpec | undefined => {
+  if (node.type !== 'String') {
     return undefined;
   }
 
@@ -41,22 +39,27 @@ const parsePackageManagerField = (node: AST.JSONExpression): PackageManagerSpec 
     : undefined;
 };
 
-const parseDevEnginesPackageManager = (
-  node: AST.JSONExpression,
-): PackageManagerSpec | undefined => {
-  if (node.type !== 'JSONObjectExpression') {
+const parseDevEnginesPackageManager = (node: ValueNode): PackageManagerSpec | undefined => {
+  if (node.type !== 'Object') {
     return undefined;
   }
 
-  const { name, version, ...rest } = getStaticJSONValue(node);
+  const [nameMember, versionMember] = findMembersWithNames(node.members, ['name', 'version']);
+
+  if (!nameMember || !versionMember) {
+    return undefined;
+  }
+
+  const name = nameMember.value;
+  const version = versionMember.value;
 
   // The `packageManager` field only accepts a plain name and an exact version (not a range),
   // and doesn't support `onFail` (or anything else)
-  return typeof name === 'string' &&
-    PACKAGE_MANAGER_NAME_REGEX.test(name) &&
-    typeof version === 'string' &&
-    isExactVersion(version)
-    ? { name, version, isLossy: Object.keys(rest).length > 0 }
+  return name.type === 'String' &&
+    PACKAGE_MANAGER_NAME_REGEX.test(name.value) &&
+    version.type === 'String' &&
+    isExactVersion(version.value)
+    ? { name: name.value, version: version.value, isLossy: node.members.length > 2 }
     : undefined;
 };
 
@@ -70,54 +73,54 @@ const isRedundantWith = (source?: PackageManagerSpec, target?: PackageManagerSpe
   source.name === target.name &&
   source.version === target.version;
 
-/**
- * Removes a property that has at least one sibling, along with its separating
- * comma and whitespace, so that no blank line is left behind.
- */
-const removeProperty = (fixer: Rule.RuleFixer, property: AST.JSONProperty) => {
-  const { properties } = property.parent;
-  const index = properties.indexOf(property);
-  const nextProperty = properties.at(index + 1);
-
-  return fixer.removeRange(
-    nextProperty
-      ? [property.range[0], nextProperty.range[0]]
-      : [properties[index - 1].range[1], property.range[1]],
-  );
-};
-
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const prefer: PreferValue = context.options[0]?.prefer ?? 'devEngines';
+    const prefer = context.options[0].prefer;
 
     const { sourceCode } = context;
     const { text } = sourceCode;
 
-    const indentedNewline = (indent: string) => detectNewlineGraceful(text) + indent;
+    /**
+     * Removes a property that has at least one sibling, along with its separating
+     * comma and whitespace, so that no blank line is left behind.
+     */
+    const removeProperty = (fixer: Rule.RuleFixer, property: MemberNode, parent: ObjectNode) => {
+      const { members } = parent;
+      const index = members.indexOf(property);
+      const nextProperty = members.at(index + 1);
 
-    const formatJson = (value: unknown, baseIndent: string) => {
+      const [propertyStart, propertyEnd] = sourceCode.getRange(property);
+      return fixer.removeRange(
+        nextProperty
+          ? [propertyStart, sourceCode.getRange(nextProperty)[0]]
+          : [sourceCode.getRange(members[index - 1])[1], propertyEnd],
+      );
+    };
+
+    const indentedNewline = (indent: string): string => detectNewlineGraceful(text) + indent;
+
+    const formatJson = (value: unknown, baseIndent: string): string => {
       const { indent, type } = detectIndent(text);
       const indentUnit = type === 'tab' ? '\t' : indent;
       return JSON.stringify(value, null, indentUnit).split('\n').join(indentedNewline(baseIndent));
     };
 
-    const getLineIndent = (node: AST.JSONNode) => {
+    const getLineIndent = (node: AnyNode): string => {
       const line = sourceCode.lines[node.loc.start.line - 1];
       return line.slice(0, line.length - line.trimStart().length);
     };
 
     const addProperty = (
       fixer: Rule.RuleFixer,
-      object: AST.JSONObjectExpression,
+      object: ObjectNode,
       key: string,
       value: unknown,
     ) => {
-      const lastProperty = object.properties.at(-1);
+      const lastProperty = object.members.at(-1);
       if (lastProperty) {
         const indent = getLineIndent(lastProperty);
         return fixer.insertTextAfterRange(
-          lastProperty.range,
+          sourceCode.getRange(lastProperty),
           `,${indentedNewline(indent)}${JSON.stringify(key)}: ${formatJson(value, indent)}`,
         );
       }
@@ -126,7 +129,7 @@ const rule = createLegacyRule({
     };
 
     const report = (
-      node: AST.JSONProperty,
+      node: MemberNode,
       messageId: 'preferDevEngines' | 'preferPackageManager',
       fix?: {
         lossless: boolean;
@@ -149,17 +152,13 @@ const rule = createLegacyRule({
     };
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression': (
-        node: AST.JSONObjectExpression,
-      ) => {
-        const packageManagerProperty = findPropertyWithKeyValue(node.properties, 'packageManager');
-        const devEnginesProperty = findPropertyWithKeyValue(node.properties, 'devEngines');
+      'Document > Object': (node: ObjectNode) => {
+        const packageManagerProperty = findMemberWithName(node.members, 'packageManager');
+        const devEnginesProperty = findMemberWithName(node.members, 'devEngines');
         const devEngines =
-          devEnginesProperty?.value.type === 'JSONObjectExpression'
-            ? devEnginesProperty.value
-            : undefined;
+          devEnginesProperty?.value.type === 'Object' ? devEnginesProperty.value : undefined;
         const devEnginesPackageManagerProperty =
-          devEngines && findPropertyWithKeyValue(devEngines.properties, 'packageManager');
+          devEngines && findMemberWithName(devEngines.members, 'packageManager');
 
         if (prefer === 'devEngines') {
           if (!packageManagerProperty) {
@@ -176,7 +175,7 @@ const rule = createLegacyRule({
                 parseDevEnginesPackageManager(devEnginesPackageManagerProperty.value),
               ),
               messageId: 'removePackageManager',
-              run: (fixer) => removeProperty(fixer, packageManagerProperty),
+              run: (fixer) => removeProperty(fixer, packageManagerProperty, node),
             });
             return;
           }
@@ -194,7 +193,7 @@ const rule = createLegacyRule({
             run: (fixer) =>
               devEngines
                 ? [
-                    removeProperty(fixer, packageManagerProperty),
+                    removeProperty(fixer, packageManagerProperty, node),
                     addProperty(fixer, devEngines, 'packageManager', packageManager),
                   ]
                 : fixer.replaceText(
@@ -211,7 +210,7 @@ const rule = createLegacyRule({
 
         // When `packageManager` is the only `devEngines` entry, the whole `devEngines` property
         // can be removed
-        const isOnlyDevEngine = devEngines.properties.length === 1;
+        const isOnlyDevEngine = devEngines.members.length === 1;
         const source = parseDevEnginesPackageManager(devEnginesPackageManagerProperty.value);
 
         // The top-level field already exists, so `devEngines.packageManager` can only be removed
@@ -226,6 +225,7 @@ const rule = createLegacyRule({
               removeProperty(
                 fixer,
                 isOnlyDevEngine ? devEnginesProperty : devEnginesPackageManagerProperty,
+                isOnlyDevEngine ? node : devEngines,
               ),
           });
           return;
@@ -244,7 +244,7 @@ const rule = createLegacyRule({
             isOnlyDevEngine
               ? fixer.replaceText(devEnginesProperty, packageManagerText)
               : [
-                  removeProperty(fixer, devEnginesPackageManagerProperty),
+                  removeProperty(fixer, devEnginesPackageManagerProperty, devEngines),
                   fixer.insertTextBefore(
                     devEnginesProperty,
                     `${packageManagerText},${indentedNewline(getLineIndent(devEnginesProperty))}`,

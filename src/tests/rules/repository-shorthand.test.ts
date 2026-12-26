@@ -1,7 +1,7 @@
 import rule from '../../rules/repository-shorthand.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('repository-shorthand', rule, {
+legacyRuleTester.run('repository-shorthand', rule, {
   invalid: [
     {
       code: `{ "repository": "" }`,

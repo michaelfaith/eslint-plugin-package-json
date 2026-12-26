@@ -1,7 +1,7 @@
 import rule from '../../rules/specify-peers-locally.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('specify-peers-locally', rule, {
+legacyRuleTester.run('specify-peers-locally', rule, {
   invalid: [
     {
       code: `{

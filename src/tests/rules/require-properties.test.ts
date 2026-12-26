@@ -1,6 +1,6 @@
 import type { PluginSettings } from '../../createRule.ts';
 import rules, { propertyConfig } from '../../rules/require-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
 const ruleNames = Object.keys(rules);
 
@@ -22,7 +22,7 @@ for (const ruleName of ruleNames) {
   const emitOutputIfFixable = (expectedOutput: string) =>
     fixValue === undefined ? {} : { output: expectedOutput };
 
-  ruleTester.run(ruleName, rules[ruleName], {
+  legacyRuleTester.run(ruleName, rules[ruleName], {
     invalid: [
       {
         code: '{}',

@@ -1,7 +1,7 @@
 import rule from '../../rules/require-package-json-export.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('require-package-json-export', rule, {
+legacyRuleTester.run('require-package-json-export', rule, {
   invalid: [
     {
       code: `{

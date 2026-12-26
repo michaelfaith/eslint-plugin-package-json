@@ -40,7 +40,6 @@ const require = createRequire(import.meta.url);
 /** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
 const legacyRules: Record<string, LegacyRuleModule> = {
   'bin-name-casing': binNameCasing,
-  'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
   'exports-subpaths-style': exportsSubpathsStyle,
   'no-empty-fields': noEmptyFields,
@@ -85,7 +84,10 @@ for (const rule of Object.values(wrappedRules)) {
 }
 
 // All rules: New rules and Legacy rules wrapped by `eslint-json-compat-utils`
-const rules: Record<string, RuleModule> = { ...wrappedRules };
+const rules: Record<string, RuleModule> = {
+  'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
+  ...wrappedRules,
+};
 
 const recommendedRules: Linter.RulesRecord = {
   ...Object.fromEntries(
@@ -119,7 +121,8 @@ export interface Plugin {
     name: string;
     version: string;
   };
-  rules: Record<string, RuleModule>;
+  /** Typed with ESLint's own rule type, so that it matches whichever version of ESLint is installed. */
+  rules: NonNullable<ESLint.Plugin['rules']>;
 }
 
 export const plugin: Plugin = {

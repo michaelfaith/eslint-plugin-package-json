@@ -1,7 +1,7 @@
 import rule from '../../rules/no-redundant-publishConfig.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('no-redundant-publishConfig', rule, {
+legacyRuleTester.run('no-redundant-publishConfig', rule, {
   invalid: [
     {
       code: `{

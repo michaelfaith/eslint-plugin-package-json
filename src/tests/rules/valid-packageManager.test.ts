@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('valid-packageManager', rules['valid-packageManager'], {
+legacyRuleTester.run('valid-packageManager', rules['valid-packageManager'], {
   invalid: [
     {
       code: `{

@@ -1,7 +1,7 @@
 import rule from '../../rules/restrict-dependency-ranges.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('restrict-dependency-ranges', rule, {
+legacyRuleTester.run('restrict-dependency-ranges', rule, {
   invalid: [
     // rangeType: 'caret'
     ...['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'].map(

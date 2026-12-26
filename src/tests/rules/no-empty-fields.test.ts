@@ -1,7 +1,7 @@
 import rule from '../../rules/no-empty-fields.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('no-empty-fields', rule, {
+legacyRuleTester.run('no-empty-fields', rule, {
   invalid: [
     {
       code: `{

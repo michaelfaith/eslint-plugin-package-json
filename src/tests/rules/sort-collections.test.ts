@@ -1,7 +1,7 @@
 import rule from '../../rules/sort-collections.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('sort-collections', rule, {
+legacyRuleTester.run('sort-collections', rule, {
   invalid: [
     {
       code: `{

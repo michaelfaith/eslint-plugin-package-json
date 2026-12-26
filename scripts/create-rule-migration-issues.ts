@@ -48,7 +48,7 @@ function createTitle(name: string): string {
 
 function createBody(name: string): string {
   const rule = plugin.rules[name];
-  const documentationUrl = rule.meta.docs?.url;
+  const documentationUrl = rule.meta?.docs?.url;
 
   return [
     createMarker(name),

@@ -1,7 +1,7 @@
 import rule from '../../rules/prefer-scoped-name.ts';
-import { ruleTester } from './ruleTester.ts';
+import { legacyRuleTester } from './ruleTester.ts';
 
-ruleTester.run('prefer-scoped-name', rule, {
+legacyRuleTester.run('prefer-scoped-name', rule, {
   invalid: [
     {
       code: '{ "name": "pkg" }',
