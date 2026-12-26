@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/agentscan.yml':
         - 'actions/cache@v6.1.0'
         - 'joshuakgoldberg/slop-issue-unlink-action@v0.3.0'
-        - 'matteogabriele/agentscan-action@v2.8.0'
+        - 'matteogabriele/agentscan-action@v2.8.1'
     '.github/workflows/anti-slop.yml':
         - 'joshuakgoldberg/slop-issue-unlink-action@v0.3.0'
         - 'peakoss/anti-slop@v0.4.0'
@@ -116,9 +116,9 @@ dependencies:
         commit: 'sha1-346a2ebcee0728154050e233fd908ea2550bb93c'
         owner_id: 3335181
         repo_id: 1463625964
-    'matteogabriele/agentscan-action@v2.8.0':
-        ref: 'v2.8.0'
-        commit: 'sha1-7ad606f1e21df2119da8be99b763f282a670a1c5'
+    'matteogabriele/agentscan-action@v2.8.1':
+        ref: 'v2.8.1'
+        commit: 'sha1-cf04c35d68aaf0f556a82d91f02d455a6e6d8823'
         owner_id: 5337152
         repo_id: 1183120486
     'peakoss/anti-slop@v0.4.0':
