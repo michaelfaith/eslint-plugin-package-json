@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-beta.6](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.5...v2.0.0-beta.6) (2026-12-26)
+
+
+### 🩹 Bug Fixes
+
+* remove dependency on `eslint-fix-utils` ([#2707](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2707)) ([f190359](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f190359a080a2083914616f9a9e62543b81168ab))
+
 ## [1.15.2](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.1...v1.15.2) (2026-12-25)
 
 
