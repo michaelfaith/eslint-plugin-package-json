@@ -33,9 +33,9 @@ plugins: {
 
 Using ESLint's type means that it resolves to whichever version the user has installed.
 The downside is that we lose what we know about our own rules.
-For example, `meta` becomes optional, which is why `scripts/create-rule-migration-issues.ts` needs `rule.meta?.docs?.url`.
+For example, `meta` becomes optional, so anything reading it from the public `rules` needs `rule.meta?.`.
 
-**When v9 is dropped:** change the type to `Record<string, RuleModule>`, and remove the `?.` after `meta` in the script.
+**When v9 is dropped:** change the type to `Record<string, RuleModule>`.
 Keep the type annotation on `rules` in `src/index.ts`, since `isolatedDeclarations` will need it.
 
 ### The `meta.languages` cast
