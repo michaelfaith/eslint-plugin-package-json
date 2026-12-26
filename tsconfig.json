@@ -5,11 +5,11 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmit": true,
-    "noImplicitReturns": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024",
+    "noImplicitReturns": true,
     "types": ["node"]
   },
   "include": ["src", "scripts"]
