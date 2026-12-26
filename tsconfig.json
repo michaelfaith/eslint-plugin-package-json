@@ -1,15 +1,15 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "declaration": true,
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmit": true,
+    "noImplicitReturns": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024",
-    "allowImportingTsExtensions": true,
-    "noImplicitReturns": true,
     "types": ["node"]
   },
   "include": ["src", "scripts"]
