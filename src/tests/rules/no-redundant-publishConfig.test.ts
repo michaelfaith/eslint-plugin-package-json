@@ -1,7 +1,7 @@
 import rule from '../../rules/no-redundant-publishConfig.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('no-redundant-publishConfig', rule, {
+ruleTester.run('no-redundant-publishConfig', rule, {
   invalid: [
     {
       code: `{
@@ -10,6 +10,7 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 21,
           line: 3,
           messageId: 'redundantAccess',
           suggestions: [
@@ -31,6 +32,7 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 21,
           line: 3,
           messageId: 'redundantAccess',
           suggestions: [
@@ -55,6 +57,7 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 3,
           line: 4,
           messageId: 'redundantAccess',
           suggestions: [
@@ -82,6 +85,7 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 3,
           line: 5,
           messageId: 'redundantAccess',
           suggestions: [
@@ -93,6 +97,28 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 	"publishConfig": {
 \t\t
 	}
+}`,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      code: `{
+	"name": "my-package",
+	"publishConfig": { "access": { "level": "public" } }
+}`,
+      errors: [
+        {
+          column: 21,
+          line: 3,
+          messageId: 'redundantAccess',
+          suggestions: [
+            {
+              messageId: 'removeAccess',
+              output: `{
+	"name": "my-package",
+	"publishConfig": {  }
 }`,
             },
           ],
@@ -140,5 +166,25 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 	"name": 123,
 	"publishConfig": { "access": "public" }
 }`,
+    `{
+	"config": {
+		"name": "my-package",
+		"publishConfig": { "access": "public" }
+	}
+}`,
+    `{
+	"name": "my-package",
+	"publishConfig": { "nested": { "access": "public" } }
+}`,
+    `{ "name": "my-package", "publishConfig": [] }`,
+    `{ "name": "my-package", "publishConfig": null }`,
+    `{ "name": "", "publishConfig": { "access": "public" } }`,
+    {
+      code: `{
+	"name": "my-package",
+	"publishConfig": { "access": "public" }
+}`,
+      filename: 'not-package.json',
+    },
   ],
 });

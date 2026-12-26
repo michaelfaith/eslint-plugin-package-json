@@ -46,7 +46,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'no-local-dependencies': noLocalDependencies,
   'no-nonportable-scripts': noNonportableScripts,
   'no-redundant-files': noRedundantFiles,
-  'no-redundant-publishConfig': noRedundantPublishConfig,
   'order-properties': orderProperties,
   'prefer-scoped-name': preferScopedName,
   'prefer-rolling-workspace-spec': preferRollingWorkspaceSpec,
@@ -86,6 +85,7 @@ for (const rule of Object.values(wrappedRules)) {
 // All rules: New rules and Legacy rules wrapped by `eslint-json-compat-utils`
 const rules: Record<string, RuleModule> = {
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
+  'no-redundant-publishConfig': noRedundantPublishConfig,
   ...wrappedRules,
 };
 

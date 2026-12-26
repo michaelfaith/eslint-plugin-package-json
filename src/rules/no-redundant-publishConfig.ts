@@ -1,56 +1,44 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    let packageName: string | undefined;
-    let publishConfigAccessProperty: AST.JSONProperty | undefined;
-
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=name]'(
-        node: AST.JSONProperty,
-      ) {
-        if (isJSONStringLiteral(node.value)) {
-          packageName = node.value.value;
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=publishConfig]'(
-        node: AST.JSONProperty,
-      ) {
-        if (node.value.type !== 'JSONObjectExpression') {
+      'Document > Object': (node: ObjectNode) => {
+        const nameProperty = findMemberWithName(node.members, 'name');
+        const publishConfigProperty = findMemberWithName(node.members, 'publishConfig');
+
+        if (
+          nameProperty?.value.type !== 'String' ||
+          !nameProperty.value.value ||
+          publishConfigProperty?.value.type !== 'Object'
+        ) {
           return;
         }
 
-        for (const property of node.value.properties) {
-          if (isJSONStringLiteral(property.key) && property.key.value === 'access') {
-            publishConfigAccessProperty = property;
-            break;
-          }
-        }
-      },
-      'Program:exit'() {
-        if (!packageName || !publishConfigAccessProperty) {
+        if (nameProperty.value.value.startsWith('@')) {
           return;
         }
 
-        const isScopedPackage = packageName.startsWith('@');
+        const accessProperty = findMemberWithName(publishConfigProperty.value.members, 'access');
 
-        if (!isScopedPackage) {
-          context.report({
-            messageId: 'redundantAccess',
-            node: publishConfigAccessProperty,
-            suggest: [
-              {
-                fix: fixRemoveLegacyNode(context, publishConfigAccessProperty),
-                messageId: 'removeAccess',
-              },
-            ],
-          });
+        if (!accessProperty) {
+          return;
         }
+
+        context.report({
+          messageId: 'redundantAccess',
+          node: accessProperty,
+          suggest: [
+            {
+              fix: fixRemoveNode(context, accessProperty),
+              messageId: 'removeAccess',
+            },
+          ],
+        });
       },
     };
   },
