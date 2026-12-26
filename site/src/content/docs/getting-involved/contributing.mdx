@@ -91,6 +91,76 @@ Once all feedback is addressed and the PR is approved, we'll ensure the branch i
 Once your PR is merged, if you haven't yet been added to the [_Contributors_ table in the repo's README.md](https://github.com/michaelfaith/eslint-plugin-package-json/blob/main/README.md#contributors) for its [type of contribution](https://allcontributors.org/en/emoji-key/ 'Allcontributors emoji key'), you should be soon.
 Please do ping the maintainer who merged your PR if that doesn't happen within 24 hours - it was likely an oversight on our end!
 
+## Contributing New Rules
+
+New rules are very welcome!
+They're also a long-term commitment, for us to maintain and for users to configure, so there are a few expectations on top of the general guidelines above.
+
+### Proposing a Rule
+
+Every new rule starts with an issue, so that we can agree on its behavior before anyone spends time building it.
+Before filing one, check the [list of existing rules](/rule-list/) to see if one already covers your use case, or could with a new option.
+
+A good proposal explains:
+
+- What problem the rule solves, and why it matters for `package.json` files in general, rather than for one project's conventions
+- What it would report, with examples of both incorrect and correct code
+- Which options it would need, if any
+- Whether violations could be fixed automatically
+
+Please wait for the issue to be labeled `status: accepting prs` before starting on a pull request.
+
+### What We Expect from a New Rule
+
+- **Name**: Use kebab case and one of the existing prefixes where it fits, such as `no-`, `require-`, `valid-`, `restrict-`, `prefer-`, or `consistent-`. Property names keep their own casing, as in `valid-packageManager`.
+- **Implementation**: Write the rule with `createRule`, for the `json/json` language from [`@eslint/json`](https://github.com/eslint/json). Don't use `createLegacyRule`, which only exists for rules that haven't been migrated yet. [`consistent-package-manager-declaration`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/main/src/rules/consistent-package-manager-declaration.ts) is a good reference.
+- **Reports**: Report on the most specific part of the file that's wrong, with a message that makes the problem clear.
+- **Fixes**: Only fix automatically when the result means the same thing. If a change could lose information or alter behavior, offer it as a suggestion instead.
+- **Tests**: Cover the rule completely, including each option, values of the wrong type, and the output of every fix and suggestion.
+- **Documentation**: Run `pnpm docs:generate --init-rule-docs` to create the rule's page, then describe what the rule does and why, with incorrect and correct examples.
+- **Configs**: Don't include the rule in any of our configs, as explained in [Incubation Period](#incubation-period).
+
+If you use an AI coding agent, the repository includes a [`create-rule` skill](https://github.com/michaelfaith/eslint-plugin-package-json/blob/main/.claude/skills/create-rule/SKILL.md) that covers these in more detail.
+The guidelines in [Contributing with AI](#contributing-with-ai) still apply.
+
+### Incubation Period
+
+New rules aren't added to a config right away.
+They first spend some time available only to users who turn them on, which gives us a chance to find false positives, missing options, and unclear messages before a rule reaches everyone using that config.
+
+The minimum incubation period depends on the config:
+
+| Config        | Minimum incubation period |
+| ------------- | ------------------------- |
+| `recommended` | 3 months                  |
+| `stylistic`   | 2 months                  |
+
+The period starts with the first stable release that includes the rule; prereleases don't count.
+
+While a rule is incubating, set `recommended: false` in its `meta.docs`.
+Rules with the `Stylistic` category are added to the `stylistic` config automatically, so use `Best Practices` until the rule is accepted into that config.
+
+#### Exception for Simple `valid-*` Rules
+
+Simple `valid-<property>` rules, meaning those defined in [`valid-properties.ts`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/main/src/rules/valid-properties.ts), don't need to incubate.
+They have no options, and only check that a property's value is valid.
+They can be added to `recommended` in the next major release, but need `isRecommended: false` if they're released before then.
+
+#### Adding a Rule to a Config
+
+Once a rule has finished incubating, anyone can [open an issue](https://github.com/michaelfaith/eslint-plugin-package-json/issues/new/choose) proposing that it be added to a config.
+Finishing the incubation period makes a rule eligible, but doesn't guarantee that it'll be added.
+We'll consider:
+
+- Whether it's useful to most projects that use the config
+- Whether its default options suit those projects
+- Whether it has any unresolved false positives or other significant bugs
+- What feedback we've had from people using it
+
+Adding a rule to a config is a breaking change, so accepted rules are added in the next major release.
+Some rules are only useful to certain projects, and may never be added to a config.
+That's fine, and they're still welcome!
+
 ## Contributing with AI
 
 With the rise of AI-assisted coding tools, it has become easier than ever to generate large amounts of low-quality contributions, for PRs and issues.
