@@ -112,6 +112,29 @@ Add `--watch` to keep the type checker running in a watch mode that updates the 
 pnpm typecheck --watch
 ```
 
+## Agent Skills
+
+If you use [Claude Code](https://code.claude.com/docs), this repository includes [skills](https://code.claude.com/docs/en/skills) that walk it through some of our common tasks.
+They're in the `.claude/skills` directory, and Claude Code picks them up automatically when you run it in this repository.
+
+| Skill           | What it's for                                                                                                    |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------- |
+| `/create-rule`  | Creating a new rule, along with its tests and documentation page.                                                |
+| `/migrate-rule` | Migrating an existing rule from `jsonc-eslint-parser` to `@eslint/json`, without changing its behavior.          |
+| `/tsdown`       | Working with our build tool. This one comes from the `tsdown` package, and is added when you run `pnpm install`. |
+
+To use one, enter its name, followed by what you'd like to do:
+
+```text
+/create-rule Add a rule that reports `http://` URLs in the `homepage` property
+```
+
+<Aside type="note">
+  You're responsible for what you submit, whether or not you used a skill to write it. Please read
+  our guidelines on [contributing with AI](/getting-involved/contributing/#contributing-with-ai)
+  first.
+</Aside>
+
 ## Working on the Site
 
 If you'd like to work on aspects of the website, these commands might come in helpful.
