@@ -1091,7 +1091,8 @@ snapshots:
       detect-indent: 8.0.0
       detect-newline: 4.0.1
       eslint: 9.15.0(supports-color@7.2.0)
-      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@9.39.5(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
+      eslint-json-compat-utils: 0.2.3(@eslint/json@2.1.2)(eslint@9.15.0(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
+      json-schema-to-ts: 3.1.1
       jsonc-eslint-parser: 3.3.2
       package-json-scripts-portability: 0.0.4
       package-json-validator: 2.0.2
