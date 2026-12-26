@@ -1,8 +1,7 @@
-import { fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const defaultBlockedProperties = ['files', 'publishConfig'];
@@ -47,7 +46,7 @@ const rule = createLegacyRule({
               node: property,
               ...(isEmpty
                 ? {
-                    fix: fixRemoveObjectProperty(context, property as unknown as ESTree.Property),
+                    fix: fixRemoveNode(context, property),
                   }
                 : {
                     suggest: [
@@ -55,10 +54,7 @@ const rule = createLegacyRule({
                         data: {
                           property: property.key.value,
                         },
-                        fix: fixRemoveObjectProperty(
-                          context,
-                          property as unknown as ESTree.Property,
-                        ),
+                        fix: fixRemoveNode(context, property),
                         messageId: 'removePropertySuggestion',
                       },
                     ],

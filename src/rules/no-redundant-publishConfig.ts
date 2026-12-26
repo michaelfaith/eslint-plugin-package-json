@@ -1,8 +1,7 @@
-import { fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-deprecated
@@ -46,10 +45,7 @@ const rule = createLegacyRule({
             node: publishConfigAccessProperty,
             suggest: [
               {
-                fix: fixRemoveObjectProperty(
-                  context,
-                  publishConfigAccessProperty as unknown as ESTree.Property,
-                ),
+                fix: fixRemoveNode(context, publishConfigAccessProperty),
                 messageId: 'removeAccess',
               },
             ],

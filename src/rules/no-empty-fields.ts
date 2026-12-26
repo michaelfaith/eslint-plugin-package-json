@@ -1,8 +1,7 @@
-import { fixRemoveArrayElement, fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule, type LegacyRuleContext } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 
 const getDataAndMessageId = (
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
@@ -46,14 +45,7 @@ const report = (
     node,
     suggest: [
       {
-        fix:
-          node.type === 'JSONProperty'
-            ? fixRemoveObjectProperty(context, node as unknown as ESTree.Property)
-            : fixRemoveArrayElement(
-                context,
-                node as unknown as ESTree.Expression,
-                node.parent as unknown as ESTree.ArrayExpression,
-              ),
+        fix: fixRemoveNode(context, node),
         messageId: 'remove',
       },
     ],

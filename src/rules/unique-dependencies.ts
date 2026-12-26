@@ -1,8 +1,7 @@
-import { fixRemoveArrayElement, fixRemoveObjectProperty } from 'eslint-fix-utils';
-import type * as ESTree from 'estree';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 import { isJSONStringLiteral, isNotNullish } from '../utils/predicates/index.ts';
 
 const dependencyPropertyNames = new Set([
@@ -47,14 +46,7 @@ const rule = createLegacyRule({
           node,
           suggest: [
             {
-              fix:
-                removal.type === 'JSONProperty'
-                  ? fixRemoveObjectProperty(context, removal as unknown as ESTree.Property)
-                  : fixRemoveArrayElement(
-                      context,
-                      removal as unknown as ESTree.Expression,
-                      elements as unknown as ESTree.ArrayExpression,
-                    ),
+              fix: fixRemoveNode(context, removal),
               messageId: 'remove',
             },
           ],
@@ -144,10 +136,7 @@ const rule = createLegacyRule({
                 node: otherDependencyNode,
                 suggest: [
                   {
-                    fix: fixRemoveObjectProperty(
-                      context,
-                      otherDependencyNode as unknown as ESTree.Property,
-                    ),
+                    fix: fixRemoveNode(context, otherDependencyNode),
                     messageId: 'remove',
                   },
                 ],

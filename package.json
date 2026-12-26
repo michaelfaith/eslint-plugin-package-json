@@ -2,7 +2,7 @@
   "name": "eslint-plugin-package-json",
   "version": "2.0.0-beta.5",
   "description": "Rules for consistent, readable, and valid package.json files. 🗂️",
-  "homepage": "https://github.com/michaelfaith/eslint-plugin-package-json#readme",
+  "homepage": "https://eslint-plugin-package-json.dev/",
   "bugs": {
     "url": "https://github.com/michaelfaith/eslint-plugin-package-json/issues"
   },
@@ -57,7 +57,6 @@
     "change-case": "^5.4.4",
     "detect-indent": "^8.0.0",
     "detect-newline": "^4.0.1",
-    "eslint-fix-utils": "~0.5.0",
     "eslint-json-compat-utils": "^0.2.3",
     "json-schema-to-ts": "^3.1.1",
     "jsonc-eslint-parser": "^3.1.0",

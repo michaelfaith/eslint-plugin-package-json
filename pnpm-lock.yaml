@@ -203,9 +203,6 @@ importers:
       detect-newline:
         specifier: ^4.0.1
         version: 4.0.1
-      eslint-fix-utils:
-        specifier: ~0.5.0
-        version: 0.5.0(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       eslint-json-compat-utils:
         specifier: ^0.2.3
         version: 0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2)
@@ -2565,13 +2562,6 @@ packages:
     hasBin: true
     peerDependencies:
       eslint: '>= 8.57.1'
-
-  eslint-fix-utils@0.5.0:
-    resolution: {integrity: sha512-q6IPE6GM1A7cUUvRPHcvES1XIrDdfE2p5IpdyeRBw6ekENx0Xx+/iZiPId6MFZZlEHKYKfGM4UOxZAMNSwzU7g==}
-    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
-    peerDependencies:
-      '@types/estree': '>=1'
-      eslint: '>=8'
 
   eslint-json-compat-utils@0.2.3:
     resolution: {integrity: sha512-RbBmDFyu7FqnjE8F0ZxPNzx5UaptdeS9Uu50r7A+D7s/+FCX+ybiyViYEgFUaFIFqSWJgZRTpL5d8Kanxxl2lQ==}
@@ -6454,11 +6444,6 @@ snapshots:
       - supports-color
       - tsrs
       - typescript
-
-  eslint-fix-utils@0.5.0(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2)):
-    dependencies:
-      '@types/estree': 1.0.11
-      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
 
   eslint-json-compat-utils@0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(jsonc-eslint-parser@3.3.2):
     dependencies:
