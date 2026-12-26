@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 const defaultBlockedProperties = ['files', 'publishConfig'];
@@ -46,7 +46,7 @@ const rule = createLegacyRule({
               node: property,
               ...(isEmpty
                 ? {
-                    fix: fixRemoveNode(context, property),
+                    fix: fixRemoveLegacyNode(context, property),
                   }
                 : {
                     suggest: [
@@ -54,7 +54,7 @@ const rule = createLegacyRule({
                         data: {
                           property: property.key.value,
                         },
-                        fix: fixRemoveNode(context, property),
+                        fix: fixRemoveLegacyNode(context, property),
                         messageId: 'removePropertySuggestion',
                       },
                     ],

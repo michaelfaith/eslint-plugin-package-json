@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
 import { isJSONStringLiteral, isNotNullish } from '../utils/predicates/index.ts';
 
 const defaultFiles = [
@@ -53,7 +53,7 @@ const rule = createLegacyRule({
           node: element,
           suggest: [
             {
-              fix: fixRemoveNode(context, element),
+              fix: fixRemoveLegacyNode(context, element),
               messageId: 'remove',
             },
           ],
