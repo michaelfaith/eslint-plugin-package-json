@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "declaration": true,
-    "esModuleInterop": true,
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmit": true,
@@ -9,7 +9,6 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024",
-    "rewriteRelativeImportExtensions": true,
     "noImplicitReturns": true,
     "types": ["node"]
   },
