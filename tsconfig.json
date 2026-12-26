@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "declaration": true,
-    "esModuleInterop": true,
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmit": true,
