@@ -18,12 +18,13 @@ Read these first:
 
 If no rule was named, list what's left in `legacyRules` in `src/plugin.ts` and ask which one.
 
-## 1. Check that it can be migrated now
+## 1. Check that it can be migrated on its own
 
-Stop and talk to the user before changing anything if either of these applies:
+The simple `require-*` and `valid-*` rules are all created by `src/utils/createSimpleRequirePropertyRule.ts` or `src/utils/createSimpleValidPropertyRule.ts`, so they can't be migrated one at a time.
+All of the rules from the same function have to move together.
+If the rule is one of these, stop and confirm that's what the user wants before changing anything, then see [Migrating a group](#migrating-a-group).
 
-- **It imports `eslint-fix-utils`.** Those functions only accept ESTree nodes. Replacements for Momoa nodes are planned in [#2699](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2699). Look for them in `src/utils`, and use them if they're there. If not, the rule is blocked, so suggest picking another one. Don't write a private copy for this rule, or cast the nodes to fit.
-- **It's one of the simple `require-*` or `valid-*` rules.** They're all created by `src/utils/createSimpleRequirePropertyRule.ts` or `src/utils/createSimpleValidPropertyRule.ts`, so they can't be migrated one at a time. All of the rules from the same function have to move together. Confirm that's what the user wants, then see [Migrating a group](#migrating-a-group). Rules with their own file, such as `valid-author`, aren't part of a group.
+Rules with their own file, such as `valid-author`, aren't part of a group.
 
 ## 2. Move the tests first
 
@@ -91,11 +92,12 @@ If the migrated rule doesn't match, fix the rule.
 | `sourceCode.ast.body[0].expression`                        | `sourceCode.ast.body`                           |
 | `sourceCode.getLocFromIndex(index)`                        | unchanged                                       |
 | `findLegacyPropertyWithKeyValue(node.properties, 'x')`     | `findMemberWithName(node.members, 'x')`         |
+| `fixRemoveLegacyNode(context, property)`                   | `fixRemoveNode(context, member)`                |
 | `import type { AST } from 'jsonc-eslint-parser'`           | `import type { … } from '@humanwhocodes/momoa'` |
 
 - **Selectors fail silently.** A visitor that still uses an old node name never runs, and nothing reports an error. Search the finished rule for `Program` and `JSON\w*(Expression|Literal|Property|Identifier)` to be sure that none are left.
 - **Literals are the easiest thing to get wrong.** `value.type === 'JSONLiteral'` matched strings, numbers, booleans, and `null`. Check whether the rule relied on that.
-- **Array elements are wrapped.** `Element` isn't the value, and reporting on it or on its value gives the same position, but only the value has the type you're checking for. There are no `null` holes in strict JSON, so checks for them can go.
+- **Array elements are wrapped.** `Element` isn't the value, and reporting on it or on its value gives the same position, but only the value has the type you're checking for. The exception is `fixRemoveNode`, which takes the `Element` itself. There are no `null` holes in strict JSON, so checks for them can go.
 - **Columns in `loc` start at 1, not 0.** `{ column: 0, line: 1 }` becomes `{ column: 1, line: 1 }`. Reporting with `node` needs no change.
 - **Handling for syntax that isn't strict JSON can go.** That includes any handling for it in a helper, if no other rule needs it.
 - **Fallbacks like `context.options[0] ?? {}` can go** when the rule has `defaultOptions`, because the options are always there.
@@ -120,7 +122,7 @@ Leave out unrelated cleanup, and if you find a bug, tell the user instead of fix
 
 - If the rule uses a helper from `src/utils` that takes `jsonc-eslint-parser` nodes, and other legacy rules still use it, add a separate version for Momoa nodes. Don't make one helper handle both.
 - If this was the last rule to use a legacy helper, delete the helper and its tests. `pnpm knip` finds the ones that are left over.
-- If a shared fix helper formats the result differently from `eslint-fix-utils`, such as leaving less whitespace behind, that changes the expected output. Show the user the difference before updating the tests.
+- `fixRemoveNode` gives the same output as `fixRemoveLegacyNode`, including the whitespace that it leaves behind, so the expected output in the tests stays the same.
 
 ### Migrating a group
 
@@ -145,7 +147,7 @@ Then confirm that:
 
 - the diff of the test file only has the new tester, fixtures rewritten as strict JSON, and added tests. No expected result has changed.
 - `pnpm docs:generate --check` passes with no changes to the documentation, since `meta` is the same.
-- nothing in the rule mentions the old node types, `jsonc-eslint-parser`, `estree`, or `eslint-fix-utils`.
+- nothing in the rule mentions the old node types, `jsonc-eslint-parser`, `estree`, or a legacy helper.
 
 Finish by telling the user:
 

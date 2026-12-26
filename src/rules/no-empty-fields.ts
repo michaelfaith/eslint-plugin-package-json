@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule, type LegacyRuleContext } from '../createRule.ts';
-import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
 
 const getDataAndMessageId = (
   node: AST.JSONArrayExpression | AST.JSONObjectExpression | AST.JSONProperty,
@@ -45,7 +45,7 @@ const report = (
     node,
     suggest: [
       {
-        fix: fixRemoveNode(context, node),
+        fix: fixRemoveLegacyNode(context, node),
         messageId: 'remove',
       },
     ],

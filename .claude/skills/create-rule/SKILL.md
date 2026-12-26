@@ -6,7 +6,7 @@ description: Create a brand new lint rule in eslint-plugin-package-json, using `
 # Create a rule
 
 New rules are written for the `json/json` language from `@eslint/json`, using `createRule`.
-Never use `createLegacyRule`, `jsonc-eslint-parser`, `eslint-json-compat-utils` or `eslint-fix-utils` in a new rule.
+Never use `createLegacyRule`, `jsonc-eslint-parser`, `eslint-json-compat-utils`, or a legacy helper like `fixRemoveLegacyNode` in a new rule.
 
 `src/rules/consistent-package-manager-declaration.ts` and its test are the reference implementation.
 Read both before writing anything, along with `src/createRule.ts`.
@@ -139,7 +139,15 @@ The AST comes from [Momoa](https://github.com/humanwhocodes/momoa/blob/main/js/s
 - A fix has to leave valid JSON behind. Quote and escape with `JSON.stringify`, and handle the commas when adding or removing members, whether the member is first, last, or the only one.
 - Match the file's formatting when inserting more than a single value. `detect-indent` and `detect-newline` are already dependencies.
 - For ranges, use `context.sourceCode.getRange(node)`.
-- Before writing a helper to add or remove members, look in `src/utils` for an existing one. If there isn't one, base it on `removeProperty` and `addProperty` in the reference rule.
+- To remove a member or an array element, use `fixRemoveNode` from `src/utils/fixRemoveNode.ts`. It takes the comma with it, but leaves the surrounding whitespace, which can mean a blank line. Pass it the `Member` or `Element`, not its value:
+
+  ```ts
+  fix: fixRemoveNode(context, member),
+  ```
+
+  If the removal is only one part of a fix, use `yield* fixRemoveNode(context, member)(fixer)` in a generator.
+
+- Before writing a helper to add members, look in `src/utils` for an existing one. If there isn't one, base it on `addProperty` in the reference rule.
 
 ### Register it
 

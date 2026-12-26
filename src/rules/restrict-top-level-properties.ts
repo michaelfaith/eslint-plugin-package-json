@@ -1,7 +1,7 @@
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
 import { isJSONStringLiteral } from '../utils/predicates/index.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-deprecated
@@ -35,7 +35,7 @@ const rule = createLegacyRule({
               node: property.key,
               suggest: [
                 {
-                  fix: fixRemoveNode(context, property),
+                  fix: fixRemoveLegacyNode(context, property),
                   messageId: 'removePropertySuggestion',
                 },
               ],
