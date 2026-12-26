@@ -65,7 +65,6 @@
     "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "dependencies": {
-    "@altano/repository-tools": "^2.0.1",
     "@types/estree": "^1.0.0",
     "change-case": "^5.4.4",
     "detect-indent": "^8.0.0",

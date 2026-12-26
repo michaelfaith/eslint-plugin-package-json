@@ -1,11 +1,11 @@
 import path from 'node:path';
 import { sep as posixSep } from 'node:path/posix';
 
-import { findRootSync } from '@altano/repository-tools';
 import type { AST } from 'jsonc-eslint-parser';
 
 import { createRule } from '../createRule.ts';
 import { findPropertyWithKeyValue } from '../utils/findPropertyWithKeyValue.ts';
+import { findRepositoryRoot } from '../utils/git/index.ts';
 
 /**
  * Checks if the child path appears at the end of the parent path.
@@ -31,8 +31,6 @@ const pathEndsWith = (parent: string, child: string): boolean => {
   });
 };
 
-let repoRootCache: null | string = null;
-
 const rule = createRule({
   create(context) {
     return {
@@ -51,15 +49,7 @@ const rule = createRule({
 
         const directoryValue = directoryProperty.value.value;
         const fileDirectory = path.normalize(path.dirname(context.filename));
-        let repositoryRoot;
-        if (repoRootCache && fileDirectory.startsWith(repoRootCache)) {
-          repositoryRoot = repoRootCache;
-        } else {
-          repositoryRoot = findRootSync(fileDirectory);
-          if (repositoryRoot) {
-            repoRootCache = path.normalize(repositoryRoot);
-          }
-        }
+        const repositoryRoot = findRepositoryRoot(fileDirectory);
 
         if (repositoryRoot) {
           // Get the relative path from repository root to
