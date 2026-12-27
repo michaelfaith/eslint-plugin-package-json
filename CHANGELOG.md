@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-beta.7](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.6...v2.0.0-beta.7) (2026-12-27)
+
+
+### 🏁 Performance Improvements
+
+* **valid-repository-directory:** find the repo root without running git ([#2750](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2750)) ([6f936a5](https://github.com/michaelfaith/eslint-plugin-package-json/commit/6f936a57080b7008bd3dec414c6567aabd33f8cf))
+
 ## [2.0.0-beta.6](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.5...v2.0.0-beta.6) (2026-12-26)
 
 
