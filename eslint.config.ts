@@ -23,6 +23,7 @@ const JS_TS_FILES = [...JS_FILES, ...TS_FILES];
 const config: ConfigObject[] = defineConfig(
   globalIgnores([
     '**/*.snap',
+    '.claude/worktrees',
     'site/.astro',
     '.eslint-doc-generatorrc.js',
     'coverage',
