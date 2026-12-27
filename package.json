@@ -51,7 +51,6 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@altano/repository-tools": "^2.0.1",
     "@eslint/json": ">=1.0.0",
     "@types/estree": "^1.0.0",
     "change-case": "^5.4.4",
@@ -87,7 +86,7 @@
     "eslint": "10.17.0",
     "eslint-doc-generator": "3.7.1",
     "eslint-plugin-eslint-plugin": "7.6.2",
-    "eslint-plugin-jsdoc": "65.9.2",
+    "eslint-plugin-jsdoc": "65.10.0",
     "eslint-plugin-jsonc": "3.4.2",
     "eslint-plugin-n": "18.6.0",
     "eslint-plugin-node-dependencies": "2.4.0",
@@ -96,7 +95,7 @@
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-yml": "3.10.1",
     "jiti": "2.7.0",
-    "knip": "6.57.0",
+    "knip": "6.58.0",
     "lint-staged": "17.7.1",
     "oxfmt": "0.84.0",
     "pkg-pr-new": "0.0.96",
@@ -104,7 +103,7 @@
     "simple-git-hooks": "2.14.0",
     "starlight-auto-sidebar": "0.4.1",
     "starlight-links-validator": "0.27.2",
-    "tsdown": "0.23.11",
+    "tsdown": "0.23.12",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"

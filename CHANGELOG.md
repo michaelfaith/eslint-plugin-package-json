@@ -7,6 +7,13 @@
 
 * remove dependency on `eslint-fix-utils` ([#2707](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2707)) ([f190359](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f190359a080a2083914616f9a9e62543b81168ab))
 
+## [1.15.3](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.2...v1.15.3) (2026-12-26)
+
+
+### 🏁 Performance Improvements
+
+* **valid-repository-directory:** find the repo root without running git ([#2750](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2750)) ([6f936a5](https://github.com/michaelfaith/eslint-plugin-package-json/commit/6f936a57080b7008bd3dec414c6567aabd33f8cf))
+
 ## [1.15.2](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.1...v1.15.2) (2026-12-25)
 
 

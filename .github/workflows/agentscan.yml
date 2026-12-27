@@ -24,7 +24,7 @@ jobs:
           path: .agentscan-cache
           key: agentscan-cache-${{ github.actor }}
           restore-keys: agentscan-cache-
-      - uses: MatteoGabriele/agentscan-action@v2.8.0
+      - uses: MatteoGabriele/agentscan-action@v2.8.1
         with:
           auto-close: true
           cache-path: .agentscan-cache

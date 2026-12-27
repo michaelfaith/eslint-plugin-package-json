@@ -1,4 +1,8 @@
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+
+import { afterAll } from 'vitest';
 
 import rule from '../../rules/valid-repository-directory.ts';
 import { legacyRuleTester } from './ruleTester.ts';
@@ -187,4 +191,55 @@ legacyRuleTester.run('valid-repository-directory (this repository)', rule, {
       name: `nested package.json`,
     },
   ],
+});
+
+// These can't be fixtures, because git doesn't allow a `.git` entry to be committed.
+const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'valid-repository-directory-'));
+for (const repository of ['app', 'app/nested', 'app-two']) {
+  fs.mkdirSync(path.join(temporaryDirectory, repository, '.git'), { recursive: true });
+}
+fs.mkdirSync(path.join(temporaryDirectory, 'app/worktree'));
+fs.writeFileSync(path.join(temporaryDirectory, 'app/worktree/.git'), 'gitdir: elsewhere');
+fs.symlinkSync(
+  path.join(temporaryDirectory, 'app'),
+  path.join(temporaryDirectory, 'linked'),
+  'junction',
+);
+
+afterAll(() => {
+  fs.rmSync(temporaryDirectory, { force: true, recursive: true });
+});
+
+legacyRuleTester.run('valid-repository-directory (multiple repositories)', rule, {
+  invalid: [
+    {
+      code: `{ "repository": { "directory": "nested/packages/a" } }`,
+      errors: [
+        {
+          messageId: 'mismatched',
+          suggestions: [
+            {
+              data: { expected: 'packages/a' },
+              messageId: 'replace',
+              output: `{ "repository": { "directory": "packages/a" } }`,
+            },
+          ],
+        },
+      ],
+      filename: path.join(temporaryDirectory, 'app/nested/packages/a/package.json'),
+      name: 'directory relative to the outer repository',
+    },
+  ],
+  valid: [
+    // The outer repository comes first, so that its root is already cached for the others
+    { name: 'outer repository', repository: 'app' },
+    { name: 'repository nested in another', repository: 'app/nested' },
+    { name: 'worktree nested in its repository', repository: 'app/worktree' },
+    { name: `sibling whose name starts with another's`, repository: 'app-two' },
+    { name: 'symlinked repository', repository: 'linked' },
+  ].map(({ name, repository }) => ({
+    code: `{ "repository": { "directory": "packages/a" } }`,
+    filename: path.join(temporaryDirectory, repository, 'packages/a/package.json'),
+    name,
+  })),
 });
