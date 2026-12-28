@@ -202,4 +202,16 @@ In addition to sorting object properties, `sort-collections` now also sorts arra
 }
 ```
 
+`exports` is also no longer sorted by default.
+The order of its conditions is significant, since the first matching condition is used, so sorting them lexicographically could break a package by moving `default` ahead of `import` or `types`.
+
+If you'd still like to sort `exports`, you can include it in the rule's options.
+Options replace the default list rather than extending it, so you'll need to list every collection you want sorted.
+
+```json
+{
+  "package-json/sort-collections": ["error", ["dependencies", "devDependencies", "exports"]]
+}
+```
+
 See the [rule docs](https://eslint-plugin-package-json.dev/rules/sort-collections/) for more information.

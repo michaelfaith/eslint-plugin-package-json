@@ -151,6 +151,8 @@ legacyRuleTester.run('sort-collections', rule, {
         },
       ],
       filename: 'package.json',
+      name: 'exports: sorted when explicitly configured',
+      options: [['exports']],
       output: `{
   "exports": {
     ".": {
@@ -560,6 +562,17 @@ legacyRuleTester.run('sort-collections', rule, {
   ],
 
   valid: [
+    {
+      code: `{
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.mjs",
+    "default": "./index.js"
+  }
+}`,
+      filename: 'package.json',
+      name: 'exports: conditions are not sorted by default',
+    },
     {
       code: `{
 	"scripts": {
