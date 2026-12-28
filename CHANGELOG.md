@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.0-beta.8](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.7...v2.0.0-beta.8) (2026-12-28)
+
+
+### 🩹 Bug Fixes
+
+* **sort-collections:** ignore `files` containing negated patterns ([#2759](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2759)) ([56d891b](https://github.com/michaelfaith/eslint-plugin-package-json/commit/56d891b9a5077a71f75a1316b4940df2a69e92a9))
+* **sort-collections:** remove `exports` from the default collections ([#2760](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2760)) ([b92a708](https://github.com/michaelfaith/eslint-plugin-package-json/commit/b92a7080682c90143f69595855d2777c17a22620))
+
 ## [2.0.0-beta.7](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.6...v2.0.0-beta.7) (2026-12-27)
 
 
