@@ -202,6 +202,8 @@ In addition to sorting object properties, `sort-collections` now also sorts arra
 }
 ```
 
+The exception is `files` arrays containing negated patterns (e.g. `!lib/**/*.test.js`), which are left unchanged because their order affects which files get published.
+
 `exports` is also no longer sorted by default.
 The order of its conditions is significant, since the first matching condition is used, so sorting them lexicographically could break a package by moving `default` ahead of `import` or `types`.
 
