@@ -542,6 +542,25 @@ legacyRuleTester.run('sort-collections', rule, {
     },
     {
       code: `{
+  "os": ["win32", "!darwin"]
+}`,
+      errors: [
+        {
+          data: { key: 'os' },
+          line: 2,
+          messageId: 'unsortedElements',
+        },
+      ],
+      name: 'string arrays: negated values outside of files are still sorted',
+      output: `{
+  "os": [
+    "!darwin",
+    "win32"
+  ]
+}`,
+    },
+    {
+      code: `{
 	"files": ["z.txt", "a.txt"]
 }`,
       errors: [
@@ -902,6 +921,19 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       name: 'string arrays: non-literal property keys are ignored',
       options: [['files']],
+    },
+    {
+      code: `{
+  "files": ["lib", "!lib/**/*.test.js", "dist"]
+}`,
+      name: 'string arrays: files containing a negated pattern is ignored',
+    },
+    {
+      code: `{
+  "files": ["lib", "!lib/**/*.test.js", "dist"]
+}`,
+      name: 'string arrays: files containing a negated pattern is ignored with a custom order',
+      options: [[{ key: 'files', order: ['dist'] }]],
     },
   ],
 });

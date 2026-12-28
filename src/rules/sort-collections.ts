@@ -122,6 +122,12 @@ const rule = createLegacyRule({
           return;
         }
 
+        // Negated patterns in `files` only apply to the patterns before them, so
+        // reordering could change which files get published.
+        if (key === 'files' && currentOrder.some((element) => element.value.startsWith('!'))) {
+          return;
+        }
+
         const desiredOrder = sortEntries(currentOrder, (element) => element.value, customOrder);
 
         if (currentOrder.some((element, i) => desiredOrder[i] !== element)) {

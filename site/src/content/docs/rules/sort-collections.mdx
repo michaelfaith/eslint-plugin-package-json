@@ -113,6 +113,17 @@ By default, string arrays in `bundleDependencies`, `bundledDependencies`, `cpu`,
   </div>
 </RuleExamples>
 
+`files`, specifically, is left unchanged if it contains any negated patterns (those starting with `!`), even when a custom `order` is configured.
+A negated pattern only applies to the patterns before it, so reordering them could change which files get published.
+
+For example, this rule doesn't report the following, because moving `!lib/**/*.test.js` before `lib` would cause the test files to be published:
+
+```json
+{
+  "files": ["lib", "!lib/**/*.test.js"]
+}
+```
+
 ## Scripts Lifecycle Ordering
 
 Summary:
