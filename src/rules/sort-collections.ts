@@ -13,7 +13,6 @@ const defaultCollections = new Set([
   'cpu',
   'dependencies',
   'devDependencies',
-  'exports',
   'files',
   'keywords',
   'optionalDependencies',

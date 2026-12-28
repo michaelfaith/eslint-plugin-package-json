@@ -232,7 +232,6 @@ Default:
   "cpu",
   "dependencies",
   "devDependencies",
-  "exports",
   "files",
   "keywords",
   "optionalDependencies",
@@ -243,6 +242,9 @@ Default:
   "scripts"
 ]
 ```
+
+`exports` is not sorted by default because the order of its conditions is significant: the first matching condition is used.
+Sorting them lexicographically could move `default` ahead of `import` or `types`, which would break the package.
 
 ## Related Rules
 
