@@ -90,7 +90,7 @@
     "@types/node": "26.6.12",
     "@typescript/native": "npm:typescript@7.1.2",
     "@vitest/coverage-v8": "5.1.2",
-    "@vitest/eslint-plugin": "1.6.28",
+    "@vitest/eslint-plugin": "1.6.29",
     "astro": "7.5.3",
     "astro-og-canvas": "0.13.3",
     "canvaskit-wasm": "0.42.0",
