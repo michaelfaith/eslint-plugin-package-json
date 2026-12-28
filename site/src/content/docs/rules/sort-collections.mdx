@@ -243,9 +243,6 @@ Default:
 ]
 ```
 
-`exports` is not sorted by default because the order of its conditions is significant: the first matching condition is used.
-Sorting them lexicographically could move `default` ahead of `import` or `types`, which would break the package.
-
 ## Related Rules
 
 - [`order-properties`](/rules/order-properties) - Enforces that top-level properties declared in a standard order.
