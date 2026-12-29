@@ -1,7 +1,7 @@
 import rule from '../../rules/bin-name-casing.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('bin-name-casing', rule, {
+ruleTester.run('bin-name-casing', rule, {
   invalid: [
     {
       code: `{
@@ -12,6 +12,7 @@ legacyRuleTester.run('bin-name-casing', rule, {
             }`,
       errors: [
         {
+          column: 21,
           data: {
             property: 'silverMtZion',
           },
@@ -33,6 +34,7 @@ legacyRuleTester.run('bin-name-casing', rule, {
           ],
         },
         {
+          column: 21,
           data: {
             property: 'NIN',
           },
@@ -62,5 +64,12 @@ legacyRuleTester.run('bin-name-casing', rule, {
     `{ "bin": "silver-mt-zion.js" }`,
     `{ "bin": { "silver-mt-zion": "./silver-mt-zion.js" } }`,
     `{ "bin": { "silver-mt-zion": "silver-mt-zion.js", "nin": "./nin.js" } }`,
+    `{ "bin": null }`,
+    `{ "bin": ["silverMtZion"] }`,
+    `{ "config": { "bin": { "silverMtZion": "./silver-mt-zion.js" } } }`,
+    {
+      code: `{ "bin": { "silverMtZion": "./silver-mt-zion.js" } }`,
+      filename: 'not-a-package.json',
+    },
   ],
 });
