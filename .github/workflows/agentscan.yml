@@ -7,11 +7,10 @@ on:
   pull_request_target: # zizmor: ignore[dangerous-triggers]
     types:
       - opened
-      - reopened
 
 jobs:
   agentscan:
-    if: ${{ !endsWith(github.actor, '[bot]') && (github.event.action != 'reopened' || !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.actor_association)) }}
+    if: ${{ !endsWith(github.actor, '[bot]') }}
     permissions:
       contents: read
       issues: write
