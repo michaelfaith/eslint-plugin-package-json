@@ -2,7 +2,8 @@ import type { ObjectNode } from '@humanwhocodes/momoa';
 import { kebabCase } from 'change-case';
 
 import { createRule, type JSONRuleModule } from '../createRule.ts';
-import { findMemberWithName, type MemberWithSpecificName } from '../utils/findMemberWithName.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
 const rule: JSONRuleModule = createRule({
   create(context) {
@@ -13,10 +14,7 @@ const rule: JSONRuleModule = createRule({
           return;
         }
 
-        const commands = bin.members.filter(
-          (member): member is MemberWithSpecificName<string> => member.name.type === 'String',
-        );
-        for (const { name } of commands) {
+        for (const { name } of bin.members.filter(hasStringName)) {
           const kebabCaseName = kebabCase(name.value);
           if (kebabCaseName !== name.value) {
             context.report({
