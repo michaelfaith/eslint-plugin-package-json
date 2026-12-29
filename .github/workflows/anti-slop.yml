@@ -9,6 +9,9 @@ on:
 
 jobs:
   anti-slop:
+    if: >-
+      github.event.action != 'reopened' ||
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.actor_association)
     permissions:
       contents: read
       issues: write
