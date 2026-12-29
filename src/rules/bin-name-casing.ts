@@ -1,39 +1,42 @@
+import type { ObjectNode } from '@humanwhocodes/momoa';
 import { kebabCase } from 'change-case';
-import type { AST } from 'jsonc-eslint-parser';
 
-import { createLegacyRule } from '../createRule.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName, type MemberWithSpecificName } from '../utils/findMemberWithName.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=bin]'(
-        node: AST.JSONProperty,
-      ) {
-        if (node.value.type === 'JSONObjectExpression') {
-          for (const property of node.value.properties) {
-            const key = property.key as AST.JSONStringLiteral;
-            const kebabCaseKey = kebabCase(key.value);
-            if (kebabCaseKey !== key.value) {
-              context.report({
-                data: {
-                  property: key.value,
-                },
-                messageId: 'invalidCase',
-                node: key,
-                suggest: [
-                  {
-                    data: {
-                      property: key.value,
-                    },
-                    fix: (fixer) => {
-                      return fixer.replaceText(key, JSON.stringify(kebabCaseKey));
-                    },
-                    messageId: 'convertToKebabCase',
+      'Document > Object': (node: ObjectNode) => {
+        const bin = findMemberWithName(node.members, 'bin')?.value;
+        if (bin?.type !== 'Object') {
+          return;
+        }
+
+        const commands = bin.members.filter(
+          (member): member is MemberWithSpecificName<string> => member.name.type === 'String',
+        );
+        for (const { name } of commands) {
+          const kebabCaseName = kebabCase(name.value);
+          if (kebabCaseName !== name.value) {
+            context.report({
+              data: {
+                property: name.value,
+              },
+              messageId: 'invalidCase',
+              node: name,
+              suggest: [
+                {
+                  data: {
+                    property: name.value,
                   },
-                ],
-              });
-            }
+                  fix: (fixer) => {
+                    return fixer.replaceText(name, JSON.stringify(kebabCaseName));
+                  },
+                  messageId: 'convertToKebabCase',
+                },
+              ],
+            });
           }
         }
       },
