@@ -15,6 +15,7 @@ const config: AstroUserConfig = defineConfig({
   integrations: [
     starlight({
       components: {
+        Footer: './src/components/Footer.astro',
         Head: './src/components/Head.astro',
       },
       favicon: '/images/favicon.svg',
