@@ -52,7 +52,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'require-attribution': requireAttribution,
   'require-override-restrictions': requireOverrideRestrictions,
   'require-package-json-export': requirePackageJsonExport,
-  ...requireRules,
   'repository-shorthand': repositoryShorthand,
   'restrict-dependency-ranges': restrictDependencyRanges,
   'restrict-dist-tags': restrictDistTags,
@@ -86,6 +85,7 @@ for (const rule of Object.values(wrappedRules)) {
 const rules: Record<string, RuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
+  ...requireRules,
   ...wrappedRules,
 };
 

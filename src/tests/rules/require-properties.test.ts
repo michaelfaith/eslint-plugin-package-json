@@ -1,6 +1,6 @@
 import type { PluginSettings } from '../../createRule.ts';
 import rules, { propertyConfig } from '../../rules/require-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
 const ruleNames = Object.keys(rules);
 
@@ -22,7 +22,7 @@ for (const ruleName of ruleNames) {
   const emitOutputIfFixable = (expectedOutput: string) =>
     fixValue === undefined ? {} : { output: expectedOutput };
 
-  legacyRuleTester.run(ruleName, rules[ruleName], {
+  ruleTester.run(ruleName, rules[ruleName], {
     invalid: [
       {
         code: '{}',
@@ -363,12 +363,76 @@ for (const ruleName of ruleNames) {
                 } satisfies PluginSettings,
               },
             },
+            {
+              code: `{
+  "foo": {
+    "private": true
+  }
+}`,
+              errors: [
+                {
+                  column: 1,
+                  data: { property: propertyName },
+                  endColumn: undefined,
+                  line: 1,
+                  messageId: 'missing',
+                },
+              ],
+              name: 'missing property with nested private: true > ignorePrivate: true',
+              options: [{ ignorePrivate: true }],
+              ...emitOutputIfFixable(`{
+  "${propertyName}": ${replacementString},
+  "foo": {
+    "private": true
+  }
+}`),
+            },
+            // Without `ignorePrivate`, it falls back to the default for the property
+            ...(propertyOptions?.ignorePrivateDefault
+              ? []
+              : [
+                  {
+                    code: '{ "private": true }',
+                    errors: [
+                      {
+                        column: 1,
+                        data: { property: propertyName },
+                        line: 1,
+                        messageId: 'missing',
+                      },
+                    ],
+                    name: 'missing property with private: true > default',
+                    ...emitOutputIfFixable(`{
+  "${propertyName}": ${replacementString}, "private": true }`),
+                  },
+                  {
+                    code: '{ "private": true }',
+                    errors: [
+                      {
+                        column: 1,
+                        data: { property: propertyName },
+                        line: 1,
+                        messageId: 'missing',
+                      },
+                    ],
+                    name: 'missing property with private: true > empty options, enforceForPrivate: false',
+                    options: [{}],
+                    ...emitOutputIfFixable(`{
+  "${propertyName}": ${replacementString}, "private": true }`),
+                    settings: {
+                      packageJson: {
+                        enforceForPrivate: false,
+                      } satisfies PluginSettings,
+                    },
+                  },
+                ]),
           ]),
     ],
     valid: [
       `{ "foo": "./index.js", "${propertyName}": "Sophie Trudeau" }`,
       `{ "${propertyName}": "Jessica Moss" }`,
       `{ "${propertyName}": 123 }`,
+      { code: '{}', filename: 'not-a-package.json', name: 'not a package.json' },
       `{ "${propertyName}": { "name": "Jessica Moss" } }`,
       ...(propertyOptions?.aliases ?? []).map((alias) => `{ "${alias}": "Jessica Moss" }`),
       ...(propertyName === 'private'
@@ -493,6 +557,25 @@ for (const ruleName of ruleNames) {
                 } satisfies PluginSettings,
               },
             },
+            // Without `ignorePrivate`, it falls back to the default for the property
+            ...(propertyOptions?.ignorePrivateDefault
+              ? [
+                  {
+                    code: '{ "private": true }',
+                    name: 'missing property with private: true > default',
+                  },
+                  {
+                    code: '{ "private": true }',
+                    name: 'missing property with private: true > empty options, enforceForPrivate: true',
+                    options: [{}],
+                    settings: {
+                      packageJson: {
+                        enforceForPrivate: true,
+                      } satisfies PluginSettings,
+                    },
+                  },
+                ]
+              : []),
           ]),
     ],
   });

@@ -1,7 +1,7 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule, type LegacyRuleModule } from '../createRule.ts';
-import { isJSONStringLiteral } from './predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from './findMemberWithName.ts';
 
 export interface CreateRequirePropertyRuleOptions {
   /** Alternative spellings of the property that also satisfy the requirement */
@@ -42,13 +42,26 @@ export const createSimpleRequirePropertyRule = (
     isRecommended,
   }: CreateRequirePropertyRuleOptions = {},
 ): {
-  rule: LegacyRuleModule;
+  rule: JSONRuleModule;
   ruleName: string;
 } => {
   const ruleName = `require-${propertyName}`;
-  const propertyNames = new Set([propertyName, ...aliases]);
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  const rule = createLegacyRule({
+  const propertyNames = [propertyName, ...aliases];
+  const optionsSchema = {
+    additionalProperties: false,
+    properties: {
+      ignorePrivate: {
+        // This can't move to `defaultOptions`, because it would override `enforceForPrivate`
+        default: ignorePrivateDefault,
+        description:
+          "Determines if this rule should be enforced when the package's `private` property is `true`.",
+        type: 'boolean',
+      },
+    },
+    type: 'object',
+  } as const;
+  // The type arguments are needed because TypeScript can't infer them from a conditional schema
+  const rule: JSONRuleModule = createRule<'missing', [] | [typeof optionsSchema]>({
     create(context) {
       const enforceForPrivate = context.settings.packageJson?.enforceForPrivate;
 
@@ -57,26 +70,13 @@ export const createSimpleRequirePropertyRule = (
         (typeof enforceForPrivate === 'boolean' ? !enforceForPrivate : ignorePrivateDefault);
 
       return {
-        'Program > JSONExpressionStatement > JSONObjectExpression'(node: AST.JSONObjectExpression) {
-          if (
-            ignorePrivate &&
-            node.properties.some(
-              (property) =>
-                isJSONStringLiteral(property.key) &&
-                property.key.value === 'private' &&
-                property.value.type === 'JSONLiteral' &&
-                property.value.value === true,
-            )
-          ) {
+        'Document > Object': (node: ObjectNode) => {
+          const privateValue = findMemberWithName(node.members, 'private')?.value;
+          if (ignorePrivate && privateValue?.type === 'Boolean' && privateValue.value) {
             return;
           }
 
-          if (
-            node.properties.some(
-              (property) =>
-                isJSONStringLiteral(property.key) && propertyNames.has(property.key.value),
-            )
-          ) {
+          if (propertyNames.some((name) => findMemberWithName(node.members, name))) {
             return;
           }
 
@@ -93,12 +93,9 @@ export const createSimpleRequirePropertyRule = (
                       [0, 1],
                       `\n  "${propertyName}": ${JSON.stringify(resolvedValue, null, 2).split('\n').join('\n  ')}`,
                     );
-                    yield fixer.insertTextAfterRange(
-                      [0, 1],
-                      node.properties.length > 0 ? ',' : '\n',
-                    );
+                    yield fixer.insertTextAfterRange([0, 1], node.members.length > 0 ? ',' : '\n');
                   },
-            loc: { column: 0, line: 1 },
+            loc: { column: 1, line: 1 },
             messageId: 'missing',
           });
         },
@@ -115,23 +112,7 @@ export const createSimpleRequirePropertyRule = (
       messages: {
         missing: "Property '{{property}}' is required.",
       },
-      schema:
-        propertyName === 'private'
-          ? []
-          : [
-              {
-                additionalProperties: false,
-                properties: {
-                  ignorePrivate: {
-                    default: ignorePrivateDefault,
-                    description:
-                      "Determines if this rule should be enforced when the package's `private` property is `true`.",
-                    type: 'boolean',
-                  },
-                },
-                type: 'object',
-              },
-            ],
+      schema: propertyName === 'private' ? [] : [optionsSchema],
       type: 'suggestion',
     },
     name: ruleName,
