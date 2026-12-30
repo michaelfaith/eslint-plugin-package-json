@@ -17,7 +17,7 @@
 	<a href="https://npmx.dev/package/eslint-plugin-package-json" target="_blank"><img alt="Package version on npmx" src="https://npmx.dev/api/registry/badge/version/eslint-plugin-package-json?style=shieldsio" /></a>
 	<!-- prettier-ignore-start -->
 	<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-	<a href="#contributors" target="_blank"><img alt="Contributors: 49" src="https://img.shields.io/github/all-contributors/michaelfaith/eslint-plugin-package-json?style=flat-square&color=cba6f7" /></a>
+	<a href="#contributors" target="_blank"><img alt="Contributors: 50" src="https://img.shields.io/github/all-contributors/michaelfaith/eslint-plugin-package-json?style=flat-square&color=cba6f7" /></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 	<!-- prettier-ignore-end -->
 	<a href="https://codecov.io/gh/michaelfaith/eslint-plugin-package-json" target="_blank"><img alt="Test coverage" src="https://img.shields.io/codecov/c/github/michaelfaith/eslint-plugin-package-json?label=test%20coverage" /></a>
@@ -256,7 +256,10 @@ Thanks! 🍻
       <td align="center" valign="top" width="14.28%"><a href="https://hyoban.cc"><img src="https://avatars.githubusercontent.com/u/38493346?v=4&size=100" width="100px" height="100px" alt="Stephen Zhou"/><br /><sub><b>Stephen Zhou</b></sub></a><br /><a href="https://github.com/michaelfaith/eslint-plugin-package-json/issues?q=author%3Ahyoban" title="Bug reports">🐛</a> <a href="https://github.com/michaelfaith/eslint-plugin-package-json/commits?author=hyoban" title="Code">💻</a> <a href="#ideas-hyoban" title="Ideas, Planning, & Feedback">🤔</a> <a href="https://github.com/michaelfaith/eslint-plugin-package-json/commits?author=hyoban" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/sunnytsang1998"><img src="https://avatars.githubusercontent.com/u/207208443?v=4&size=100" width="100px" height="100px" alt="sunnytsang1998"/><br /><sub><b>sunnytsang1998</b></sub></a><br /><a href="https://github.com/michaelfaith/eslint-plugin-package-json/issues?q=author%3Asunnytsang1998" title="Bug reports">🐛</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/thernstig"><img src="https://avatars.githubusercontent.com/u/30827238?v=4&size=100" width="100px" height="100px" alt="Tobias Hernstig"/><br /><sub><b>Tobias Hernstig</b></sub></a><br /><a href="https://github.com/michaelfaith/eslint-plugin-package-json/issues?q=author%3Athernstig" title="Bug reports">🐛</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/wtfmangs"><img src="https://avatars.githubusercontent.com/u/114517000?v=4&size=100" width="100px" height="100px" alt="UMANG JAIN"/><br /><sub><b>UMANG JAIN</b></sub></a><br /><a href="https://github.com/michaelfaith/eslint-plugin-package-json/commits?author=wtfmangs" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://www.wesleytodd.com/"><img src="https://avatars.githubusercontent.com/u/1027776?v=4&size=100" width="100px" height="100px" alt="Wes Todd"/><br /><sub><b>Wes Todd</b></sub></a><br /><a href="#ideas-wesleytodd" title="Ideas, Planning, & Feedback">🤔</a></td>
+    </tr>
+    <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://ota-meshi.github.io/"><img src="https://avatars.githubusercontent.com/u/16508807?v=4&size=100" width="100px" height="100px" alt="Yosuke Ota"/><br /><sub><b>Yosuke Ota</b></sub></a><br /><a href="https://github.com/michaelfaith/eslint-plugin-package-json/issues?q=author%3Aota-meshi" title="Bug reports">🐛</a> <a href="https://github.com/michaelfaith/eslint-plugin-package-json/commits?author=ota-meshi" title="Code">💻</a></td>
     </tr>
   </tbody>
