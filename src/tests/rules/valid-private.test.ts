@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-private', rules['valid-private'], {
+ruleTester.run('valid-private', rules['valid-private'], {
   invalid: [
     {
       code: `{

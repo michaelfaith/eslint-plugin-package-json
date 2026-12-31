@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-os', rules['valid-os'], {
+ruleTester.run('valid-os', rules['valid-os'], {
   invalid: [
     {
       code: `{

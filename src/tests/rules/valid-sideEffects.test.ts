@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-sideEffects', rules['valid-sideEffects'], {
+ruleTester.run('valid-sideEffects', rules['valid-sideEffects'], {
   invalid: [
     {
       code: `{

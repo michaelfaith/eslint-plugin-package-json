@@ -1,7 +1,8 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 import type { Result } from 'package-json-validator';
 
-import { createLegacyRule, type LegacyRuleModule } from '../createRule.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from './findMemberWithName.ts';
 
 // TODO: move this type upstream to `package-json-validator`
 export type ValidationFunction = (value: unknown) => Result;
@@ -29,16 +30,15 @@ export const createSimpleValidPropertyRule = (
   validationFunction: ValidationFunction,
   { aliases = [], isRecommended = true }: CreateValidPropertyRuleOptions = {},
 ): {
-  rule: LegacyRuleModule;
+  rule: JSONRuleModule;
   ruleName: string;
 } => {
   const ruleName = `valid-${propertyName}`;
 
   const propertyNames = [propertyName, ...aliases];
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  const rule = createLegacyRule({
+  const rule: JSONRuleModule = createRule({
     create(context) {
-      const reportIssues = (result: Result, node: AST.JSONNode) => {
+      const reportIssues = (result: Result, node: ValueNode) => {
         // Early return if there are no errors
         if (result.errorMessages.length === 0) {
           return;
@@ -60,35 +60,33 @@ export const createSimpleValidPropertyRule = (
           (childResult) => childResult.errorMessages.length,
         );
         // If the value is an object, and has child results with issues, then report those too
-        if (node.type === 'JSONObjectExpression' && childrenWithIssues.length) {
+        if (node.type === 'Object' && childrenWithIssues.length) {
           for (const childResult of childrenWithIssues) {
-            const childNode = node.properties[childResult.index];
+            const childNode = node.members[childResult.index];
             reportIssues(childResult, childNode.value);
           }
         }
         // If the value is an array, and has child results with issues, then report those too
-        else if (node.type === 'JSONArrayExpression' && childrenWithIssues.length) {
+        else if (node.type === 'Array' && childrenWithIssues.length) {
           for (const childResult of childrenWithIssues) {
             const childNode = node.elements[childResult.index];
-            if (childNode) {
-              reportIssues(childResult, childNode);
-            }
+            reportIssues(childResult, childNode.value);
           }
         }
       };
 
-      return propertyNames.reduce<Record<string, (node: AST.JSONProperty) => void>>((acc, name) => {
-        acc[
-          `Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=${name}]`
-        ] = (node: AST.JSONProperty) => {
-          const valueNode = node.value;
-          const value: unknown = JSON.parse(context.sourceCode.getText(valueNode));
+      return {
+        'Document > Object': (node: ObjectNode) => {
+          for (const name of propertyNames) {
+            const valueNode = findMemberWithName(node.members, name)?.value;
+            if (valueNode) {
+              const value: unknown = JSON.parse(context.sourceCode.getText(valueNode));
 
-          const result = validationFunction(value);
-          reportIssues(result, valueNode);
-        };
-        return acc;
-      }, {});
+              reportIssues(validationFunction(value), valueNode);
+            }
+          }
+        },
+      };
     },
     meta: {
       docs: {

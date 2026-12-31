@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-license', rules['valid-license'], {
+ruleTester.run('valid-license', rules['valid-license'], {
   invalid: ['license', 'licence'].flatMap((property) => [
     {
       code: `{

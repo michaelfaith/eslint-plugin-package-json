@@ -3,7 +3,7 @@ import { describe, vi } from 'vitest';
 
 import rules from '../../rules/valid-properties.ts';
 import { detectPackageManager } from '../../utils/packageManager/detectPackageManager.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
 vi.mock('../../utils/packageManager/detectPackageManager.ts', () => ({
   detectPackageManager: vi.fn(),
@@ -330,7 +330,7 @@ const testEnvironments: TestEnvironment[] = [
 describe.each(testEnvironments)(
   '$description',
   ({ before, additionalValidTests, additionalInvalidTests }) => {
-    legacyRuleTester.run('valid-dependencies', rules['valid-dependencies'], {
+    ruleTester.run('valid-dependencies', rules['valid-dependencies'], {
       invalid: [
         {
           before,
