@@ -3,6 +3,7 @@ import type { Result } from 'package-json-validator';
 
 import { createRule, type JSONRuleModule } from '../createRule.ts';
 import { findMemberWithName } from './findMemberWithName.ts';
+import { hasStringName } from './predicates/index.ts';
 
 // TODO: move this type upstream to `package-json-validator`
 export type ValidationFunction = (value: unknown) => Result;
@@ -18,6 +19,19 @@ export interface CreateValidPropertyRuleOptions {
    */
   isRecommended?: boolean;
 }
+
+/**
+ * Get the value nodes of an object, in the order that its properties have once it's parsed.
+ * That's the order the validators' indexes refer to, and it can differ from the source order:
+ * integer-like keys come first, and a repeated key only appears once, with its last value.
+ * Building an object from the members applies those same rules to the nodes.
+ */
+const getValuesInParsedOrder = (node: ObjectNode): ValueNode[] =>
+  Object.values(
+    Object.fromEntries(
+      node.members.filter(hasStringName).map(({ name, value }) => [name.value, value]),
+    ),
+  );
 
 /**
  * Given a top-level property name, and a validation function, create a rule that validates the property using the validation function.
@@ -61,9 +75,9 @@ export const createSimpleValidPropertyRule = (
         );
         // If the value is an object, and has child results with issues, then report those too
         if (node.type === 'Object' && childrenWithIssues.length) {
+          const childNodes = getValuesInParsedOrder(node);
           for (const childResult of childrenWithIssues) {
-            const childNode = node.members[childResult.index];
-            reportIssues(childResult, childNode.value);
+            reportIssues(childResult, childNodes[childResult.index]);
           }
         }
         // If the value is an array, and has child results with issues, then report those too
