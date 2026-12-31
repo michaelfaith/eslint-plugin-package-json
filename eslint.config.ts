@@ -65,6 +65,9 @@ const config: ConfigObject[] = defineConfig(
       '@typescript-eslint/no-shadow': 'error',
       'n/no-missing-import': 'off',
 
+      // conflicts with the explicit types needed for `isolatedDeclarations`
+      '@typescript-eslint/no-unnecessary-type-annotations': 'off',
+
       // Stylistic concerns that don't interfere with formatter
       'logical-assignment-operators': ['error', 'always', { enforceForIfStatements: true }],
       'no-useless-rename': 'error',
