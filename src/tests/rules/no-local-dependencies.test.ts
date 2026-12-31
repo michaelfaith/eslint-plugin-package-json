@@ -20,6 +20,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:../file-dependency',
           },
+          endColumn: 37,
+          endLine: 3,
           line: 3,
           messageId: 'localDependencyFound',
         },
@@ -28,6 +30,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: './relative-file-dependency',
           },
+          endColumn: 40,
+          endLine: 4,
           line: 4,
           messageId: 'localDependencyFound',
         },
@@ -36,6 +40,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: '.\\relative-windows-file-dependency',
           },
+          endColumn: 49,
+          endLine: 5,
           line: 5,
           messageId: 'localDependencyFound',
         },
@@ -44,6 +50,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: '..\\relative-parent-windows-file-dependency',
           },
+          endColumn: 57,
+          endLine: 6,
           line: 6,
           messageId: 'localDependencyFound',
         },
@@ -52,6 +60,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: '../relative-parent-file-dependency',
           },
+          endColumn: 48,
+          endLine: 7,
           line: 7,
           messageId: 'localDependencyFound',
         },
@@ -60,6 +70,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'link:../linked-file-dependency',
           },
+          endColumn: 44,
+          endLine: 8,
           line: 8,
           messageId: 'localDependencyFound',
         },
@@ -79,6 +91,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: '../abc',
           },
+          endColumn: 20,
+          endLine: 4,
           line: 4,
           messageId: 'localDependencyFound',
         },
@@ -98,6 +112,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: '../abc',
           },
+          endColumn: 20,
+          endLine: 4,
           line: 4,
           messageId: 'localDependencyFound',
         },
@@ -117,6 +133,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:def.tgz',
           },
+          endColumn: 26,
+          endLine: 4,
           line: 4,
           messageId: 'localDependencyFound',
         },
@@ -135,6 +153,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:abc.tgz',
           },
+          endColumn: 26,
+          endLine: 3,
           line: 3,
           messageId: 'localDependencyFound',
         },
@@ -154,6 +174,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:abc.tgz',
           },
+          endColumn: 26,
+          endLine: 3,
           line: 3,
           messageId: 'localDependencyFound',
         },
@@ -174,6 +196,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:def.tgz',
           },
+          endColumn: 26,
+          endLine: 4,
           line: 4,
           messageId: 'localDependencyFound',
         },
@@ -192,6 +216,8 @@ legacyRuleTester.run('no-local-dependencies', rule, {
           data: {
             name: 'file:abc.tgz',
           },
+          endColumn: 26,
+          endLine: 3,
           line: 3,
           messageId: 'localDependencyFound',
         },

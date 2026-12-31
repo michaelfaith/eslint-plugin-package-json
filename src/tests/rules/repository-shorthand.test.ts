@@ -8,6 +8,8 @@ legacyRuleTester.run('repository-shorthand', rule, {
       errors: [
         {
           column: 17,
+          endColumn: 19,
+          endLine: 1,
           line: 1,
           messageId: 'preferObject',
         },
@@ -18,6 +20,8 @@ legacyRuleTester.run('repository-shorthand', rule, {
       errors: [
         {
           column: 17,
+          endColumn: 26,
+          endLine: 1,
           line: 1,
           messageId: 'preferObject',
         },
@@ -28,6 +32,8 @@ legacyRuleTester.run('repository-shorthand', rule, {
       errors: [
         {
           column: 17,
+          endColumn: 27,
+          endLine: 1,
           line: 1,
           messageId: 'preferObject',
         },
@@ -40,6 +46,8 @@ legacyRuleTester.run('repository-shorthand', rule, {
       errors: [
         {
           column: 19,
+          endColumn: 60,
+          endLine: 2,
           line: 2,
           messageId: 'preferObject',
         },
@@ -58,6 +66,8 @@ legacyRuleTester.run('repository-shorthand', rule, {
       errors: [
         {
           column: 19,
+          endColumn: 67,
+          endLine: 2,
           line: 2,
           messageId: 'preferObject',
         },
@@ -75,6 +85,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 			}`,
       errors: [
         {
+          column: 19,
+          endColumn: 70,
+          endLine: 2,
+          line: 2,
           messageId: 'preferObject',
         },
       ],
@@ -94,6 +108,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 			}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -112,6 +130,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 			}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -130,6 +152,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 			}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -145,6 +171,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 			}`,
       errors: [
         {
+          column: 19,
+          endColumn: 53,
+          endLine: 2,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -163,6 +193,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 		}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -181,6 +215,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 		}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],
@@ -199,6 +237,10 @@ legacyRuleTester.run('repository-shorthand', rule, {
 		}`,
       errors: [
         {
+          column: 19,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
           messageId: 'preferShorthand',
         },
       ],

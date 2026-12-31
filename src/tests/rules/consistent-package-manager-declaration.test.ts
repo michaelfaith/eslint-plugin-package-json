@@ -13,6 +13,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 3,
+          endColumn: 35,
+          endLine: 3,
           line: 3,
           messageId: 'preferDevEngines',
         },
@@ -33,7 +35,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   "packageManager": "pnpm@12.14.0"
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+        },
+      ],
       name: 'packageManager > prefer: devEngines',
       options: [{ prefer: 'devEngines' }],
       output: `{
@@ -51,7 +61,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
 \t"packageManager": "npm@11.6.2-rc.1"
 }
 `,
-      errors: [{ column: 2, line: 2, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 2,
+          endColumn: 37,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+        },
+      ],
       output: `{
 \t"devEngines": {
 \t\t"packageManager": {
@@ -73,7 +91,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+        },
+      ],
       output: `{
   "devEngines": {
     "runtime": {
@@ -100,7 +126,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   "version": "1.0.0"
 }
 `,
-      errors: [{ column: 3, line: 3, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 3,
+          line: 3,
+          messageId: 'preferDevEngines',
+        },
+      ],
       output: `{
   "name": "test",
   "devEngines": {
@@ -122,7 +156,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   "packageManager": "pnpm@12.14.0"
 }
 `,
-      errors: [{ column: 3, line: 3, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 3,
+          line: 3,
+          messageId: 'preferDevEngines',
+        },
+      ],
       output: `{
   "devEngines": {
     "packageManager": {
@@ -142,6 +184,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 3,
+          endColumn: 49,
+          endLine: 2,
           line: 2,
           messageId: 'preferDevEngines',
           suggestions: [
@@ -173,7 +217,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines' }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+        },
+      ],
       output: `{
   "devEngines": {
     "packageManager": {
@@ -199,6 +251,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 3,
+          endColumn: 35,
+          endLine: 8,
           line: 8,
           messageId: 'preferDevEngines',
           suggestions: [
@@ -232,6 +286,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 3,
+          endColumn: 49,
+          endLine: 2,
           line: 2,
           messageId: 'preferDevEngines',
           suggestions: [
@@ -257,21 +313,48 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   "packageManager": "pnpm"
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines', suggestions: [] }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 27,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+          suggestions: [],
+        },
+      ],
     },
     {
       code: `{
   "packageManager": "pnpm@^12.0.0"
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines', suggestions: [] }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+          suggestions: [],
+        },
+      ],
     },
     {
       code: `{
   "packageManager": 123
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines', suggestions: [] }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 24,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+          suggestions: [],
+        },
+      ],
     },
     {
       code: `{
@@ -279,7 +362,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   "devEngines": "invalid"
 }
 `,
-      errors: [{ column: 3, line: 2, messageId: 'preferDevEngines', suggestions: [] }],
+      errors: [
+        {
+          column: 3,
+          endColumn: 35,
+          endLine: 2,
+          line: 2,
+          messageId: 'preferDevEngines',
+          suggestions: [],
+        },
+      ],
     },
 
     // prefer: packageManager
@@ -297,6 +389,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 5,
+          endColumn: 6,
+          endLine: 7,
           line: 4,
           messageId: 'preferPackageManager',
         },
@@ -322,7 +416,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 6, messageId: 'preferPackageManager' }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 9,
+          line: 6,
+          messageId: 'preferPackageManager',
+        },
+      ],
       name: 'devEngines.packageManager after other entries > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
       output: `{
@@ -349,7 +451,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 4, messageId: 'preferPackageManager' }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 7,
+          line: 4,
+          messageId: 'preferPackageManager',
+        },
+      ],
       name: 'devEngines.packageManager before other entries > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
       output: `{
@@ -378,6 +488,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 5,
+          endColumn: 6,
+          endLine: 7,
           line: 3,
           messageId: 'preferPackageManager',
           suggestions: [
@@ -406,7 +518,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 4, messageId: 'preferPackageManager' }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 7,
+          line: 4,
+          messageId: 'preferPackageManager',
+        },
+      ],
       name: 'matching fields, packageManager has a hash > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
       output: `{
@@ -428,7 +548,15 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 4, messageId: 'preferPackageManager' }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 7,
+          line: 4,
+          messageId: 'preferPackageManager',
+        },
+      ],
       name: 'matching fields, devEngines has other entries > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
       output: `{
@@ -457,6 +585,8 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
       errors: [
         {
           column: 5,
+          endColumn: 6,
+          endLine: 8,
           line: 4,
           messageId: 'preferPackageManager',
           suggestions: [
@@ -484,7 +614,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 6,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager with a version range > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },
@@ -497,7 +636,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 5,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager without a version > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },
@@ -511,7 +659,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 6,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager name with whitespace > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },
@@ -525,7 +682,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 6,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager name with @ > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },
@@ -539,7 +705,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 6,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager with an empty name > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },
@@ -559,7 +734,16 @@ ruleTester.run('consistent-package-manager-declaration', rule, {
   }
 }
 `,
-      errors: [{ column: 5, line: 3, messageId: 'preferPackageManager', suggestions: [] }],
+      errors: [
+        {
+          column: 5,
+          endColumn: 6,
+          endLine: 12,
+          line: 3,
+          messageId: 'preferPackageManager',
+          suggestions: [],
+        },
+      ],
       name: 'devEngines.packageManager array > prefer: packageManager',
       options: [{ prefer: 'packageManager' }],
     },

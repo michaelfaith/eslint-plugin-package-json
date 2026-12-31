@@ -10,9 +10,12 @@ ruleTester.run('valid-type', rules['valid-type'], {
 `,
       errors: [
         {
+          column: 10,
           data: {
             error: 'the value is `null`, but should be a `string`',
           },
+          endColumn: 14,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-type', rules['valid-type'], {
 `,
       errors: [
         {
+          column: 10,
           data: {
             error: 'the type should be a `string`, not `number`',
           },
+          endColumn: 13,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-type', rules['valid-type'], {
 `,
       errors: [
         {
+          column: 10,
           data: {
             error: 'the value is empty, but should be one of: commonjs, module',
           },
+          endColumn: 12,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },

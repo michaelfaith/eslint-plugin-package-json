@@ -18,6 +18,8 @@ legacyRuleTester.run('scripts-name-casing', rule, {
           data: {
             property: 'silverMtZion',
           },
+          endColumn: 19,
+          endLine: 3,
           line: 3,
           messageId: 'invalidCase',
           suggestions: [
@@ -42,6 +44,8 @@ legacyRuleTester.run('scripts-name-casing', rule, {
           data: {
             property: 'NIN',
           },
+          endColumn: 10,
+          endLine: 4,
           line: 4,
           messageId: 'invalidCase',
           suggestions: [
@@ -66,6 +70,8 @@ legacyRuleTester.run('scripts-name-casing', rule, {
           data: {
             property: '.GodspeedYouBlackEmperor',
           },
+          endColumn: 31,
+          endLine: 5,
           line: 5,
           messageId: 'invalidCase',
           suggestions: [
@@ -90,6 +96,8 @@ legacyRuleTester.run('scripts-name-casing', rule, {
           data: {
             property: '.alt.j',
           },
+          endColumn: 13,
+          endLine: 6,
           line: 6,
           messageId: 'invalidCase',
           suggestions: [

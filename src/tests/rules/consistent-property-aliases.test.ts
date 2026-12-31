@@ -9,6 +9,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -24,6 +26,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
             preferred: 'bundleDependencies',
             present: 'bundledDependencies',
           },
+          endColumn: 24,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -36,6 +40,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'licence', present: 'license' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -53,6 +59,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
             preferred: 'bundledDependencies',
             present: 'bundleDependencies',
           },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -72,6 +80,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
             preferred: 'bundleDependencies',
             present: 'bundledDependencies',
           },
+          endColumn: 24,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -91,6 +101,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 3,
           line: 3,
           messageId: 'preferAlias',
         },
@@ -108,6 +120,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 21,
           data: { other: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -127,6 +141,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { other: 'licence', present: 'license' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -149,6 +165,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 21,
           data: { other: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -173,6 +191,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
             other: 'bundleDependencies',
             present: 'bundledDependencies',
           },
+          endColumn: 24,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -195,12 +215,16 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
         {
           column: 21,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -213,6 +237,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { other: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -226,6 +252,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 21,
           data: { other: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -245,6 +273,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 21,
           data: { other: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -258,6 +288,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 39,
           data: { other: 'license', present: 'licence' },
+          endColumn: 48,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -279,6 +311,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 39,
           data: { other: 'license', present: 'licence' },
+          endColumn: 48,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [
@@ -300,6 +334,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -309,6 +345,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
             preferred: 'bundleDependencies',
             present: 'bundledDependencies',
           },
+          endColumn: 42,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -322,6 +360,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 3,
           data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
           line: 1,
           messageId: 'preferAlias',
         },
@@ -336,6 +376,8 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
         {
           column: 21,
           data: { other: 'license', present: 'licence' },
+          endColumn: 30,
+          endLine: 1,
           line: 1,
           messageId: 'bothAliasesPresent',
           suggestions: [

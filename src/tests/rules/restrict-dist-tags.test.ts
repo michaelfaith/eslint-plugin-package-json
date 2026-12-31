@@ -11,10 +11,14 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType,
             tag: 'stable',
           },
+          endColumn: 26,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
       ],
@@ -31,17 +35,25 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'latest',
           },
+          endColumn: 26,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'stable',
           },
+          endColumn: 26,
+          endLine: 5,
+          line: 5,
           messageId: 'disallowedDistTag',
         },
       ],
@@ -60,10 +72,14 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'latest',
           },
+          endColumn: 26,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
       ],
@@ -82,17 +98,25 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'beta',
           },
+          endColumn: 24,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
         {
+          column: 18,
           data: {
             dependencyType: 'devDependencies',
             tag: 'rc',
           },
+          endColumn: 22,
+          endLine: 6,
+          line: 6,
           messageId: 'disallowedDistTag',
         },
       ],
@@ -111,10 +135,14 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'beta',
           },
+          endColumn: 24,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
       ],
@@ -135,10 +163,14 @@ legacyRuleTester.run('restrict-dist-tags', rule, {
 }`,
       errors: [
         {
+          column: 18,
           data: {
             dependencyType: 'dependencies',
             tag: 'next',
           },
+          endColumn: 24,
+          endLine: 3,
+          line: 3,
           messageId: 'disallowedDistTag',
         },
       ],

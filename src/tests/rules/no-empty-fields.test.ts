@@ -14,7 +14,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'workspaces' },
+          endColumn: 19,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -40,7 +44,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 15,
           data: { expressionType: 'array' },
+          endColumn: 17,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyExpression',
           suggestions: [
             {
@@ -63,7 +71,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 15,
           data: { expressionType: 'object' },
+          endColumn: 17,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyExpression',
           suggestions: [
             {
@@ -77,7 +89,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
           ],
         },
         {
+          column: 29,
           data: { expressionType: 'array' },
+          endColumn: 31,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyExpression',
           suggestions: [
             {
@@ -100,7 +116,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'dependencies' },
+          endColumn: 21,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -126,7 +146,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'peerDependencies' },
+          endColumn: 25,
+          endLine: 6,
+          line: 6,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -152,7 +176,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'scripts' },
+          endColumn: 16,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -175,7 +203,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'devDependencies' },
+          endColumn: 24,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -203,7 +235,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 5,
           data: { field: 'nin' },
+          endColumn: 14,
+          endLine: 7,
+          line: 7,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -236,7 +272,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 5,
           data: { field: 'nin' },
+          endColumn: 14,
+          endLine: 7,
+          line: 7,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -268,7 +308,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'workspaces' },
+          endColumn: 19,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -286,7 +330,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
           ],
         },
         {
+          column: 5,
           data: { field: 'test' },
+          endColumn: 15,
+          endLine: 6,
+          line: 6,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -316,7 +364,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { field: 'workspaces' },
+          endColumn: 19,
+          endLine: 3,
+          line: 3,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -333,7 +385,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
           ],
         },
         {
+          column: 3,
           data: { field: 'files' },
+          endColumn: 14,
+          endLine: 5,
+          line: 5,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -350,7 +406,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
           ],
         },
         {
+          column: 3,
           data: { field: 'scripts' },
+          endColumn: 16,
+          endLine: 6,
+          line: 6,
           messageId: 'emptyFields',
           suggestions: [
             {
@@ -384,7 +444,11 @@ legacyRuleTester.run('no-empty-fields', rule, {
 `,
       errors: [
         {
+          column: 4,
           data: { field: 'development' },
+          endColumn: 21,
+          endLine: 4,
+          line: 4,
           messageId: 'emptyFields',
           suggestions: [
             {

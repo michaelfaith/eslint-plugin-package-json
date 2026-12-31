@@ -60,6 +60,7 @@ It goes away once every rule has been migrated to the `json` language.
 ...(isGreaterThanOrEqual(ESLint.version, '10.0.0') && {
   assertionOptions: {
     requireData: true,
+    requireLocation: true,
     requireMessage: true,
   },
 }),

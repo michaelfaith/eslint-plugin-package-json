@@ -10,9 +10,12 @@ ruleTester.run('valid-config', rules['valid-config'], {
 `,
       errors: [
         {
+          column: 12,
           data: {
             error: 'the value is `null`, but should be an `object`',
           },
+          endColumn: 16,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-config', rules['valid-config'], {
 `,
       errors: [
         {
+          column: 12,
           data: {
             error: 'the type should be `object`, not `number`',
           },
+          endColumn: 15,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-config', rules['valid-config'], {
 `,
       errors: [
         {
+          column: 12,
           data: {
             error: 'the type should be `object`, not `string`',
           },
+          endColumn: 25,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -55,9 +64,13 @@ ruleTester.run('valid-config', rules['valid-config'], {
 `,
       errors: [
         {
+          column: 12,
           data: {
             error: 'the type should be `object`, not `array`',
           },
+          endColumn: 14,
+          endLine: 2,
+          line: 2,
           messageId: 'validationError',
         },
       ],

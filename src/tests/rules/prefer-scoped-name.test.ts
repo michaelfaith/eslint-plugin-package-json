@@ -10,6 +10,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { name: 'pkg', preferred: '@team' },
+          endColumn: 16,
+          endLine: 1,
           line: 1,
           messageId: 'missingPreferredScope',
           suggestions: [
@@ -29,6 +31,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { name: 'pkg', preferred: '@team' },
+          endColumn: 16,
+          endLine: 1,
           line: 1,
           messageId: 'missingPreferredScope',
         },
@@ -42,6 +46,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [
@@ -61,6 +67,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
         },
@@ -74,6 +82,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'useAllowedScope',
         },
@@ -87,6 +97,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'useAllowedScope',
         },
@@ -100,6 +112,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [
@@ -119,6 +133,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [
@@ -138,6 +154,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [
@@ -157,6 +175,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { name: 'pkg', preferred: '@team' },
+          endColumn: 16,
+          endLine: 2,
           line: 2,
           messageId: 'missingPreferredScope',
         },
@@ -171,6 +191,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [
@@ -190,6 +212,8 @@ legacyRuleTester.run('prefer-scoped-name', rule, {
         {
           column: 11,
           data: { preferred: '@team', scope: '@other' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'usePreferredScope',
           suggestions: [

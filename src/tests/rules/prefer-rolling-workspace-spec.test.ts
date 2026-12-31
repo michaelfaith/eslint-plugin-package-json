@@ -18,6 +18,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
       errors: [
         {
           column: 12,
+          endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -39,6 +41,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 4,
           line: 4,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -60,6 +64,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 5,
           line: 5,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -81,21 +87,29 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 6,
           line: 6,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 7,
           line: 7,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 8,
           line: 8,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 9,
           line: 9,
           messageId: 'nonRollingWorkspaceSpec',
         },
@@ -118,6 +132,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
       errors: [
         {
           column: 12,
+          endColumn: 30,
+          endLine: 4,
           line: 4,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -139,6 +155,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 5,
           line: 5,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -160,21 +178,29 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 6,
           line: 6,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 7,
           line: 7,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 8,
           line: 8,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 9,
           line: 9,
           messageId: 'nonRollingWorkspaceSpec',
         },
@@ -198,6 +224,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
       errors: [
         {
           column: 12,
+          endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -219,6 +247,8 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 5,
           line: 5,
           messageId: 'nonRollingWorkspaceSpec',
           suggestions: [
@@ -240,16 +270,22 @@ legacyRuleTester.run('prefer-rolling-workspace-spec', rule, {
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 6,
           line: 6,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 30,
+          endLine: 7,
           line: 7,
           messageId: 'nonRollingWorkspaceSpec',
         },
         {
           column: 12,
+          endColumn: 31,
+          endLine: 8,
           line: 8,
           messageId: 'nonRollingWorkspaceSpec',
         },

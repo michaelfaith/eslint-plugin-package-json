@@ -12,7 +12,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'files' },
+          endColumn: 22,
+          endLine: 4,
+          line: 4,
           messageId: 'unnecessaryProperty',
           suggestions: [
             {
@@ -39,7 +43,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'publishConfig' },
+          endColumn: 6,
+          endLine: 6,
+          line: 4,
           messageId: 'unnecessaryProperty',
           suggestions: [
             {
@@ -60,7 +68,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
       code: `{ "private": true, "files": [] }`,
       errors: [
         {
+          column: 20,
           data: { property: 'files' },
+          endColumn: 31,
+          endLine: 1,
+          line: 1,
           messageId: 'unnecessaryProperty',
         },
       ],
@@ -75,7 +87,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'publishConfig' },
+          endColumn: 24,
+          endLine: 4,
+          line: 4,
           messageId: 'unnecessaryProperty',
         },
       ],
@@ -95,7 +111,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'files' },
+          endColumn: 22,
+          endLine: 4,
+          line: 4,
           messageId: 'unnecessaryProperty',
           suggestions: [
             {
@@ -111,7 +131,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
           ],
         },
         {
+          column: 5,
           data: { property: 'publishConfig' },
+          endColumn: 24,
+          endLine: 5,
+          line: 5,
           messageId: 'unnecessaryProperty',
         },
       ],
@@ -133,7 +157,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'dependencies' },
+          endColumn: 6,
+          endLine: 6,
+          line: 4,
           messageId: 'unnecessaryProperty',
           suggestions: [
             {
@@ -159,7 +187,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'dependencies' },
+          endColumn: 23,
+          endLine: 4,
+          line: 4,
           messageId: 'unnecessaryProperty',
         },
       ],
@@ -179,7 +211,11 @@ legacyRuleTester.run('restrict-private-properties', rule, {
 			}`,
       errors: [
         {
+          column: 5,
           data: { property: 'files' },
+          endColumn: 22,
+          endLine: 4,
+          line: 4,
           messageId: 'unnecessaryProperty',
           suggestions: [
             {

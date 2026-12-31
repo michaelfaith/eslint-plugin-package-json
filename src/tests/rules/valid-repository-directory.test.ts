@@ -20,6 +20,7 @@ legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
         {
           column: 16,
           endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'mismatched',
           suggestions: [],
@@ -39,6 +40,7 @@ legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
         {
           column: 22,
           endColumn: 28,
+          endLine: 3,
           line: 3,
           messageId: 'mismatched',
           suggestions: [],
@@ -58,6 +60,7 @@ legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
         {
           column: 22,
           endColumn: 27,
+          endLine: 3,
           line: 3,
           messageId: 'mismatched',
           suggestions: [],
@@ -120,6 +123,7 @@ legacyRuleTester.run('valid-repository-directory (this repository)', rule, {
         {
           column: 16,
           endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'mismatched',
           suggestions: [
@@ -150,6 +154,7 @@ legacyRuleTester.run('valid-repository-directory (this repository)', rule, {
         {
           column: 16,
           endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'mismatched',
           suggestions: [
@@ -216,6 +221,10 @@ legacyRuleTester.run('valid-repository-directory (multiple repositories)', rule,
       code: `{ "repository": { "directory": "nested/packages/a" } }`,
       errors: [
         {
+          column: 32,
+          endColumn: 51,
+          endLine: 1,
+          line: 1,
           messageId: 'mismatched',
           suggestions: [
             {

@@ -12,7 +12,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 14,
           data: { key: 'scripts' },
+          endColumn: 4,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -35,7 +39,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 7,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -58,7 +66,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -79,7 +91,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -100,7 +116,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -121,7 +141,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedScripts',
         },
       ],
@@ -146,7 +170,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 14,
           data: { key: 'exports' },
+          endColumn: 4,
+          endLine: 9,
+          line: 2,
           messageId: 'unsortedKeys',
         },
       ],
@@ -175,7 +203,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 26,
           data: { key: 'pnpm.patchedDependencies' },
+          endColumn: 4,
+          endLine: 6,
+          line: 3,
           messageId: 'unsortedKeys',
         },
       ],
@@ -203,7 +235,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 26,
           data: { key: 'pnpm.peerDependencyRules.allowedVersions' },
+          endColumn: 8,
+          endLine: 7,
+          line: 4,
           messageId: 'unsortedKeys',
         },
       ],
@@ -229,7 +265,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 9,
           data: { key: 'nx' },
+          endColumn: 4,
+          endLine: 5,
+          line: 2,
           messageId: 'unsortedOrder',
         },
       ],
@@ -253,7 +293,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 8,
           data: { key: 'nx' },
+          endColumn: 3,
+          endLine: 6,
+          line: 2,
           messageId: 'unsortedOrder',
         },
       ],
@@ -279,7 +323,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 13,
           data: { key: 'scripts' },
+          endColumn: 3,
+          endLine: 7,
+          line: 2,
           messageId: 'unsortedOrder',
         },
       ],
@@ -311,12 +359,18 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 5,
           data: { key: 'contributors.*' },
+          endColumn: 6,
+          endLine: 7,
           line: 3,
           messageId: 'unsortedOrder',
         },
         {
+          column: 5,
           data: { key: 'contributors.*' },
+          endColumn: 6,
+          endLine: 11,
           line: 8,
           messageId: 'unsortedOrder',
         },
@@ -354,12 +408,18 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 5,
           data: { key: 'contributors.*' },
+          endColumn: 6,
+          endLine: 7,
           line: 3,
           messageId: 'unsortedOrder',
         },
         {
+          column: 5,
           data: { key: 'contributors.*' },
+          endColumn: 6,
+          endLine: 11,
           line: 8,
           messageId: 'unsortedOrder',
         },
@@ -392,7 +452,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 5,
           data: { key: 'contributors.*' },
+          endColumn: 6,
+          endLine: 6,
+          line: 3,
           messageId: 'unsortedKeys',
         },
       ],
@@ -420,7 +484,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 3,
           data: { key: 'funding.*' },
+          endColumn: 4,
+          endLine: 7,
+          line: 4,
           messageId: 'unsortedKeys',
         },
       ],
@@ -454,7 +522,11 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 7,
           data: { key: 'devEngines.runtime.*' },
+          endColumn: 8,
+          endLine: 7,
+          line: 4,
           messageId: 'unsortedOrder',
         },
       ],
@@ -484,6 +556,8 @@ legacyRuleTester.run('sort-collections', rule, {
         {
           column: 15,
           data: { key: 'keywords' },
+          endColumn: 55,
+          endLine: 2,
           line: 2,
           messageId: 'unsortedElements',
         },
@@ -505,6 +579,8 @@ legacyRuleTester.run('sort-collections', rule, {
         {
           column: 16,
           data: { key: 'platforms' },
+          endColumn: 53,
+          endLine: 2,
           line: 2,
           messageId: 'unsortedElementsCustom',
         },
@@ -528,6 +604,8 @@ legacyRuleTester.run('sort-collections', rule, {
         {
           column: 12,
           data: { key: 'files' },
+          endColumn: 30,
+          endLine: 2,
           line: 2,
           messageId: 'unsortedElements',
         },
@@ -546,7 +624,10 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 9,
           data: { key: 'os' },
+          endColumn: 29,
+          endLine: 2,
           line: 2,
           messageId: 'unsortedElements',
         },
@@ -565,7 +646,10 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       errors: [
         {
+          column: 11,
           data: { key: 'files' },
+          endColumn: 29,
+          endLine: 2,
           line: 2,
           messageId: 'unsortedElements',
         },

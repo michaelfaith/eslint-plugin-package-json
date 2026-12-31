@@ -16,6 +16,8 @@ ruleTester.run('bin-name-casing', rule, {
           data: {
             property: 'silverMtZion',
           },
+          endColumn: 35,
+          endLine: 3,
           line: 3,
           messageId: 'invalidCase',
           suggestions: [
@@ -38,6 +40,8 @@ ruleTester.run('bin-name-casing', rule, {
           data: {
             property: 'NIN',
           },
+          endColumn: 26,
+          endLine: 4,
           line: 4,
           messageId: 'invalidCase',
           suggestions: [

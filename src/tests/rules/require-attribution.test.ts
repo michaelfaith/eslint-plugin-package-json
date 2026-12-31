@@ -35,6 +35,9 @@ legacyRuleTester.run('require-attribution', rule, {
 `,
       errors: [
         {
+          column: 2,
+          endColumn: 22,
+          endLine: 2,
           line: 2,
           messageId: 'noContributors',
         },
@@ -48,6 +51,9 @@ legacyRuleTester.run('require-attribution', rule, {
 `,
       errors: [
         {
+          column: 2,
+          endColumn: 22,
+          endLine: 3,
           line: 3,
           messageId: 'noContributors',
         },
@@ -67,6 +73,9 @@ legacyRuleTester.run('require-attribution', rule, {
 `,
       errors: [
         {
+          column: 3,
+          endColumn: 27,
+          endLine: 2,
           line: 2,
           messageId: 'contributorsOnly',
           suggestions: [
