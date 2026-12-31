@@ -1,19 +1,19 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
 import { PROPERTY_ALIASES } from '../constants.ts';
-import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const prefer = context.options[0]?.prefer ?? {};
+    const prefer = context.options[0].prefer ?? {};
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression'(node: AST.JSONObjectExpression) {
-        const occurrencesByName = Map.groupBy(node.properties, (property) =>
-          isJSONStringLiteral(property.key) ? property.key.value : undefined,
+      'Document > Object': (node: ObjectNode) => {
+        const occurrencesByName = Map.groupBy(
+          node.members.filter(hasStringName),
+          (member) => member.name.value,
         );
 
         for (const [canonical, alternative] of Object.entries(PROPERTY_ALIASES)) {
@@ -33,18 +33,18 @@ const rule = createLegacyRule({
                 ? [canonicalSpelling, alternativeSpelling]
                 : [alternativeSpelling, canonicalSpelling];
 
-            for (const property of reported.occurrences) {
+            for (const member of reported.occurrences) {
               context.report({
                 data: {
                   other: other.name,
                   present: reported.name,
                 },
                 messageId: 'bothAliasesPresent',
-                node: property.key,
+                node: member.name,
                 suggest: [
                   {
                     data: { property: reported.name },
-                    fix: fixRemoveLegacyNode(context, property),
+                    fix: fixRemoveNode(context, member),
                     messageId: 'removeProperty',
                   },
                 ],
@@ -64,12 +64,12 @@ const rule = createLegacyRule({
             continue;
           }
 
-          for (const property of present.occurrences) {
+          for (const member of present.occurrences) {
             context.report({
               data: { preferred, present: present.name },
-              fix: (fixer) => fixer.replaceText(property.key, JSON.stringify(preferred)),
+              fix: (fixer) => fixer.replaceText(member.name, JSON.stringify(preferred)),
               messageId: 'preferAlias',
-              node: property.key,
+              node: member.name,
             });
           }
         }

@@ -1,7 +1,7 @@
 import rule from '../../rules/consistent-property-aliases.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('consistent-property-aliases', rule, {
+ruleTester.run('consistent-property-aliases', rule, {
   invalid: [
     {
       code: `{ "licence": "MIT" }`,
@@ -393,6 +393,32 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
       options: [{ prefer: { license: true } }],
       output: null,
     },
+    // Only the names matter, whatever the type of the value
+    {
+      code: `{ "licence": null, "bundledDependencies": true }`,
+      errors: [
+        {
+          column: 3,
+          data: { preferred: 'license', present: 'licence' },
+          endColumn: 12,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferAlias',
+        },
+        {
+          column: 20,
+          data: {
+            preferred: 'bundleDependencies',
+            present: 'bundledDependencies',
+          },
+          endColumn: 41,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferAlias',
+        },
+      ],
+      output: `{ "license": null, "bundleDependencies": true }`,
+    },
   ],
   valid: [
     `{}`,
@@ -421,8 +447,7 @@ legacyRuleTester.run('consistent-property-aliases', rule, {
     // Only top-level properties are checked
     `{ "publishConfig": { "bundledDependencies": ["abc"] } }`,
     `{ "workspaces": { "licence": "MIT" } }`,
-    // Unquoted keys aren't valid in a package.json to begin with
-    `{ licence: "MIT" }`,
+    { code: `{ "licence": "MIT" }`, filename: 'not-a-package.json' },
     // `true` enforces the canonical spelling, the same as leaving the property unset
     {
       code: `{ "bundleDependencies": ["abc"] }`,
