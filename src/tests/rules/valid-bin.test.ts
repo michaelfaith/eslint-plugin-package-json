@@ -124,6 +124,59 @@ ruleTester.run('valid-bin', rules['valid-bin'], {
         },
       ],
     },
+    {
+      code: `{
+  "bin": {
+    "foo": "./foo.js",
+    "1": ""
+  }
+}
+`,
+      errors: [
+        {
+          column: 10,
+          data: {
+            error: 'the value of property "1" is empty, but should be a relative path',
+          },
+          endColumn: 12,
+          line: 4,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'integer-like key after another key',
+    },
+    {
+      code: `{
+  "bin": {
+    "foo": "",
+    "bar": "./bar.js",
+    "foo": 123,
+    "baz": ""
+  }
+}
+`,
+      errors: [
+        {
+          column: 12,
+          data: {
+            error: 'the value of property "foo" should be a string',
+          },
+          endColumn: 15,
+          line: 5,
+          messageId: 'validationError',
+        },
+        {
+          column: 12,
+          data: {
+            error: 'the value of property "baz" is empty, but should be a relative path',
+          },
+          endColumn: 14,
+          line: 6,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'duplicate key, where the last value is the one that is validated',
+    },
   ],
   valid: [
     '{}',

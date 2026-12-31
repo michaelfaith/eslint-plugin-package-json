@@ -153,6 +153,38 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
       ],
       name: 'object properties, at different depths',
     },
+    {
+      code: `{
+  "exports": {
+    "./foo": "./foo.js",
+    "1": {
+      "default": "./index.js",
+      "20": "",
+      "3": 123
+    }
+  }
+}`,
+      errors: [
+        {
+          column: 13,
+          data: { error: 'the value of "20" is empty, but should be an entry point path' },
+          endColumn: 15,
+          line: 6,
+          messageId: 'validationError',
+        },
+        {
+          column: 12,
+          data: {
+            error:
+              'the value of "3" should be either an entry point path or an object of export conditions',
+          },
+          endColumn: 15,
+          line: 7,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'integer-like keys, at different depths',
+    },
   ],
   valid: [
     '{}',
