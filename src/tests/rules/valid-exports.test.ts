@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-exports', rules['valid-exports'], {
+ruleTester.run('valid-exports', rules['valid-exports'], {
   invalid: [
     {
       code: `{
@@ -124,6 +124,34 @@ legacyRuleTester.run('valid-exports', rules['valid-exports'], {
           messageId: 'validationError',
         },
       ],
+    },
+    {
+      code: `{
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": 123 },
+    "./foo": ""
+  }
+}`,
+      errors: [
+        {
+          column: 48,
+          data: {
+            error:
+              'the value of "default" should be either an entry point path or an object of export conditions',
+          },
+          endColumn: 51,
+          line: 3,
+          messageId: 'validationError',
+        },
+        {
+          column: 14,
+          data: { error: 'the value of "./foo" is empty, but should be an entry point path' },
+          endColumn: 16,
+          line: 4,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'object properties, at different depths',
     },
   ],
   valid: [

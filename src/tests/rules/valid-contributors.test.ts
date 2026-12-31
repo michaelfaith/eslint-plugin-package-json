@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-contributors', rules['valid-contributors'], {
+ruleTester.run('valid-contributors', rules['valid-contributors'], {
   invalid: [
     {
       code: `{
@@ -169,6 +169,21 @@ legacyRuleTester.run('valid-contributors', rules['valid-contributors'], {
           messageId: 'validationError',
         },
       ],
+    },
+    {
+      code: `{
+  "contributors": [{ "name": "Jessica Moss" }, { "name": "" }]
+}`,
+      errors: [
+        {
+          column: 58,
+          data: { error: 'name should not be empty' },
+          endColumn: 60,
+          line: 2,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'object properties inside of array items',
     },
   ],
   valid: [

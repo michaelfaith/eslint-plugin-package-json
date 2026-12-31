@@ -1,7 +1,7 @@
 import rules from '../../rules/valid-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-keywords', rules['valid-keywords'], {
+ruleTester.run('valid-keywords', rules['valid-keywords'], {
   invalid: [
     {
       code: `{
@@ -106,6 +106,28 @@ legacyRuleTester.run('valid-keywords', rules['valid-keywords'], {
           messageId: 'validationError',
         },
       ],
+    },
+    {
+      code: `{
+  "keywords": ["valid", 123, null]
+}`,
+      errors: [
+        {
+          column: 25,
+          data: { error: 'item at index 1 should be a string, not `number`' },
+          endColumn: 28,
+          line: 2,
+          messageId: 'validationError',
+        },
+        {
+          column: 30,
+          data: { error: 'item at index 2 should be a string, not `null`' },
+          endColumn: 34,
+          line: 2,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'array items',
     },
   ],
   valid: ['{}', `{ "keywords": [] }`, `{ "keywords": ["nin", "A Silver Mt. Zion"] }`],

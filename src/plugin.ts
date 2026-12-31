@@ -62,7 +62,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'specify-peers-locally': specifyPeersLocally,
   'unique-dependencies': uniqueDependencies,
   'valid-author': validAuthor,
-  ...basicValidRules,
   'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
   'valid-repository-directory': validRepositoryDirectory,
 };
@@ -86,6 +85,7 @@ const rules: Record<string, RuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   ...requireRules,
+  ...basicValidRules,
   ...wrappedRules,
 };
 
