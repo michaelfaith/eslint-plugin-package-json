@@ -61,7 +61,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'sort-collections': sortCollections,
   'specify-peers-locally': specifyPeersLocally,
   'unique-dependencies': uniqueDependencies,
-  'valid-author': validAuthor,
   ...basicValidRules,
   'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
   'valid-repository-directory': validRepositoryDirectory,
@@ -84,6 +83,7 @@ for (const rule of Object.values(wrappedRules)) {
 // All rules: New rules and Legacy rules wrapped by `eslint-json-compat-utils`
 const rules: Record<string, RuleModule> = {
   'bin-name-casing': binNameCasing,
+  'valid-author': validAuthor,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   ...requireRules,
   ...wrappedRules,

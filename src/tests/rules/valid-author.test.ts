@@ -2,7 +2,7 @@ import { beforeEach, describe, vi } from 'vitest';
 
 import rule from '../../rules/valid-author.ts';
 import { getGitAuthor } from '../../utils/git/index.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
 vi.mock('../../utils/git/index.ts', () => ({
   getGitAuthor: vi.fn(),
@@ -17,7 +17,7 @@ describe('valid-author', () => {
       });
     });
 
-    legacyRuleTester.run('valid-author', rule, {
+    ruleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{
@@ -29,6 +29,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -51,6 +52,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -73,6 +75,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -95,6 +98,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -116,6 +120,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -137,6 +142,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -158,6 +164,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -179,6 +186,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: not-url',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -200,6 +208,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -222,6 +231,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -245,6 +255,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -268,6 +279,7 @@ describe('valid-author', () => {
               data: {
                 error: 'name should not be empty',
               },
+              column: 13,
               line: 3,
               messageId: 'validationError',
             },
@@ -290,6 +302,7 @@ describe('valid-author', () => {
               data: {
                 error: 'name should not be empty',
               },
+              column: 13,
               line: 3,
               messageId: 'validationError',
             },
@@ -313,6 +326,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid',
               },
+              column: 14,
               line: 4,
               messageId: 'validationError',
             },
@@ -337,6 +351,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: invalid',
               },
+              column: 12,
               line: 4,
               messageId: 'validationError',
             },
@@ -352,6 +367,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid-email',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -359,6 +375,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: invalid-url',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -413,6 +430,10 @@ describe('valid-author', () => {
         {
           code: `{ "author": null }`,
           filename: 'not-a-package.json',
+        },
+        {
+          code: `{ "config": { "author": null } }`,
+          filename: 'package.json',
         },
       ],
     });
@@ -423,7 +444,7 @@ describe('valid-author', () => {
       vi.mocked(getGitAuthor).mockReturnValue(undefined);
     });
 
-    legacyRuleTester.run('valid-author', rule, {
+    ruleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{
@@ -435,6 +456,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -451,6 +473,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -467,6 +490,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -483,6 +507,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -498,6 +523,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -513,6 +539,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -528,6 +555,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -543,6 +571,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: not-url',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -558,6 +587,7 @@ describe('valid-author', () => {
               data: {
                 error: 'person should have a name',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -574,6 +604,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -592,6 +623,7 @@ describe('valid-author', () => {
                 error:
                   'the type should be a `string` or an `object` with at least a `name` property',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -609,6 +641,7 @@ describe('valid-author', () => {
               data: {
                 error: 'name should not be empty',
               },
+              column: 13,
               line: 3,
               messageId: 'validationError',
             },
@@ -626,6 +659,7 @@ describe('valid-author', () => {
               data: {
                 error: 'name should not be empty',
               },
+              column: 13,
               line: 3,
               messageId: 'validationError',
             },
@@ -644,6 +678,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid',
               },
+              column: 14,
               line: 4,
               messageId: 'validationError',
             },
@@ -662,6 +697,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: invalid',
               },
+              column: 12,
               line: 4,
               messageId: 'validationError',
             },
@@ -677,6 +713,7 @@ describe('valid-author', () => {
               data: {
                 error: 'email is not valid: invalid-email',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -684,6 +721,7 @@ describe('valid-author', () => {
               data: {
                 error: 'url is not valid: invalid-url',
               },
+              column: 13,
               line: 2,
               messageId: 'validationError',
             },
@@ -732,6 +770,10 @@ describe('valid-author', () => {
         {
           code: `{ "author": null }`,
           filename: 'not-a-package.json',
+        },
+        {
+          code: `{ "config": { "author": null } }`,
+          filename: 'package.json',
         },
       ],
     });
