@@ -170,6 +170,21 @@ ruleTester.run('valid-contributors', rules['valid-contributors'], {
         },
       ],
     },
+    {
+      code: `{
+  "contributors": [{ "name": "Jessica Moss" }, { "name": "" }]
+}`,
+      errors: [
+        {
+          column: 58,
+          data: { error: 'name should not be empty' },
+          endColumn: 60,
+          line: 2,
+          messageId: 'validationError',
+        },
+      ],
+      name: 'object properties inside of array items',
+    },
   ],
   valid: [
     '{}',
