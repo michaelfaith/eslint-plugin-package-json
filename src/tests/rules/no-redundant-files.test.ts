@@ -13,7 +13,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'README.md' },
+          endColumn: 14,
+          endLine: 3,
           line: 3,
           messageId: 'unnecessaryDefault',
           suggestions: [
@@ -30,7 +33,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
           ],
         },
         {
+          column: 3,
           data: { file: './package.json' },
+          endColumn: 19,
+          endLine: 4,
           line: 4,
           messageId: 'unnecessaryDefault',
           suggestions: [
@@ -58,7 +64,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'README.a-b-c.md' },
+          endColumn: 20,
+          endLine: 3,
           line: 3,
           messageId: 'unnecessaryDefault',
           suggestions: [
@@ -75,7 +84,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
           ],
         },
         {
+          column: 3,
           data: { file: './package.json' },
+          endColumn: 19,
+          endLine: 4,
           line: 4,
           messageId: 'unnecessaryDefault',
           suggestions: [
@@ -104,7 +116,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'CHANGELOG.md' },
+          endColumn: 17,
+          endLine: 5,
           line: 5,
           messageId: 'duplicate',
           suggestions: [
@@ -134,7 +149,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: './index.js' },
+          endColumn: 15,
+          endLine: 5,
           line: 5,
           messageId: 'unnecessaryMain',
           suggestions: [
@@ -164,7 +182,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'index.js' },
+          endColumn: 13,
+          endLine: 5,
           line: 5,
           messageId: 'unnecessaryMain',
           suggestions: [
@@ -194,7 +215,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: './dist/cli.js' },
+          endColumn: 18,
+          endLine: 5,
           line: 5,
           messageId: 'unnecessaryBin',
           suggestions: [
@@ -224,7 +248,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'dist/cli.js' },
+          endColumn: 16,
+          endLine: 5,
           line: 5,
           messageId: 'unnecessaryBin',
           suggestions: [
@@ -256,7 +283,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: './dist/cli.js' },
+          endColumn: 18,
+          endLine: 7,
           line: 7,
           messageId: 'unnecessaryBin',
           suggestions: [
@@ -291,7 +321,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: './dist/cli.js' },
+          endColumn: 18,
+          endLine: 8,
           line: 8,
           messageId: 'unnecessaryBin',
           suggestions: [
@@ -324,7 +357,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
 `,
       errors: [
         {
+          column: 3,
           data: { file: 'README.md' },
+          endColumn: 14,
+          endLine: 3,
           line: 3,
           messageId: 'unnecessaryDefault',
           suggestions: [
@@ -342,7 +378,10 @@ legacyRuleTester.run('no-redundant-files', rule, {
           ],
         },
         {
+          column: 3,
           data: { file: './package.json' },
+          endColumn: 19,
+          endLine: 5,
           line: 5,
           messageId: 'unnecessaryDefault',
           suggestions: [

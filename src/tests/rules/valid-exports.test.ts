@@ -10,9 +10,12 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value is `null`, but should be an `object` or `string`',
           },
+          endColumn: 17,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the type should be `object` or `string`, not `number`',
           },
+          endColumn: 16,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value is empty, but should be an entry point path',
           },
+          endColumn: 15,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -57,10 +66,13 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 20,
           data: {
             error:
               'the value of "./invalid" should be either an entry point path or an object of export conditions',
           },
+          endColumn: 23,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
@@ -75,9 +87,12 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 20,
           data: {
             error: 'the value of "./invalid" is empty, but should be an entry point path',
           },
+          endColumn: 22,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
@@ -92,9 +107,12 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 11,
           data: {
             error: 'property 0 has an empty key, but should be an export condition',
           },
+          endColumn: 20,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
@@ -110,16 +128,22 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
 `,
       errors: [
         {
+          column: 11,
           data: {
             error: 'property 0 has an empty key, but should be an export condition',
           },
+          endColumn: 20,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
         {
+          column: 14,
           data: {
             error: 'property 1 has an empty key, but should be an export condition',
           },
+          endColumn: 23,
+          endLine: 4,
           line: 4,
           messageId: 'validationError',
         },
@@ -140,6 +164,7 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
               'the value of "default" should be either an entry point path or an object of export conditions',
           },
           endColumn: 51,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
@@ -147,6 +172,7 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
           column: 14,
           data: { error: 'the value of "./foo" is empty, but should be an entry point path' },
           endColumn: 16,
+          endLine: 4,
           line: 4,
           messageId: 'validationError',
         },
@@ -169,6 +195,7 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
           column: 13,
           data: { error: 'the value of "20" is empty, but should be an entry point path' },
           endColumn: 15,
+          endLine: 6,
           line: 6,
           messageId: 'validationError',
         },
@@ -179,6 +206,7 @@ ruleTester.run('valid-exports', rules['valid-exports'], {
               'the value of "3" should be either an entry point path or an object of export conditions',
           },
           endColumn: 15,
+          endLine: 7,
           line: 7,
           messageId: 'validationError',
         },

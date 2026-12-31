@@ -11,9 +11,12 @@ ruleTester.run('valid-license', rules['valid-license'], {
 `,
         errors: [
           {
+            column: 13,
             data: {
               error: 'the value is `null`, but should be a `string`',
             },
+            endColumn: 17,
+            endLine: 2,
             line: 2,
             messageId: 'validationError',
           },
@@ -26,9 +29,12 @@ ruleTester.run('valid-license', rules['valid-license'], {
 `,
         errors: [
           {
+            column: 13,
             data: {
               error: 'the type should be a `string`, not `number`',
             },
+            endColumn: 16,
+            endLine: 2,
             line: 2,
             messageId: 'validationError',
           },
@@ -41,9 +47,12 @@ ruleTester.run('valid-license', rules['valid-license'], {
 `,
         errors: [
           {
+            column: 13,
             data: {
               error: 'the value is empty, but should be a valid license',
             },
+            endColumn: 15,
+            endLine: 2,
             line: 2,
             messageId: 'validationError',
           },
@@ -56,10 +65,13 @@ ruleTester.run('valid-license', rules['valid-license'], {
 `,
         errors: [
           {
+            column: 13,
             data: {
               error:
                 'license should be a valid SPDX license expression (without "LicenseRef"), "UNLICENSED", or "SEE LICENSE IN <filename>"',
             },
+            endColumn: 28,
+            endLine: 2,
             line: 2,
             messageId: 'validationError',
           },
@@ -76,6 +88,7 @@ ruleTester.run('valid-license', rules['valid-license'], {
           column: 14,
           data: { error: 'the value is `null`, but should be a `string`' },
           endColumn: 18,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -83,6 +96,7 @@ ruleTester.run('valid-license', rules['valid-license'], {
           column: 14,
           data: { error: 'the type should be a `string`, not `number`' },
           endColumn: 17,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },

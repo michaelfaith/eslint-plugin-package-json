@@ -14,6 +14,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is `null`, but should be a `string`',
           },
+          endColumn: 17,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -27,6 +29,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the type should be a `string`, not `number`',
           },
+          endColumn: 17,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },
@@ -40,6 +44,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is empty, but should be a valid version',
           },
+          endColumn: 16,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },
@@ -53,6 +59,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is not a valid semver version',
           },
+          endColumn: 22,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },
@@ -66,6 +74,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is not a valid semver version',
           },
+          endColumn: 18,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },
@@ -79,6 +89,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is not a valid semver version',
           },
+          endColumn: 17,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },
@@ -92,6 +104,8 @@ ruleTester.run('valid-version', rules['valid-version'], {
           data: {
             error: 'the value is not a valid semver version',
           },
+          endColumn: 19,
+          endLine: 1,
           line: 1,
           messageId: 'validationError',
         },

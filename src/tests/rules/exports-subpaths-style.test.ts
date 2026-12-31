@@ -8,7 +8,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
     // ============================================================
     {
       code: `{ "exports": "./index.js" }`,
-      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 14,
+          endColumn: 26,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
       output: `{ "exports": {
   ".": "./index.js"
 } }`,
@@ -20,7 +28,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 					"require": "./index.cjs"
 				}
 			}`,
-      errors: [{ column: 16, line: 2, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 6,
+          endLine: 5,
+          line: 2,
+          messageId: 'preferExplicit',
+        },
+      ],
       output: `{
 				"exports": {
   ".": {
@@ -32,14 +48,30 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
     },
     {
       code: `{ "exports": 123 }`,
-      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 14,
+          endColumn: 17,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
       output: `{ "exports": {
   ".": 123
 } }`,
     },
     {
       code: `{ "exports": true }`,
-      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 14,
+          endColumn: 18,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
       output: `{ "exports": {
   ".": true
 } }`,
@@ -47,7 +79,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
     // With explicit option
     {
       code: `{ "exports": "./index.js" }`,
-      errors: [{ column: 14, line: 1, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 14,
+          endColumn: 26,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
       options: [{ prefer: 'explicit' }],
       output: `{ "exports": {
   ".": "./index.js"
@@ -60,7 +100,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
     "exports": "./index.js"
   }
 }`,
-      errors: [{ column: 16, line: 3, messageId: 'preferExplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 28,
+          endLine: 3,
+          line: 3,
+          messageId: 'preferExplicit',
+        },
+      ],
       options: [{ prefer: 'explicit' }],
       output: `{
   "publishConfig": {
@@ -80,7 +128,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 					".": "./index.js"
 				}
 			}`,
-      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 6,
+          endLine: 4,
+          line: 2,
+          messageId: 'preferImplicit',
+        },
+      ],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": "./index.js"
@@ -95,7 +151,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 					}
 				}
 			}`,
-      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 6,
+          endLine: 7,
+          line: 2,
+          messageId: 'preferImplicit',
+        },
+      ],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": {
@@ -110,7 +174,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 					".": ["./index.js"]
 				}
 			}`,
-      errors: [{ column: 16, line: 2, messageId: 'preferImplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 6,
+          endLine: 4,
+          line: 2,
+          messageId: 'preferImplicit',
+        },
+      ],
       options: [{ prefer: 'implicit' }],
       output: `{
 				"exports": [
@@ -127,7 +199,15 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
     }
   }
 }`,
-      errors: [{ column: 16, line: 3, messageId: 'preferImplicit' }],
+      errors: [
+        {
+          column: 16,
+          endColumn: 6,
+          endLine: 5,
+          line: 3,
+          messageId: 'preferImplicit',
+        },
+      ],
       options: [{ prefer: 'implicit' }],
       output: `{
   "publishConfig": {

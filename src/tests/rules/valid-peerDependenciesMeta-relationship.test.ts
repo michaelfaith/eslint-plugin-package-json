@@ -16,6 +16,8 @@ legacyRuleTester.run('valid-peerDependenciesMeta-relationship', rule, {
         {
           column: 3,
           data: { dependencyName: 'some-package' },
+          endColumn: 4,
+          endLine: 5,
           line: 3,
           messageId: 'unnecessaryPeerDependency',
           suggestions: [
@@ -48,6 +50,8 @@ legacyRuleTester.run('valid-peerDependenciesMeta-relationship', rule, {
         {
           column: 3,
           data: { dependencyName: 'some-package' },
+          endColumn: 6,
+          endLine: 8,
           line: 6,
           messageId: 'unnecessaryPeerDependency',
           suggestions: [
@@ -86,6 +90,8 @@ legacyRuleTester.run('valid-peerDependenciesMeta-relationship', rule, {
         {
           column: 3,
           data: { dependencyName: 'another-package' },
+          endColumn: 4,
+          endLine: 8,
           line: 6,
           messageId: 'unnecessaryPeerDependency',
           suggestions: [

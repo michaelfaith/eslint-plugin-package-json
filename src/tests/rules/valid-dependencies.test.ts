@@ -51,6 +51,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid version spec for dependency `empty-custom-protocol`: Unsupported URL Type "work:": work:',
             },
+            endColumn: 37,
+            endLine: 3,
             line: 3,
             messageId: 'validationError',
           },
@@ -60,6 +62,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid custom protocol arg for dependency `bad-custom-protocol`: Unsupported URL Type "git+foo:": git+foo://github.com/npm/cli.git',
             },
+            endColumn: 67,
+            endLine: 4,
             line: 4,
             messageId: 'validationError',
           },
@@ -101,6 +105,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid version spec for dependency `empty-custom-protocol`: Unsupported URL Type "work:": work:',
             },
+            endColumn: 37,
+            endLine: 3,
             line: 3,
             messageId: 'validationError',
           },
@@ -110,6 +116,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid custom protocol arg for dependency `bad-custom-protocol`: Unsupported URL Type "git+foo:": git+foo://github.com/npm/cli.git',
             },
+            endColumn: 67,
+            endLine: 4,
             line: 4,
             messageId: 'validationError',
           },
@@ -151,6 +159,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid version spec for dependency `empty-custom-protocol`: Unsupported URL Type "work:": work:',
             },
+            endColumn: 37,
+            endLine: 3,
             line: 3,
             messageId: 'validationError',
           },
@@ -160,6 +170,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid custom protocol arg for dependency `bad-custom-protocol`: Unsupported URL Type "git+foo:": git+foo://github.com/npm/cli.git',
             },
+            endColumn: 67,
+            endLine: 4,
             line: 4,
             messageId: 'validationError',
           },
@@ -223,10 +235,13 @@ const testEnvironments: TestEnvironment[] = [
 `,
         errors: [
           {
+            column: 20,
             data: {
               error:
                 'invalid version spec for dependency `cst-records`: tags may not have any characters that encodeURIComponent encodes',
             },
+            endColumn: 45,
+            endLine: 3,
             line: 3,
             messageId: 'validationError',
           },
@@ -285,6 +300,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid version spec for dependency `empty-custom-protocol`: Unsupported URL Type "work:": work:',
             },
+            endColumn: 37,
+            endLine: 3,
             line: 3,
             messageId: 'validationError',
           },
@@ -294,6 +311,8 @@ const testEnvironments: TestEnvironment[] = [
               error:
                 'invalid custom protocol arg for dependency `bad-custom-protocol`: Unsupported URL Type "git+foo:": git+foo://github.com/npm/cli.git',
             },
+            endColumn: 67,
+            endLine: 4,
             line: 4,
             messageId: 'validationError',
           },
@@ -340,9 +359,12 @@ describe.each(testEnvironments)(
 `,
           errors: [
             {
+              column: 18,
               data: {
                 error: 'the value is `null`, but should be a record of dependencies',
               },
+              endColumn: 22,
+              endLine: 2,
               line: 2,
               messageId: 'validationError',
             },
@@ -356,9 +378,12 @@ describe.each(testEnvironments)(
 `,
           errors: [
             {
+              column: 18,
               data: {
                 error: 'the type should be `object`, not `number`',
               },
+              endColumn: 21,
+              endLine: 2,
               line: 2,
               messageId: 'validationError',
             },
@@ -372,9 +397,12 @@ describe.each(testEnvironments)(
 `,
           errors: [
             {
+              column: 18,
               data: {
                 error: 'the type should be `object`, not `string`',
               },
+              endColumn: 31,
+              endLine: 2,
               line: 2,
               messageId: 'validationError',
             },
@@ -388,9 +416,12 @@ describe.each(testEnvironments)(
 `,
           errors: [
             {
+              column: 18,
               data: {
                 error: 'the type should be `object`, not `array`',
               },
+              endColumn: 20,
+              endLine: 2,
               line: 2,
               messageId: 'validationError',
             },
@@ -414,6 +445,8 @@ describe.each(testEnvironments)(
               data: {
                 error: 'dependency version for `trent` should be a string: 123',
               },
+              endColumn: 17,
+              endLine: 4,
               line: 4,
               messageId: 'validationError',
             },
@@ -422,6 +455,8 @@ describe.each(testEnvironments)(
               data: {
                 error: 'dependency version for `the-fragile` should be a string: null',
               },
+              endColumn: 24,
+              endLine: 5,
               line: 5,
               messageId: 'validationError',
             },
@@ -430,6 +465,8 @@ describe.each(testEnvironments)(
               data: {
                 error: 'dependency version for `pink-floyd` should be a string: [object Object]',
               },
+              endColumn: 21,
+              endLine: 6,
               line: 6,
               messageId: 'validationError',
             },

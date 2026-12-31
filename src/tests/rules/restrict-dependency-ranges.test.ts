@@ -21,9 +21,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
 }`,
         errors: [
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 23,
+            endLine: 4,
             line: 4,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -49,9 +52,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 24,
+            endLine: 5,
             line: 5,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -77,9 +83,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 29,
+            endLine: 6,
             line: 6,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -105,9 +114,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 29,
+            endLine: 8,
             line: 8,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -133,9 +145,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 35,
+            endLine: 9,
             line: 9,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -161,16 +176,22 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 19,
+            endLine: 10,
             line: 10,
             messageId: 'wrongRangeType',
           },
           {
+            column: 16,
             data: {
               rangeTypes: '^',
             },
+            endColumn: 24,
+            endLine: 11,
             line: 11,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -218,9 +239,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
 }`,
         errors: [
           {
+            column: 16,
             data: {
               rangeTypes: 'pin',
             },
+            endColumn: 24,
+            endLine: 3,
             line: 3,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -241,9 +265,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: 'pin',
             },
+            endColumn: 24,
+            endLine: 5,
             line: 5,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -264,9 +291,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: 'pin',
             },
+            endColumn: 29,
+            endLine: 7,
             line: 7,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -287,9 +317,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: 'pin',
             },
+            endColumn: 29,
+            endLine: 8,
             line: 8,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -310,9 +343,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: 'pin',
             },
+            endColumn: 19,
+            endLine: 9,
             line: 9,
             messageId: 'wrongRangeType',
           },
@@ -339,9 +375,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
 }`,
         errors: [
           {
+            column: 16,
             data: {
               rangeTypes: '~',
             },
+            endColumn: 24,
+            endLine: 3,
             line: 3,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -365,9 +404,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '~',
             },
+            endColumn: 23,
+            endLine: 4,
             line: 4,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -391,9 +433,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '~',
             },
+            endColumn: 29,
+            endLine: 6,
             line: 6,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -417,9 +462,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '~',
             },
+            endColumn: 29,
+            endLine: 7,
             line: 7,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -443,9 +491,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '~',
             },
+            endColumn: 19,
+            endLine: 9,
             line: 9,
             messageId: 'wrongRangeType',
           },
@@ -472,9 +523,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
 }`,
         errors: [
           {
+            column: 16,
             data: {
               rangeTypes: '>=',
             },
+            endColumn: 24,
+            endLine: 3,
             line: 3,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -498,9 +552,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '>=',
             },
+            endColumn: 23,
+            endLine: 4,
             line: 4,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -524,9 +581,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '>=',
             },
+            endColumn: 24,
+            endLine: 5,
             line: 5,
             messageId: 'wrongRangeType',
             suggestions: [
@@ -550,9 +610,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
             ],
           },
           {
+            column: 16,
             data: {
               rangeTypes: '>=',
             },
+            endColumn: 19,
+            endLine: 9,
             line: 9,
             messageId: 'wrongRangeType',
           },
@@ -575,9 +638,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
 }`,
       errors: [
         {
+          column: 16,
           data: {
             rangeTypes: '~',
           },
+          endColumn: 29,
+          endLine: 5,
           line: 5,
           messageId: 'wrongRangeType',
           suggestions: [
@@ -598,9 +664,12 @@ legacyRuleTester.run('restrict-dependency-ranges', rule, {
           ],
         },
         {
+          column: 16,
           data: {
             rangeTypes: '~',
           },
+          endColumn: 23,
+          endLine: 6,
           line: 6,
           messageId: 'wrongRangeType',
           suggestions: [

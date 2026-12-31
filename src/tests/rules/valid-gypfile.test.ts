@@ -10,9 +10,12 @@ ruleTester.run('valid-gypfile', rules['valid-gypfile'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value is `null`, but should be a `boolean`',
           },
+          endColumn: 17,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-gypfile', rules['valid-gypfile'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value should be a `boolean`, not `number`',
           },
+          endColumn: 16,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-gypfile', rules['valid-gypfile'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value should be a `boolean`, not `string`',
           },
+          endColumn: 19,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -55,9 +64,12 @@ ruleTester.run('valid-gypfile', rules['valid-gypfile'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value should be a `boolean`, not `object`',
           },
+          endColumn: 15,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -70,9 +82,12 @@ ruleTester.run('valid-gypfile', rules['valid-gypfile'], {
 `,
       errors: [
         {
+          column: 13,
           data: {
             error: 'the value should be a `boolean`, not `Array`',
           },
+          endColumn: 15,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },

@@ -19,6 +19,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -52,6 +54,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 3,
           line: 3,
           messageId: 'incorrectOrder',
         },
@@ -85,6 +89,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -118,6 +124,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 3,
           data: { property: 'main' },
+          endColumn: 21,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -151,6 +159,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -185,6 +195,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -216,6 +228,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'b' },
+          endColumn: 25,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -244,6 +258,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'custom-z' },
+          endColumn: 21,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -264,6 +280,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'version' },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'incorrectOrder',
         },
@@ -284,6 +302,8 @@ legacyRuleTester.run('order-properties', rule, {
         {
           column: 2,
           data: { property: 'main' },
+          endColumn: 20,
+          endLine: 3,
           line: 3,
           messageId: 'incorrectOrder',
         },

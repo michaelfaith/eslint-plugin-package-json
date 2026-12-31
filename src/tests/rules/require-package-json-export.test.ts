@@ -11,6 +11,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 14,
+          endColumn: 26,
+          endLine: 2,
           line: 2,
           messageId: 'missing',
           suggestions: [
@@ -38,6 +40,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 16,
+          endColumn: 28,
+          endLine: 3,
           line: 3,
           messageId: 'missing',
           suggestions: [
@@ -68,6 +72,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 14,
+          endColumn: 4,
+          endLine: 5,
           line: 2,
           messageId: 'missing',
           suggestions: [
@@ -101,6 +107,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 16,
+          endColumn: 6,
+          endLine: 6,
           line: 3,
           messageId: 'missing',
           suggestions: [
@@ -133,6 +141,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 14,
+          endColumn: 4,
+          endLine: 4,
           line: 2,
           messageId: 'missing',
           suggestions: [
@@ -162,6 +172,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 16,
+          endColumn: 6,
+          endLine: 5,
           line: 3,
           messageId: 'missing',
           suggestions: [
@@ -193,6 +205,8 @@ legacyRuleTester.run('require-package-json-export', rule, {
       errors: [
         {
           column: 14,
+          endColumn: 4,
+          endLine: 5,
           line: 3,
           messageId: 'missing',
           suggestions: [

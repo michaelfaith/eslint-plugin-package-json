@@ -9,6 +9,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: 'path-to-regexp' },
+          endColumn: 31,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -20,6 +22,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: '@example/library' },
+          endColumn: 33,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -31,6 +35,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: 'ws@*' },
+          endColumn: 21,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -42,6 +48,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: '@example/library@*' },
+          endColumn: 35,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -53,6 +61,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: 'ws@latest' },
+          endColumn: 26,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -64,6 +74,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: '@scope' },
+          endColumn: 23,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -75,6 +87,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: '@scope/package@not-a-semver-range' },
+          endColumn: 50,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -86,6 +100,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: 'ws' },
+          endColumn: 19,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -97,12 +113,16 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 15,
           data: { selector: 'foo' },
+          endColumn: 20,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
         {
           column: 29,
           data: { selector: '@scope/bar' },
+          endColumn: 41,
+          endLine: 1,
           line: 1,
           messageId: 'unrestrictedOverride',
         },
@@ -118,6 +138,8 @@ legacyRuleTester.run('require-override-restrictions', rule, {
         {
           column: 5,
           data: { selector: 'debug' },
+          endColumn: 12,
+          endLine: 3,
           line: 3,
           messageId: 'unrestrictedOverride',
         },

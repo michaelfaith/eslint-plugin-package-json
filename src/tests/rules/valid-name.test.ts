@@ -14,6 +14,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'the value is `null`, but should be a `string`',
           },
+          endColumn: 14,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -30,6 +32,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'the type should be a `string`, not `number`',
           },
+          endColumn: 13,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -46,6 +50,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'the value is empty, but should be a valid name',
           },
+          endColumn: 12,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -62,6 +68,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can no longer contain special characters ("~\'!()*")',
           },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -78,6 +86,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can only contain URL-friendly characters',
           },
+          endColumn: 14,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -86,6 +96,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can no longer contain special characters ("~\'!()*")',
           },
+          endColumn: 14,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -102,6 +114,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name cannot contain leading or trailing spaces',
           },
+          endColumn: 43,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -110,6 +124,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can only contain URL-friendly characters',
           },
+          endColumn: 43,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -118,6 +134,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can no longer contain special characters ("~\'!()*")',
           },
+          endColumn: 43,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -135,6 +153,8 @@ ruleTester.run('valid-name', rules['valid-name'], {
           data: {
             error: 'name can no longer contain capital letters',
           },
+          endColumn: 46,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },

@@ -9,6 +9,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 	}`,
       errors: [
         {
+          column: 26,
+          endColumn: 31,
+          endLine: 2,
           line: 2,
           messageId: 'overridden',
           suggestions: [
@@ -29,6 +32,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 	}`,
       errors: [
         {
+          column: 27,
+          endColumn: 32,
+          endLine: 2,
           line: 2,
           messageId: 'overridden',
           suggestions: [
@@ -53,6 +59,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 8,
+          endLine: 3,
           line: 3,
           messageId: 'overridden',
           suggestions: [
@@ -80,6 +89,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 8,
+          endLine: 3,
           line: 3,
           messageId: 'overridden',
           suggestions: [
@@ -106,6 +118,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 8,
+          endLine: 3,
           line: 3,
           messageId: 'overridden',
           suggestions: [
@@ -132,6 +147,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 8,
+          endLine: 3,
           line: 3,
           messageId: 'overridden',
           suggestions: [
@@ -157,6 +175,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 	}`,
       errors: [
         {
+          column: 17,
+          endColumn: 22,
+          endLine: 2,
           line: 2,
           messageId: 'overridden',
           suggestions: [
@@ -185,6 +206,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -205,6 +229,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
           ],
         },
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 9,
           line: 9,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -238,6 +265,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -273,6 +303,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -313,6 +346,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -351,6 +387,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [
@@ -392,6 +431,9 @@ legacyRuleTester.run('unique-dependencies', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 17,
+          endLine: 6,
           line: 6,
           messageId: 'crossGroupDuplicate',
           suggestions: [

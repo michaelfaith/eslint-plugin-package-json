@@ -37,6 +37,7 @@ legacyRuleTester.run = (name, rule, tests) => {
     ...(isGreaterThanOrEqual(ESLint.version, '10.0.0') && {
       assertionOptions: {
         requireData: true,
+        requireLocation: true,
         requireMessage: true,
       },
     }),
@@ -66,6 +67,7 @@ ruleTester.run = (name, rule, tests) => {
     ...(isGreaterThanOrEqual(ESLint.version, '10.0.0') && {
       assertionOptions: {
         requireData: true,
+        requireLocation: true,
         requireMessage: true,
       },
     }),

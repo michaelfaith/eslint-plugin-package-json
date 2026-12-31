@@ -10,9 +10,12 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
 `,
       errors: [
         {
+          column: 26,
           data: {
             error: 'the value is `null`, but should be a record of dependencies',
           },
+          endColumn: 30,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
 `,
       errors: [
         {
+          column: 26,
           data: {
             error: 'the type should be `object`, not `number`',
           },
+          endColumn: 29,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
 `,
       errors: [
         {
+          column: 26,
           data: {
             error: 'the type should be `object`, not `string`',
           },
+          endColumn: 39,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -55,9 +64,12 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
 `,
       errors: [
         {
+          column: 26,
           data: {
             error: 'the type should be `object`, not `array`',
           },
+          endColumn: 28,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -80,6 +92,8 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
           data: {
             error: 'dependency version for `trent` should be a string: 123',
           },
+          endColumn: 21,
+          endLine: 4,
           line: 4,
           messageId: 'validationError',
         },
@@ -88,6 +102,8 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
           data: {
             error: 'dependency version for `the-fragile` should be a string: null',
           },
+          endColumn: 28,
+          endLine: 5,
           line: 5,
           messageId: 'validationError',
         },
@@ -96,6 +112,8 @@ ruleTester.run('valid-optionalDependencies', rules['valid-optionalDependencies']
           data: {
             error: 'dependency version for `pink-floyd` should be a string: [object Object]',
           },
+          endColumn: 25,
+          endLine: 6,
           line: 6,
           messageId: 'validationError',
         },

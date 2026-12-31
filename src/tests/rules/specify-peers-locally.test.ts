@@ -15,7 +15,10 @@ legacyRuleTester.run('specify-peers-locally', rule, {
 }`,
       errors: [
         {
+          column: 5,
           data: { name: 'abc' },
+          endColumn: 19,
+          endLine: 3,
           line: 3,
           messageId: 'devDependencyNotDefined',
           suggestions: [
@@ -47,7 +50,10 @@ legacyRuleTester.run('specify-peers-locally', rule, {
 }`,
       errors: [
         {
+          column: 5,
           data: { name: 'abc' },
+          endColumn: 19,
+          endLine: 3,
           line: 3,
           messageId: 'devDependencyNotDefined',
           suggestions: [
@@ -76,7 +82,10 @@ legacyRuleTester.run('specify-peers-locally', rule, {
 }`,
       errors: [
         {
+          column: 3,
           data: { name: 'abc' },
+          endColumn: 17,
+          endLine: 3,
           line: 3,
           messageId: 'devDependencyNotDefined',
           suggestions: [],

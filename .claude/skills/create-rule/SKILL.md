@@ -169,7 +169,16 @@ ruleTester.run('restrict-license', rule, {
   "license": "GPL-3.0"
 }
 `,
-      errors: [{ column: 14, data: { license: 'GPL-3.0' }, line: 2, messageId: 'notAllowed' }],
+      errors: [
+        {
+          column: 14,
+          data: { license: 'GPL-3.0' },
+          endColumn: 23,
+          endLine: 2,
+          line: 2,
+          messageId: 'notAllowed',
+        },
+      ],
     },
   ],
   valid: [
@@ -184,7 +193,7 @@ ruleTester.run('restrict-license', rule, {
 
 - `filename` defaults to `package.json`.
 - Fixtures have to be strict JSON, with no comments, trailing commas, or unquoted names.
-- Assert `line` and `column`, and `data` whenever the message has placeholders.
+- Assert `line`, `column`, `endLine`, and `endColumn`, and `data` whenever the message has placeholders.
 - Give the full `output` for every fix, and the `suggestions` with their `output` for every suggestion.
 - Cover each option, both set and left as the default, values of the wrong type, the same property nested somewhere else, an empty object, and a file that isn't a `package.json`.
 - For fixes, cover the member being first, last, and the only one. If the fix inserts more than a single value, cover tabs as well as spaces.

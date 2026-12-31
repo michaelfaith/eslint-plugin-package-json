@@ -10,6 +10,9 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 21,
+          endColumn: 39,
+          endLine: 3,
           line: 3,
           messageId: 'redundantAccess',
           suggestions: [
@@ -31,6 +34,9 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 21,
+          endColumn: 43,
+          endLine: 3,
           line: 3,
           messageId: 'redundantAccess',
           suggestions: [
@@ -55,6 +61,9 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 21,
+          endLine: 4,
           line: 4,
           messageId: 'redundantAccess',
           suggestions: [
@@ -82,6 +91,9 @@ legacyRuleTester.run('no-redundant-publishConfig', rule, {
 }`,
       errors: [
         {
+          column: 3,
+          endColumn: 21,
+          endLine: 5,
           line: 5,
           messageId: 'redundantAccess',
           suggestions: [

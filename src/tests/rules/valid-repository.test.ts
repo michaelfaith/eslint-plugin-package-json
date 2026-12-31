@@ -10,9 +10,12 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: 'the value is `null`, but should be an `object` or a `string`',
           },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: 'the type should be `object` or `string`, not `number`',
           },
+          endColumn: 19,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: 'the value is empty, but should be repository shorthand string',
           },
+          endColumn: 18,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -58,9 +67,12 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 14,
           data: {
             error: 'the value of property "url" should be a string',
           },
+          endColumn: 17,
+          endLine: 4,
           line: 4,
           messageId: 'validationError',
         },
@@ -75,16 +87,22 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: `repository is missing property "type", which should be the type of repository this is (e.g. "git")`,
           },
+          endColumn: 6,
+          endLine: 4,
           line: 2,
           messageId: 'validationError',
         },
         {
+          column: 16,
           data: {
             error: `repository is missing property "url", which should be the url to a repository (e.g. "git+https://github.com/npm/cli.git")`,
           },
+          endColumn: 6,
+          endLine: 4,
           line: 2,
           messageId: 'validationError',
         },
@@ -101,40 +119,55 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: `repository is missing property "type", which should be the type of repository this is (e.g. "git")`,
           },
+          endColumn: 6,
+          endLine: 6,
           line: 2,
           messageId: 'validationError',
         },
         {
+          column: 16,
           data: {
             error: `repository is missing property "url", which should be the url to a repository (e.g. "git+https://github.com/npm/cli.git")`,
           },
+          endColumn: 6,
+          endLine: 6,
           line: 2,
           messageId: 'validationError',
         },
         {
+          column: 13,
           data: {
             error:
               'property 0 is invalid; keys should be "type", "url", and optionally "directory"',
           },
+          endColumn: 29,
+          endLine: 3,
           line: 3,
           messageId: 'validationError',
         },
         {
+          column: 15,
           data: {
             error:
               'property 1 is invalid; keys should be "type", "url", and optionally "directory"',
           },
+          endColumn: 20,
+          endLine: 4,
           line: 4,
           messageId: 'validationError',
         },
         {
+          column: 17,
           data: {
             error:
               'property 2 is invalid; keys should be "type", "url", and optionally "directory"',
           },
+          endColumn: 85,
+          endLine: 5,
           line: 5,
           messageId: 'validationError',
         },
@@ -153,9 +186,12 @@ ruleTester.run('valid-repository', rules['valid-repository'], {
 `,
       errors: [
         {
+          column: 16,
           data: {
             error: `the value "${value}" is invalid; it should be the shorthand for a repository (e.g. "github:npm/example")`,
           },
+          endColumn: value.length + 18,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },

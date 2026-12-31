@@ -10,9 +10,12 @@ ruleTester.run('valid-directories', rules['valid-directories'], {
 `,
       errors: [
         {
+          column: 17,
           data: {
             error: 'the value is `null`, but should be an `object`',
           },
+          endColumn: 21,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -25,9 +28,12 @@ ruleTester.run('valid-directories', rules['valid-directories'], {
 `,
       errors: [
         {
+          column: 17,
           data: {
             error: 'the type should be `object`, not `number`',
           },
+          endColumn: 20,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -40,9 +46,12 @@ ruleTester.run('valid-directories', rules['valid-directories'], {
 `,
       errors: [
         {
+          column: 17,
           data: {
             error: 'the type should be `object`, not `string`',
           },
+          endColumn: 30,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },
@@ -55,9 +64,12 @@ ruleTester.run('valid-directories', rules['valid-directories'], {
 `,
       errors: [
         {
+          column: 17,
           data: {
             error: 'the type should be `object`, not `array`',
           },
+          endColumn: 19,
+          endLine: 2,
           line: 2,
           messageId: 'validationError',
         },

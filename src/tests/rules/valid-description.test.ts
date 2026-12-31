@@ -7,6 +7,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": null }`,
       errors: [
         {
+          column: 18,
+          endColumn: 22,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the value is `null`, but should be a `string`',
         },
       ],
@@ -16,6 +20,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": 123 }`,
       errors: [
         {
+          column: 18,
+          endColumn: 21,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the type should be a `string`, not `number`',
         },
       ],
@@ -25,6 +33,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": true }`,
       errors: [
         {
+          column: 18,
+          endColumn: 22,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the type should be a `string`, not `boolean`',
         },
       ],
@@ -34,6 +46,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": [] }`,
       errors: [
         {
+          column: 18,
+          endColumn: 20,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the type should be a `string`, not `Array`',
         },
       ],
@@ -43,6 +59,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": "" }`,
       errors: [
         {
+          column: 18,
+          endColumn: 20,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the value is empty, but should be a description',
         },
       ],
@@ -52,6 +72,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": "   " }`,
       errors: [
         {
+          column: 18,
+          endColumn: 23,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the value is empty, but should be a description',
         },
       ],
@@ -61,6 +85,10 @@ ruleTester.run('valid-description', rules['valid-description'], {
       code: `{ "description": {} }`,
       errors: [
         {
+          column: 18,
+          endColumn: 20,
+          endLine: 1,
+          line: 1,
           message: 'Invalid description: the type should be a `string`, not `object`',
         },
       ],

@@ -53,7 +53,7 @@ Add tests for whatever is missing while the legacy rule is still there to show w
 
 - the same property nested somewhere other than the top level
 - values of the wrong type
-- `line` and `column` for every kind of report, in new tests or added to the existing ones
+- `line`, `column`, `endLine`, and `endColumn` for every kind of report, in new tests or added to the existing ones
 - a file that isn't a `package.json`
 
 Some branches in the legacy rule can only be reached with syntax that isn't strict JSON, such as its checks for names that aren't strings.
