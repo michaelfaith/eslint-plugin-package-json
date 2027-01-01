@@ -59,7 +59,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'sort-collections': sortCollections,
   'specify-peers-locally': specifyPeersLocally,
   'unique-dependencies': uniqueDependencies,
-  'valid-author': validAuthor,
   'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
   'valid-repository-directory': validRepositoryDirectory,
 };
@@ -84,6 +83,7 @@ const rules: Record<string, RuleModule> = {
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
   'exports-subpaths-style': exportsSubpathsStyle,
+  'valid-author': validAuthor,
   ...requireRules,
   ...basicValidRules,
   ...wrappedRules,

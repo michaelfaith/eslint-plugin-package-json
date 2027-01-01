@@ -1,18 +1,15 @@
+import type { ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 import type { Rule } from 'eslint';
-import type { AST } from 'jsonc-eslint-parser';
 import { type Result, validateAuthor } from 'package-json-validator';
 
-import { createLegacyRule } from '../createRule.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
 import { getGitAuthor } from '../utils/git/index.ts';
-import { isJSONStringLiteral } from '../utils/predicates/isJSONStringLiteral.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const createFixer = (
-      propertyName: string,
-      node: AST.JSONNode,
-    ): Rule.ReportFixer | undefined => {
+    const createFixer = (propertyName: string, node: ValueNode): Rule.ReportFixer | undefined => {
       const author = getGitAuthor();
       if (!author) {
         return undefined;
@@ -36,7 +33,7 @@ const rule = createLegacyRule({
       }
     };
 
-    const reportIssues = (result: Result, node: AST.JSONExpression, propertyName?: string) => {
+    const reportIssues = (result: Result, node: ValueNode, propertyName: string) => {
       // Early return if there are no errors
       if (result.errorMessages.length === 0) {
         return;
@@ -48,7 +45,7 @@ const rule = createLegacyRule({
             data: {
               error: issue.message,
             },
-            fix: propertyName === undefined ? undefined : createFixer(propertyName, node),
+            fix: createFixer(propertyName, node),
             messageId: 'validationError',
             node,
           });
@@ -58,25 +55,25 @@ const rule = createLegacyRule({
       const childrenWithIssues = result.childResults.filter(
         (childResult) => childResult.errorMessages.length,
       );
+      if (node.type !== 'Object' || !childrenWithIssues.length) {
+        return;
+      }
+
       // If the value is an object, and has child results with issues, then report those too
-      if (node.type === 'JSONObjectExpression' && childrenWithIssues.length) {
-        for (const childResult of childrenWithIssues) {
-          const childNode = node.properties[childResult.index];
-          const childPropertyName = childNode.key;
-          reportIssues(
-            childResult,
-            childNode.value,
-            isJSONStringLiteral(childPropertyName) ? childPropertyName.value : undefined,
-          );
-        }
+      const members = node.members.filter(hasStringName);
+      for (const childResult of childrenWithIssues) {
+        const childMember = members[childResult.index];
+        reportIssues(childResult, childMember.value, childMember.name.value);
       }
     };
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=author]'(
-        node: AST.JSONProperty,
-      ) {
-        const valueNode = node.value;
+      'Document > Object': (node: ObjectNode) => {
+        const valueNode = findMemberWithName(node.members, 'author')?.value;
+        if (!valueNode) {
+          return;
+        }
+
         const value: unknown = JSON.parse(context.sourceCode.getText(valueNode));
 
         const result = validateAuthor(value);

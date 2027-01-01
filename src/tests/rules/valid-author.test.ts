@@ -2,7 +2,7 @@ import { beforeEach, describe, vi } from 'vitest';
 
 import rule from '../../rules/valid-author.ts';
 import { getGitAuthor } from '../../utils/git/index.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
 vi.mock('../../utils/git/index.ts', () => ({
   getGitAuthor: vi.fn(),
@@ -17,7 +17,7 @@ describe('valid-author', () => {
       });
     });
 
-    legacyRuleTester.run('valid-author', rule, {
+    ruleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{
@@ -422,6 +422,82 @@ describe('valid-author', () => {
   }
 }`,
         },
+        {
+          code: `{
+  "author": {
+    "name": "John",
+    "email": 123
+  }
+}`,
+          errors: [
+            {
+              column: 14,
+              data: {
+                error: 'email is not valid: 123',
+              },
+              endColumn: 17,
+              endLine: 4,
+              line: 4,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+          output: `{
+  "author": {
+    "name": "John",
+    "email": "mfaith@github.com"
+  }
+}`,
+        },
+        {
+          code: `{
+  "author": {
+    "name": "",
+    "email": "invalid",
+    "url": "invalid"
+  }
+}`,
+          errors: [
+            {
+              column: 13,
+              data: {
+                error: 'name should not be empty',
+              },
+              endColumn: 15,
+              endLine: 3,
+              line: 3,
+              messageId: 'validationError',
+            },
+            {
+              column: 14,
+              data: {
+                error: 'email is not valid: invalid',
+              },
+              endColumn: 23,
+              endLine: 4,
+              line: 4,
+              messageId: 'validationError',
+            },
+            {
+              column: 12,
+              data: {
+                error: 'url is not valid: invalid',
+              },
+              endColumn: 21,
+              endLine: 5,
+              line: 5,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+          output: `{
+  "author": {
+    "name": "michael faith",
+    "email": "mfaith@github.com",
+    "url": "invalid"
+  }
+}`,
+        },
       ],
 
       valid: [
@@ -462,6 +538,14 @@ describe('valid-author', () => {
           filename: 'package.json',
         },
         {
+          code: `{ "config": { "author": null } }`,
+          filename: 'package.json',
+        },
+        {
+          code: `[{ "author": null }]`,
+          filename: 'package.json',
+        },
+        {
           code: `{ "author": null }`,
           filename: 'not-a-package.json',
         },
@@ -474,7 +558,7 @@ describe('valid-author', () => {
       vi.mocked(getGitAuthor).mockReturnValue(undefined);
     });
 
-    legacyRuleTester.run('valid-author', rule, {
+    ruleTester.run('valid-author', rule, {
       invalid: [
         {
           code: `{
