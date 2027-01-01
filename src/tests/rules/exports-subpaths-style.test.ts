@@ -46,36 +46,6 @@ ruleTester.run('exports-subpaths-style', rule, {
 }
 			}`,
     },
-    {
-      code: `{ "exports": 123 }`,
-      errors: [
-        {
-          column: 14,
-          endColumn: 17,
-          endLine: 1,
-          line: 1,
-          messageId: 'preferExplicit',
-        },
-      ],
-      output: `{ "exports": {
-  ".": 123
-} }`,
-    },
-    {
-      code: `{ "exports": true }`,
-      errors: [
-        {
-          column: 14,
-          endColumn: 18,
-          endLine: 1,
-          line: 1,
-          messageId: 'preferExplicit',
-        },
-      ],
-      output: `{ "exports": {
-  ".": true
-} }`,
-    },
     // With explicit option
     {
       code: `{ "exports": "./index.js" }`,
@@ -387,6 +357,9 @@ ruleTester.run('exports-subpaths-style', rule, {
     `{ "publishConfig": "exports" }`,
     `{ "publishConfig": [{ "exports": "./index.js" }] }`,
     `{ "publishConfig": { "exports": null } }`,
+    // Invalid types are left to `valid-exports`
+    `{ "exports": 123 }`,
+    `{ "exports": true }`,
     // No "." subpath to simplify
     {
       code: `{ "exports": 123 }`,

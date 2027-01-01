@@ -25,13 +25,7 @@ const rule: JSONRuleModule = createRule({
         return;
       }
 
-      if (
-        (value.type !== 'String' &&
-          value.type !== 'Number' &&
-          value.type !== 'Boolean' &&
-          value.type !== 'Object') ||
-        !isImplicitFormat(value)
-      ) {
+      if ((value.type !== 'String' && value.type !== 'Object') || !isImplicitFormat(value)) {
         return;
       }
 
