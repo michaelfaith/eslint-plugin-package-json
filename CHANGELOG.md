@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.0-beta.9](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.8...v2.0.0-beta.9) (2027-01-01)
+
+
+### 🩹 Bug Fixes
+
+* **exports-subpaths-style:** don't report on invalid `exports` types ([#2794](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2794)) ([87c976c](https://github.com/michaelfaith/eslint-plugin-package-json/commit/87c976c81b4fe3249554fe3d2dafbe14771ca6a9))
+* **valid-properties:** report on the right value for integer-like keys ([#2785](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2785)) ([f724dc6](https://github.com/michaelfaith/eslint-plugin-package-json/commit/f724dc6ffd83fe65a0544a52e449f5649e19bb22))
+
 ## [2.0.0-beta.8](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.7...v2.0.0-beta.8) (2026-12-28)
 
 
