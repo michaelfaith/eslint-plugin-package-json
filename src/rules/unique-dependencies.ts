@@ -1,10 +1,11 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ElementNode, MemberNode, ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
-import { isJSONStringLiteral, isNotNullish } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
-const dependencyPropertyNames = new Set([
+const dependencyPropertyNames = [
   'bundledDependencies',
   'bundleDependencies',
   'dependencies',
@@ -12,131 +13,96 @@ const dependencyPropertyNames = new Set([
   'optionalDependencies',
   'overrides',
   'peerDependencies',
-]);
+];
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const getNamedMembers = (node: undefined | ValueNode) =>
+  node?.type === 'Object' ? node.members.filter(hasStringName) : [];
+
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const dependenciesCache: Record<string, AST.JSONProperty[]> = {
-      dependencies: [],
-      devDependencies: [],
-      peerDependencies: [],
-    };
-    const trackForCrossGroupUniqueness = Object.keys(dependenciesCache);
-    const optionalPeerDependencyNames = new Set<string>();
-
-    function check(
-      elements: (AST.JSONNode | null)[],
-      getNodeToRemove: (element: AST.JSONNode) => AST.JSONNode,
+    function checkForOverridden<Node extends ElementNode | MemberNode>(
+      nodes: Node[],
+      getNameNode: (node: Node) => MemberNode['name'] | ValueNode,
     ) {
-      const seen = new Set();
+      const seen = new Set<string>();
 
-      for (const element of elements.filter(isNotNullish).filter(isJSONStringLiteral).reverse()) {
-        if (seen.has(element.value)) {
-          report(element);
-        } else {
-          seen.add(element.value);
+      for (const node of nodes.toReversed()) {
+        const nameNode = getNameNode(node);
+        if (nameNode.type !== 'String') {
+          continue;
         }
-      }
 
-      function report(node: AST.JSONNode) {
-        const removal = getNodeToRemove(node);
-        context.report({
-          messageId: 'overridden',
-          node,
-          suggest: [
-            {
-              fix: fixRemoveLegacyNode(context, removal),
-              messageId: 'remove',
-            },
-          ],
-        });
+        if (seen.has(nameNode.value)) {
+          context.report({
+            messageId: 'overridden',
+            node: nameNode,
+            suggest: [
+              {
+                fix: fixRemoveNode(context, node),
+                messageId: 'remove',
+              },
+            ],
+          });
+        } else {
+          seen.add(nameNode.value);
+        }
       }
     }
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral]'(
-        node: AST.JSONProperty & {
-          key: AST.JSONStringLiteral;
-        },
-      ) {
-        if (!dependencyPropertyNames.has(node.key.value)) {
-          return;
-        }
-
-        const nodeValueType = node.value.type;
-        if (nodeValueType === 'JSONArrayExpression') {
-          check(node.value.elements, (element) => element);
-        }
-        if (nodeValueType !== 'JSONObjectExpression') {
-          return;
-        }
-
-        check(
-          node.value.properties.map((property) => property.key),
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-          (property) => property.parent!,
-        );
-        if (trackForCrossGroupUniqueness.includes(node.key.value)) {
-          dependenciesCache[node.key.value] = node.value.properties;
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral][value.type=JSONObjectExpression][key.value=peerDependenciesMeta]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        for (const peerDependencyMeta of node.value.properties) {
-          if (!isJSONStringLiteral(peerDependencyMeta.key)) {
-            continue;
-          }
-
-          const metaValue = peerDependencyMeta.value;
-          if (metaValue.type !== 'JSONObjectExpression') {
-            continue;
-          }
-
-          const optionalMeta = metaValue.properties.find(
-            (property) => isJSONStringLiteral(property.key) && property.key.value === 'optional',
-          );
-          if (optionalMeta?.value.type === 'JSONLiteral' && optionalMeta.value.value === true) {
-            optionalPeerDependencyNames.add(peerDependencyMeta.key.value);
+      'Document > Object': (node: ObjectNode) => {
+        for (const propertyName of dependencyPropertyNames) {
+          const value = findMemberWithName(node.members, propertyName)?.value;
+          if (value?.type === 'Array') {
+            checkForOverridden(value.elements, (element) => element.value);
+          } else if (value?.type === 'Object') {
+            checkForOverridden(value.members, (member) => member.name);
           }
         }
-      },
-      'Program:exit'() {
-        // Check our cached elements from `dependencies`, `devDependencies` and `peerDependencies`
+
         // If any dependencies listed as dev or peer deps, are also in `dependencies`, then those should be flagged as redundant.
         // Optional peer dependencies are exempt: declaring one alongside a `dependencies` fallback is
         // the "peers with defaults" pattern, where both entries are intentional.
         const dependencyNames = new Set(
-          dependenciesCache.dependencies
-            .map((node) => node.key)
-            .filter(isJSONStringLiteral)
-            .map((dependencyNameNode) => dependencyNameNode.value),
+          getNamedMembers(findMemberWithName(node.members, 'dependencies')?.value).map(
+            (member) => member.name.value,
+          ),
         );
         if (!dependencyNames.size) {
           return;
         }
 
+        const optionalPeerDependencyNames = new Set<string>();
+        for (const { name, value } of getNamedMembers(
+          findMemberWithName(node.members, 'peerDependenciesMeta')?.value,
+        )) {
+          if (value.type !== 'Object') {
+            continue;
+          }
+
+          const optional = findMemberWithName(value.members, 'optional')?.value;
+          if (optional?.type === 'Boolean' && optional.value) {
+            optionalPeerDependencyNames.add(name.value);
+          }
+        }
+
         for (const dependencyType of ['devDependencies', 'peerDependencies']) {
-          const otherDependencies = dependenciesCache[dependencyType];
-          for (const otherDependencyNode of otherDependencies) {
-            const otherDependencyKey = otherDependencyNode.key;
+          for (const member of getNamedMembers(
+            findMemberWithName(node.members, dependencyType)?.value,
+          )) {
             if (
-              isJSONStringLiteral(otherDependencyKey) &&
-              dependencyNames.has(otherDependencyKey.value) &&
+              dependencyNames.has(member.name.value) &&
               !(
                 dependencyType === 'peerDependencies' &&
-                optionalPeerDependencyNames.has(otherDependencyKey.value)
+                optionalPeerDependencyNames.has(member.name.value)
               )
             ) {
               context.report({
                 messageId: 'crossGroupDuplicate',
-                node: otherDependencyNode,
+                node: member,
                 suggest: [
                   {
-                    fix: fixRemoveLegacyNode(context, otherDependencyNode),
+                    fix: fixRemoveNode(context, member),
                     messageId: 'remove',
                   },
                 ],
