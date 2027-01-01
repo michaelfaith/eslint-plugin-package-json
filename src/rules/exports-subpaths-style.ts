@@ -1,38 +1,31 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode, ValueNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { isJSONNullLiteral, isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
-function isImplicitFormat(node: AST.JSONLiteral | AST.JSONObjectExpression): boolean {
+function isImplicitFormat(node: ValueNode): boolean {
   return (
-    node.type === 'JSONLiteral' ||
+    node.type !== 'Object' ||
     // Implicit format = no subpath keys (keys starting with ".")
     // All keys are conditions: import, require, node, default, types, browser
-    node.properties.every(
-      (property) => !isJSONStringLiteral(property.key) || !property.key.value.startsWith('.'),
-    )
+    node.members.filter(hasStringName).every((member) => !member.name.value.startsWith('.'))
   );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const [{ prefer = 'explicit' } = {}] = context.options;
+    const { prefer } = context.options[0];
 
-    function validateForExplicit(node: AST.JSONProperty) {
-      const { value } = node;
-
+    function validateForExplicit(value: ValueNode) {
       // A top-level null is not a root export; Node treats it as if the
       // exports field were absent (legacy resolution). Wrapping it would
       // enable encapsulation and change runtime behavior.
-      if (isJSONNullLiteral(value)) {
+      if (value.type === 'Null') {
         return;
       }
 
-      if (
-        (value.type !== 'JSONLiteral' && value.type !== 'JSONObjectExpression') ||
-        !isImplicitFormat(value)
-      ) {
+      if (value.type === 'Array' || !isImplicitFormat(value)) {
         return;
       }
 
@@ -52,32 +45,23 @@ const rule = createLegacyRule({
       });
     }
 
-    function validateForImplicit(node: AST.JSONProperty) {
-      const { value } = node;
-      if (value.type !== 'JSONObjectExpression') {
-        return;
-      }
-
+    function validateForImplicit(value: ValueNode) {
       // Only transform if there's exactly one property and it's "."
-      if (
-        value.properties.length !== 1 ||
-        !isJSONStringLiteral(value.properties[0].key) ||
-        value.properties[0].key.value !== '.'
-      ) {
+      if (value.type !== 'Object' || value.members.length !== 1) {
         return;
       }
 
-      const dotProperty = value.properties[0];
+      const dotMember = findMemberWithName(value.members, '.');
 
       // A null target means "not exported". Rewriting `{ ".": null }` to
       // `null` removes encapsulation and restores legacy resolution.
-      if (isJSONNullLiteral(dotProperty.value)) {
+      if (!dotMember || dotMember.value.type === 'Null') {
         return;
       }
 
       context.report({
         fix(fixer) {
-          const valueText = context.sourceCode.getText(dotProperty.value);
+          const valueText = context.sourceCode.getText(dotMember.value);
           const fixedValue = JSON.stringify(JSON.parse(valueText), null, 2);
           return fixer.replaceText(value, fixedValue);
         },
@@ -86,23 +70,26 @@ const rule = createLegacyRule({
       });
     }
 
+    function validateExports(node: ObjectNode) {
+      const value = findMemberWithName(node.members, 'exports')?.value;
+      if (!value) {
+        return;
+      }
+
+      if (prefer === 'explicit') {
+        validateForExplicit(value);
+      } else {
+        validateForImplicit(value);
+      }
+    }
+
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=exports]'(
-        node: AST.JSONProperty,
-      ) {
-        if (prefer === 'explicit') {
-          validateForExplicit(node);
-        } else {
-          validateForImplicit(node);
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=publishConfig] > JSONObjectExpression > JSONProperty[key.value=exports]'(
-        node: AST.JSONProperty,
-      ) {
-        if (prefer === 'explicit') {
-          validateForExplicit(node);
-        } else {
-          validateForImplicit(node);
+      'Document > Object': (node: ObjectNode) => {
+        validateExports(node);
+
+        const publishConfig = findMemberWithName(node.members, 'publishConfig')?.value;
+        if (publishConfig?.type === 'Object') {
+          validateExports(publishConfig);
         }
       },
     };
