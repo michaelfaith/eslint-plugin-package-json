@@ -5,9 +5,9 @@ import path from 'node:path';
 import { afterAll } from 'vitest';
 
 import rule from '../../rules/valid-repository-directory.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
+ruleTester.run('valid-repository-directory (no repository)', rule, {
   invalid: [
     {
       code: `{
@@ -76,7 +76,20 @@ legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
     `{ "repository": "michaelfaith/eslint-plugin-package-json" }`,
     `{ "repository": "https://github.com/michaelfaith/eslint-plugin-package-json" }`,
     `{ "repository": { "directory": null } }`,
+    `{ "repository": {} }`,
+    `{ "repository": null }`,
+    `{ "repository": [{ "directory": "nonexistent" }] }`,
     `{ "repository": { "directory": {} } }`,
+    `{ "repository": { "directory": true } }`,
+    `{ "repository": { "directory": ["nonexistent"] } }`,
+    `{ "repository": { "nested": { "directory": "nonexistent" } } }`,
+    `{ "config": { "repository": { "directory": "nonexistent" } } }`,
+    `{ "directory": "nonexistent" }`,
+    {
+      code: `{ "repository": { "directory": "nonexistent" } }`,
+      filename: '/Users/face/src/project/not-a-package.json',
+      name: `not a package.json`,
+    },
     `{
 	"repository": {
 		"directory": 123
@@ -110,7 +123,7 @@ legacyRuleTester.run('valid-repository-directory (no repository)', rule, {
 });
 
 const thisRepoDirectory = path.resolve(import.meta.dirname, '..', '..', '..');
-legacyRuleTester.run('valid-repository-directory (this repository)', rule, {
+ruleTester.run('valid-repository-directory (this repository)', rule, {
   invalid: [
     {
       code: `{
@@ -215,7 +228,7 @@ afterAll(() => {
   fs.rmSync(temporaryDirectory, { force: true, recursive: true });
 });
 
-legacyRuleTester.run('valid-repository-directory (multiple repositories)', rule, {
+ruleTester.run('valid-repository-directory (multiple repositories)', rule, {
   invalid: [
     {
       code: `{ "repository": { "directory": "nested/packages/a" } }`,
