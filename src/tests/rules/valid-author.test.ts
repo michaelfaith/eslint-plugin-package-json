@@ -615,6 +615,66 @@ describe('valid-author', () => {
     });
   });
 
+  describe('with git author returned without an email', () => {
+    beforeEach(() => {
+      vi.mocked(getGitAuthor).mockReturnValue({
+        name: 'michael faith',
+      });
+    });
+
+    ruleTester.run('valid-author', rule, {
+      invalid: [
+        {
+          code: `{
+  "author": null
+}`,
+          errors: [
+            {
+              column: 13,
+              data: {
+                error:
+                  'the type should be a `string` or an `object` with at least a `name` property',
+              },
+              endColumn: 17,
+              endLine: 2,
+              line: 2,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+          output: `{
+  "author": {
+    "name": "michael faith"
+  }
+}`,
+        },
+        {
+          code: `{
+  "author": {
+    "name": "John",
+    "email": "invalid"
+  }
+}`,
+          errors: [
+            {
+              column: 14,
+              data: {
+                error: 'email is not valid: invalid',
+              },
+              endColumn: 23,
+              endLine: 4,
+              line: 4,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+        },
+      ],
+
+      valid: [],
+    });
+  });
+
   describe('without git author returned', () => {
     beforeEach(() => {
       vi.mocked(getGitAuthor).mockReturnValue(undefined);
