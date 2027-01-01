@@ -23,6 +23,7 @@ const JS_TS_FILES = [...JS_FILES, ...TS_FILES];
 const config: ConfigObject[] = defineConfig(
   globalIgnores([
     '**/*.snap',
+    '.claude/worktrees',
     'site/.astro',
     '.eslint-doc-generatorrc.js',
     'coverage',
@@ -63,6 +64,9 @@ const config: ConfigObject[] = defineConfig(
       '@typescript-eslint/explicit-module-boundary-types': 'error',
       '@typescript-eslint/no-shadow': 'error',
       'n/no-missing-import': 'off',
+
+      // conflicts with the explicit types needed for `isolatedDeclarations`
+      '@typescript-eslint/no-unnecessary-type-annotations': 'off',
 
       // Stylistic concerns that don't interfere with formatter
       'logical-assignment-operators': ['error', 'always', { enforceForIfStatements: true }],
