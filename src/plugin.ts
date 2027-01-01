@@ -57,7 +57,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'restrict-top-level-properties': restrictTopLevelProperties,
   'specify-peers-locally': specifyPeersLocally,
   'unique-dependencies': uniqueDependencies,
-  'valid-author': validAuthor,
   'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
 };
 
@@ -83,6 +82,7 @@ const rules: Record<string, RuleModule> = {
   'exports-subpaths-style': exportsSubpathsStyle,
   'scripts-name-casing': scriptsNameCasing,
   'sort-collections': sortCollections,
+  'valid-author': validAuthor,
   'valid-repository-directory': validRepositoryDirectory,
   ...requireRules,
   ...basicValidRules,
