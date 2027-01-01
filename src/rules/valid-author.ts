@@ -4,8 +4,8 @@ import { type Result, validateAuthor } from 'package-json-validator';
 
 import { createRule, type JSONRuleModule } from '../createRule.ts';
 import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { getMembersInParsedOrder } from '../utils/getMembersInParsedOrder.ts';
 import { getGitAuthor } from '../utils/git/index.ts';
-import { hasStringName } from '../utils/predicates/index.ts';
 
 const rule: JSONRuleModule = createRule({
   create(context) {
@@ -60,7 +60,7 @@ const rule: JSONRuleModule = createRule({
       }
 
       // If the value is an object, and has child results with issues, then report those too
-      const members = node.members.filter(hasStringName);
+      const members = getMembersInParsedOrder(node);
       for (const childResult of childrenWithIssues) {
         const childMember = members[childResult.index];
         reportIssues(childResult, childMember.value, childMember.name.value);

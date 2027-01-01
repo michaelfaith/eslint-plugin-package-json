@@ -498,6 +498,68 @@ describe('valid-author', () => {
   }
 }`,
         },
+        {
+          code: `{
+  "author": {
+    "name": "John",
+    "email": "invalid",
+    "1": "x"
+  }
+}`,
+          errors: [
+            {
+              column: 14,
+              data: {
+                error: 'email is not valid: invalid',
+              },
+              endColumn: 23,
+              endLine: 4,
+              line: 4,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+          name: 'integer-like key after another key',
+          output: `{
+  "author": {
+    "name": "John",
+    "email": "mfaith@github.com",
+    "1": "x"
+  }
+}`,
+        },
+        {
+          code: `{
+  "author": {
+    "name": "John",
+    "name": "Jane",
+    "email": "invalid-1",
+    "email": "invalid-2"
+  }
+}`,
+          errors: [
+            {
+              column: 14,
+              data: {
+                error: 'email is not valid: invalid-2',
+              },
+              endColumn: 25,
+              endLine: 6,
+              line: 6,
+              messageId: 'validationError',
+            },
+          ],
+          filename: 'package.json',
+          name: 'duplicate keys, where the last value is the one that is validated',
+          output: `{
+  "author": {
+    "name": "John",
+    "name": "Jane",
+    "email": "invalid-1",
+    "email": "mfaith@github.com"
+  }
+}`,
+        },
       ],
 
       valid: [
