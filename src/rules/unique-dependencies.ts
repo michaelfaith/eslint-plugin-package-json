@@ -3,7 +3,7 @@ import type { ElementNode, MemberNode, ObjectNode, ValueNode } from '@humanwhoco
 import { createRule, type JSONRuleModule } from '../createRule.ts';
 import { findMemberWithName } from '../utils/findMemberWithName.ts';
 import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
-import { hasStringName } from '../utils/predicates/index.ts';
+import { getNamedMembers } from '../utils/getNamedMembers.ts';
 
 const dependencyPropertyNames = [
   'bundledDependencies',
@@ -14,9 +14,6 @@ const dependencyPropertyNames = [
   'overrides',
   'peerDependencies',
 ];
-
-const getNamedMembers = (node: undefined | ValueNode) =>
-  node?.type === 'Object' ? node.members.filter(hasStringName) : [];
 
 const rule: JSONRuleModule = createRule({
   create(context) {
@@ -64,7 +61,7 @@ const rule: JSONRuleModule = createRule({
         // Optional peer dependencies are exempt: declaring one alongside a `dependencies` fallback is
         // the "peers with defaults" pattern, where both entries are intentional.
         const dependencyNames = new Set(
-          getNamedMembers(findMemberWithName(node.members, 'dependencies')?.value).map(
+          getNamedMembers(findMemberWithName(node.members, 'dependencies')).map(
             (member) => member.name.value,
           ),
         );
@@ -74,7 +71,7 @@ const rule: JSONRuleModule = createRule({
 
         const optionalPeerDependencyNames = new Set<string>();
         for (const { name, value } of getNamedMembers(
-          findMemberWithName(node.members, 'peerDependenciesMeta')?.value,
+          findMemberWithName(node.members, 'peerDependenciesMeta'),
         )) {
           if (value.type !== 'Object') {
             continue;
@@ -87,9 +84,7 @@ const rule: JSONRuleModule = createRule({
         }
 
         for (const dependencyType of ['devDependencies', 'peerDependencies']) {
-          for (const member of getNamedMembers(
-            findMemberWithName(node.members, dependencyType)?.value,
-          )) {
+          for (const member of getNamedMembers(findMemberWithName(node.members, dependencyType))) {
             if (
               dependencyNames.has(member.name.value) &&
               !(

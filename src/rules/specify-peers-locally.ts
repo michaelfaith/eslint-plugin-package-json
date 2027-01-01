@@ -2,10 +2,7 @@ import type { MemberNode, ObjectNode } from '@humanwhocodes/momoa';
 
 import { createRule, type JSONRuleModule } from '../createRule.ts';
 import { findMemberWithName } from '../utils/findMemberWithName.ts';
-import { hasStringName } from '../utils/predicates/index.ts';
-
-const getNamedMembers = (node?: MemberNode) =>
-  node?.value.type === 'Object' ? node.value.members.filter(hasStringName) : [];
+import { getNamedMembers } from '../utils/getNamedMembers.ts';
 
 const rule: JSONRuleModule = createRule({
   create(context) {
