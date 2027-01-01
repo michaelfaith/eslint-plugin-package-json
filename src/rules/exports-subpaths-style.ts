@@ -1,12 +1,12 @@
-import type { ObjectNode, ValueNode } from '@humanwhocodes/momoa';
+import type { ObjectNode, StringNode, ValueNode } from '@humanwhocodes/momoa';
 
 import { createRule, type JSONRuleModule } from '../createRule.ts';
 import { findMemberWithName } from '../utils/findMemberWithName.ts';
 import { hasStringName } from '../utils/predicates/index.ts';
 
-function isImplicitFormat(node: ValueNode): boolean {
+function isImplicitFormat(node: ObjectNode | StringNode): boolean {
   return (
-    node.type !== 'Object' ||
+    node.type === 'String' ||
     // Implicit format = no subpath keys (keys starting with ".")
     // All keys are conditions: import, require, node, default, types, browser
     node.members.filter(hasStringName).every((member) => !member.name.value.startsWith('.'))
