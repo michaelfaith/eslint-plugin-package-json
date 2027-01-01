@@ -25,7 +25,10 @@ const rule: JSONRuleModule = createRule({
           return (fixer) =>
             fixer.replaceText(node, JSON.stringify(mergedAuthor, null, 2).split('\n').join('\n  '));
         case 'email':
-          return (fixer) => fixer.replaceText(node, JSON.stringify(author.email));
+          // There's no email if git's `user.email` is set to an empty string
+          return author.email
+            ? (fixer) => fixer.replaceText(node, JSON.stringify(author.email))
+            : undefined;
         case 'name':
           return (fixer) => fixer.replaceText(node, JSON.stringify(author.name));
         default:
