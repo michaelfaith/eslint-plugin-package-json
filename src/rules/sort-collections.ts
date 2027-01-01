@@ -1,10 +1,11 @@
+import type { JSONSyntaxElement } from '@eslint/json';
+import type { ArrayNode, ObjectNode, StringNode, ValueNode } from '@humanwhocodes/momoa';
 import detectIndent from 'detect-indent';
 import { detectNewlineGraceful } from 'detect-newline';
-import type { AST } from 'jsonc-eslint-parser';
 import sortPackageJson from 'sort-package-json';
 
-import { createLegacyRule } from '../createRule.ts';
-import { isJSONStringLiteralArray } from '../utils/predicates/isJSONStringLiteral.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
 const defaultCollections = new Set([
   'bundleDependencies',
@@ -23,28 +24,21 @@ const defaultCollections = new Set([
   'scripts',
 ]);
 
+/**
+ * @param path The nodes from the root of the document down to, and including, the property.
+ */
 const getFullyQualifiedKey = (
-  node: AST.JSONProperty,
+  path: JSONSyntaxElement[],
   isArrayElement = false,
 ): string | undefined => {
-  if (node.key.type !== 'JSONLiteral') {
+  if (path.some((node) => node.type === 'Array')) {
     return;
   }
 
-  const keyPartsReversed = isArrayElement ? ['*', node.key.value] : [node.key.value];
-  for (
-    let currNode: AST.JSONNode | null | undefined = node.parent;
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    currNode;
-    currNode = currNode.parent
-  ) {
-    if (currNode.type === 'JSONProperty' && currNode.key.type === 'JSONLiteral') {
-      keyPartsReversed.push(currNode.key.value);
-    } else if (currNode.type === 'JSONArrayExpression') {
-      return;
-    }
-  }
-  return keyPartsReversed.reverse().join('.');
+  const keyParts = path.flatMap((node) =>
+    node.type === 'Member' && hasStringName(node) ? [node.name.value] : [],
+  );
+  return [...keyParts, ...(isArrayElement ? ['*'] : [])].join('.');
 };
 
 const lexicographicCompare = (a: string, b: string) => (a > b ? 1 : a < b ? -1 : 0);
@@ -70,16 +64,15 @@ const sortEntries = <T>(
   });
 };
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
     const toSort = new Map<string, null | string[]>(
-      (context.options[0] ?? Array.from(defaultCollections)).map((entry) =>
+      context.options[0].map((entry) =>
         typeof entry === 'string' ? [entry, null] : [entry.key, entry.order],
       ),
     );
 
-    const formatReplacement = (replacementJson: string, collection: AST.JSONExpression): string => {
+    const formatReplacement = (replacementJson: string, collection: ValueNode): string => {
       const { text } = context.sourceCode;
       const newline = detectNewlineGraceful(text);
 
@@ -87,21 +80,20 @@ const rule = createLegacyRule({
 
       const collectionStartLine = collection.loc.start.line;
       const lineText = context.sourceCode.lines[collectionStartLine - 1];
-      const leadingWhitespaceMatch = /^\s*/.exec(lineText);
-      const leadingWhitespace = leadingWhitespaceMatch ? leadingWhitespaceMatch[0] : '';
+      const leadingWhitespace = lineText.slice(0, lineText.length - lineText.trimStart().length);
 
       return jsonLines.map((l, i) => (i === 0 ? l : leadingWhitespace + l)).join(newline);
     };
 
     return {
-      'JSONArrayExpression:exit': (collection) => {
-        const node = collection.parent;
+      'Array:exit': (collection: ArrayNode) => {
+        const path = context.sourceCode.getAncestors(collection);
 
-        if (node.type !== 'JSONProperty') {
+        if (path.at(-1)?.type !== 'Member') {
           return;
         }
 
-        const key = getFullyQualifiedKey(node);
+        const key = getFullyQualifiedKey(path);
         if (key === undefined) {
           return;
         }
@@ -113,12 +105,15 @@ const rule = createLegacyRule({
           return;
         }
 
-        const currentOrder = collection.elements;
+        const currentOrder = collection.elements.map((element) => element.value);
 
         // Bail if the elements aren't all strings.
         // We'll only operate on an array that's entirely comprised of strings.
         // Also, bail if the length is one or less.
-        if (currentOrder.length <= 1 || !isJSONStringLiteralArray(currentOrder)) {
+        if (
+          currentOrder.length <= 1 ||
+          !currentOrder.every((element): element is StringNode => element.type === 'String')
+        ) {
           return;
         }
 
@@ -149,23 +144,25 @@ const rule = createLegacyRule({
               const result = formatReplacement(replacementJson, collection);
               return fixer.replaceText(collection, result);
             },
-            loc: collection.loc,
             messageId: customOrder ? 'unsortedElementsCustom' : 'unsortedElements',
-            node,
+            node: collection,
           });
         }
       },
-      'JSONObjectExpression:exit': (collection) => {
+      'Object:exit': (collection: ObjectNode) => {
         // A collection is either the value of a property, or an object directly
         // inside an array that is the value of a property (matched by `<key>.*`).
-        const isArrayElement = collection.parent.type === 'JSONArrayExpression';
-        const node = isArrayElement ? collection.parent.parent : collection.parent;
+        const ancestors = context.sourceCode.getAncestors(collection);
+        const isArrayElement = ancestors.at(-1)?.type === 'Element';
+        // Leave out the `Element` and `Array` between the property and the object.
+        const path = isArrayElement ? ancestors.slice(0, -2) : ancestors;
+        const node = path.at(-1);
 
-        if (node.type !== 'JSONProperty' || node.key.type !== 'JSONLiteral') {
+        if (node?.type !== 'Member' || !hasStringName(node)) {
           return;
         }
 
-        const key = getFullyQualifiedKey(node, isArrayElement);
+        const key = getFullyQualifiedKey(path, isArrayElement);
         if (key === undefined) {
           return;
         }
@@ -177,9 +174,9 @@ const rule = createLegacyRule({
           return;
         }
 
-        const currentOrder = collection.properties;
+        const currentOrder = collection.members.filter(hasStringName);
 
-        const isScripts = node.key.value === 'scripts';
+        const isScripts = node.name.value === 'scripts';
 
         // The "natural" order for keys not pinned by a custom order: `scripts`
         // are lifecycle-aware (via `sort-package-json`), everything else is
@@ -201,12 +198,12 @@ const rule = createLegacyRule({
         // back to the natural order above (lifecycle-aware for `scripts`).
         const desiredOrder = sortEntries(
           currentOrder,
-          (propertyNode) => (propertyNode.key as AST.JSONStringLiteral).value,
+          (member) => member.name.value,
           customOrder,
           naturalCompare,
         );
 
-        if (currentOrder.some((property, i) => desiredOrder[i] !== property)) {
+        if (currentOrder.some((member, i) => desiredOrder[i] !== member)) {
           context.report({
             data: {
               key,
@@ -217,10 +214,8 @@ const rule = createLegacyRule({
               const indentUnit = type === 'tab' ? '\t' : indent;
 
               const replacementJson = JSON.stringify(
-                desiredOrder.reduce<Record<string, unknown>>((out, property) => {
-                  out[(property.key as AST.JSONStringLiteral).value] = JSON.parse(
-                    context.sourceCode.getText(property.value),
-                  );
+                desiredOrder.reduce<Record<string, unknown>>((out, member) => {
+                  out[member.name.value] = JSON.parse(context.sourceCode.getText(member.value));
                   return out;
                 }, {}),
                 null,
@@ -230,13 +225,12 @@ const rule = createLegacyRule({
               const result = formatReplacement(replacementJson, collection);
               return fixer.replaceText(collection, result);
             },
-            loc: collection.loc,
             messageId: customOrder
               ? 'unsortedOrder'
               : isScripts
                 ? 'unsortedScripts'
                 : 'unsortedKeys',
-            node,
+            node: collection,
           });
         }
       },
