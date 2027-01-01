@@ -1,7 +1,7 @@
 import rule from '../../rules/scripts-name-casing.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('scripts-name-casing', rule, {
+ruleTester.run('scripts-name-casing', rule, {
   invalid: [
     {
       code: `{
@@ -119,6 +119,36 @@ legacyRuleTester.run('scripts-name-casing', rule, {
         },
       ],
     },
+    {
+      code: `{ "scripts": { "SilverMtZion": "silver-mt-zion.js", "~NIN": "./nin.js", "build:fooBar": "./build.js" } }`,
+      errors: [
+        {
+          column: 73,
+          data: {
+            property: 'build:fooBar',
+          },
+          endColumn: 87,
+          endLine: 1,
+          line: 1,
+          messageId: 'invalidCase',
+          suggestions: [
+            {
+              data: {
+                property: 'build:fooBar',
+              },
+              messageId: 'convertToKebabCase',
+              output: `{ "scripts": { "SilverMtZion": "silver-mt-zion.js", "~NIN": "./nin.js", "build:foo-bar": "./build.js" } }`,
+            },
+          ],
+        },
+      ],
+      options: [
+        {
+          ignoreNames: ['SilverMtZion'],
+          ignorePatterns: ['^~.*'],
+        },
+      ],
+    },
   ],
   valid: [
     '{}',
@@ -145,6 +175,13 @@ legacyRuleTester.run('scripts-name-casing', rule, {
           ignorePatterns: ['^~.*'],
         },
       ],
+    },
+    `{ "scripts": null }`,
+    `{ "scripts": ["silverMtZion"] }`,
+    `{ "config": { "scripts": { "silverMtZion": "./silver-mt-zion.js" } } }`,
+    {
+      code: `{ "scripts": { "silverMtZion": "./silver-mt-zion.js" } }`,
+      filename: 'not-a-package.json',
     },
   ],
 });

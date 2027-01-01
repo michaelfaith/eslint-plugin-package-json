@@ -1,7 +1,7 @@
 import rule from '../../rules/sort-collections.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('sort-collections', rule, {
+ruleTester.run('sort-collections', rule, {
   invalid: [
     {
       code: `{
@@ -1001,13 +1001,6 @@ legacyRuleTester.run('sort-collections', rule, {
     },
     {
       code: `{
-  files: ["z.txt", "a.txt"]
-}`,
-      name: 'string arrays: non-literal property keys are ignored',
-      options: [['files']],
-    },
-    {
-      code: `{
   "files": ["lib", "!lib/**/*.test.js", "dist"]
 }`,
       name: 'string arrays: files containing a negated pattern is ignored',
@@ -1018,6 +1011,47 @@ legacyRuleTester.run('sort-collections', rule, {
 }`,
       name: 'string arrays: files containing a negated pattern is ignored with a custom order',
       options: [[{ key: 'files', order: ['dist'] }]],
+    },
+    {
+      code: `{
+  "scripts": { "watch": "webpack-dev-server", "build": "webpack" },
+  "keywords": ["z", "a"]
+}`,
+      filename: 'not-a-package.json',
+      name: 'files other than package.json are ignored',
+    },
+    {
+      code: `{
+  "dependencies": "z",
+  "files": { "a": ["z", "a"], "z": "z" },
+  "keywords": "z",
+  "os": null,
+  "scripts": 1
+}`,
+      name: 'values that are not collections are ignored',
+    },
+    {
+      code: `{
+  "config": {
+    "keywords": ["z", "a"]
+  }
+}`,
+      name: 'string arrays: nested properties only match their full path',
+    },
+    {
+      code: '{}',
+      name: 'empty object is ignored',
+    },
+    {
+      code: '[{ "b": 2, "a": 1 }, ["z", "a"]]',
+      name: 'collections inside a root array are ignored',
+    },
+    {
+      code: `{
+  "scripts": [{ "b": "echo b", "a": "echo a" }]
+}`,
+      name: 'wildcard: objects in a scripts array are ignored',
+      options: [['scripts.*']],
     },
   ],
 });
