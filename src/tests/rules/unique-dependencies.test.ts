@@ -1,7 +1,7 @@
 import rule from '../../rules/unique-dependencies.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('unique-dependencies', rule, {
+ruleTester.run('unique-dependencies', rule, {
   invalid: [
     {
       code: `{
@@ -339,7 +339,7 @@ legacyRuleTester.run('unique-dependencies', rule, {
 		"abc": "1.2.3"
 	},
 	"peerDependenciesMeta": {
-		123: {
+		"123": {
 			"optional": true
 		}
 	}
@@ -362,7 +362,7 @@ legacyRuleTester.run('unique-dependencies', rule, {
 \t\t
 	},
 	"peerDependenciesMeta": {
-		123: {
+		"123": {
 			"optional": true
 		}
 	}
@@ -461,6 +461,148 @@ legacyRuleTester.run('unique-dependencies', rule, {
       ],
       filename: 'package.json',
     },
+    // Every earlier duplicate is reported, and non-string elements are ignored
+    {
+      code: `{
+  "bundleDependencies": [1, "abc", 1, "abc", null, null, "abc"]
+}`,
+      errors: [
+        {
+          column: 29,
+          endColumn: 34,
+          endLine: 2,
+          line: 2,
+          messageId: 'overridden',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "bundleDependencies": [1,  1, "abc", null, null, "abc"]
+}`,
+            },
+          ],
+        },
+        {
+          column: 39,
+          endColumn: 44,
+          endLine: 2,
+          line: 2,
+          messageId: 'overridden',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "bundleDependencies": [1, "abc", 1,  null, null, "abc"]
+}`,
+            },
+          ],
+        },
+      ],
+    },
+    // Every duplicate within a group is also checked against `dependencies`
+    {
+      code: `{
+  "devDependencies": {
+    "abc": "1.0.0",
+    "abc": "2.0.0"
+  },
+  "dependencies": {
+    "abc": "1.0.0"
+  }
+}`,
+      errors: [
+        {
+          column: 5,
+          endColumn: 10,
+          endLine: 3,
+          line: 3,
+          messageId: 'overridden',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "devDependencies": {
+    
+    "abc": "2.0.0"
+  },
+  "dependencies": {
+    "abc": "1.0.0"
+  }
+}`,
+            },
+          ],
+        },
+        {
+          column: 5,
+          endColumn: 19,
+          endLine: 3,
+          line: 3,
+          messageId: 'crossGroupDuplicate',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "devDependencies": {
+    
+    "abc": "2.0.0"
+  },
+  "dependencies": {
+    "abc": "1.0.0"
+  }
+}`,
+            },
+          ],
+        },
+        {
+          column: 5,
+          endColumn: 19,
+          endLine: 4,
+          line: 4,
+          messageId: 'crossGroupDuplicate',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "devDependencies": {
+    "abc": "1.0.0"
+    
+  },
+  "dependencies": {
+    "abc": "1.0.0"
+  }
+}`,
+            },
+          ],
+        },
+      ],
+    },
+    // Values in `peerDependenciesMeta` that don't make the peer dependency optional
+    ...['[]', '{ "abc": {} }', '{ "abc": { "optional": "true" } }'].map((meta) => ({
+      code: `{
+  "dependencies": { "abc": "1.0.0" },
+  "peerDependencies": { "abc": "1.0.0" },
+  "peerDependenciesMeta": ${meta}
+}`,
+      errors: [
+        {
+          column: 25,
+          endColumn: 39,
+          endLine: 3,
+          line: 3,
+          messageId: 'crossGroupDuplicate',
+          suggestions: [
+            {
+              messageId: 'remove',
+              output: `{
+  "dependencies": { "abc": "1.0.0" },
+  "peerDependencies": {  },
+  "peerDependenciesMeta": ${meta}
+}`,
+            },
+          ],
+        },
+      ],
+    })),
   ],
 
   valid: [
@@ -578,5 +720,38 @@ legacyRuleTester.run('unique-dependencies', rule, {
 		"abc": "1.2.3"
 	}
 }`,
+    // Nested somewhere other than the top level
+    `{
+  "config": {
+    "dependencies": { "abc": "1.0.0", "abc": "1.0.0" },
+    "devDependencies": { "abc": "1.0.0" }
+  }
+}`,
+    // Only `devDependencies` and `peerDependencies` are checked against `dependencies`
+    `{
+  "dependencies": { "abc": "1.0.0" },
+  "optionalDependencies": { "abc": "1.0.0" },
+  "overrides": { "abc": "1.0.0" },
+  "bundleDependencies": ["abc"]
+}`,
+    // Any of the duplicate entries can make the peer dependency optional
+    `{
+  "dependencies": { "abc": "1.0.0" },
+  "peerDependencies": { "abc": "1.0.0" },
+  "peerDependenciesMeta": {
+    "abc": { "optional": true },
+    "abc": { "optional": false }
+  }
+}`,
+    // Values of the wrong type
+    `[]`,
+    `{ "dependencies": "abc", "devDependencies": { "abc": "1.0.0" } }`,
+    `{ "dependencies": ["abc"], "devDependencies": { "abc": "1.0.0" } }`,
+    `{ "dependencies": { "abc": "1.0.0" }, "devDependencies": null, "peerDependencies": ["abc"] }`,
+    `{ "bundleDependencies": true }`,
+    {
+      code: `{ "dependencies": { "abc": "1.0.0", "abc": "1.0.0" } }`,
+      filename: 'not-a-package.json',
+    },
   ],
 });
