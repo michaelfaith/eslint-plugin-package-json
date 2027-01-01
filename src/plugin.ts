@@ -39,7 +39,6 @@ const require = createRequire(import.meta.url);
 
 /** Rules created with `jsonc-eslint-parser`. To be migrated to \@eslint/json. */
 const legacyRules: Record<string, LegacyRuleModule> = {
-  'exports-subpaths-style': exportsSubpathsStyle,
   'no-empty-fields': noEmptyFields,
   'no-local-dependencies': noLocalDependencies,
   'no-nonportable-scripts': noNonportableScripts,
@@ -84,6 +83,7 @@ const rules: Record<string, RuleModule> = {
   'bin-name-casing': binNameCasing,
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
+  'exports-subpaths-style': exportsSubpathsStyle,
   ...requireRules,
   ...basicValidRules,
   ...wrappedRules,

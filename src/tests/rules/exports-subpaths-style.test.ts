@@ -1,7 +1,7 @@
 import rule from '../../rules/exports-subpaths-style.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('exports-subpaths-style', rule, {
+ruleTester.run('exports-subpaths-style', rule, {
   invalid: [
     // ============================================================
     // Explicit mode (default) - implicit formats → explicit
@@ -46,36 +46,6 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 }
 			}`,
     },
-    {
-      code: `{ "exports": 123 }`,
-      errors: [
-        {
-          column: 14,
-          endColumn: 17,
-          endLine: 1,
-          line: 1,
-          messageId: 'preferExplicit',
-        },
-      ],
-      output: `{ "exports": {
-  ".": 123
-} }`,
-    },
-    {
-      code: `{ "exports": true }`,
-      errors: [
-        {
-          column: 14,
-          endColumn: 18,
-          endLine: 1,
-          line: 1,
-          messageId: 'preferExplicit',
-        },
-      ],
-      output: `{ "exports": {
-  ".": true
-} }`,
-    },
     // With explicit option
     {
       code: `{ "exports": "./index.js" }`,
@@ -117,6 +87,47 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 }
   }
 }`,
+    },
+    // An empty object has no subpaths, so it's implicit
+    {
+      code: `{ "exports": {} }`,
+      errors: [
+        {
+          column: 14,
+          endColumn: 16,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
+      output: `{ "exports": {
+  ".": {}
+} }`,
+    },
+    // Both the top level and publishConfig
+    {
+      code: `{ "exports": "./a.js", "publishConfig": { "exports": "./b.js" } }`,
+      errors: [
+        {
+          column: 14,
+          endColumn: 22,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+        {
+          column: 54,
+          endColumn: 62,
+          endLine: 1,
+          line: 1,
+          messageId: 'preferExplicit',
+        },
+      ],
+      output: `{ "exports": {
+  ".": "./a.js"
+}, "publishConfig": { "exports": {
+  ".": "./b.js"
+} } }`,
     },
 
     // ============================================================
@@ -336,6 +347,30 @@ legacyRuleTester.run('exports-subpaths-style', rule, {
 			}`,
       options: [{ prefer: 'explicit' }],
     },
+    // Nested exports field in publishConfig (only its direct property is checked)
+    `{ "publishConfig": { "nested": { "exports": "./index.js" } } }`,
+    `{ "nested": { "publishConfig": { "exports": "./index.js" } } }`,
+    // No exports to check
+    `{}`,
+    `{ "publishConfig": {} }`,
+    `{ "publishConfig": null }`,
+    `{ "publishConfig": "exports" }`,
+    `{ "publishConfig": [{ "exports": "./index.js" }] }`,
+    `{ "publishConfig": { "exports": null } }`,
+    // Invalid types are left to `valid-exports`
+    `{ "exports": 123 }`,
+    `{ "exports": true }`,
+    // No "." subpath to simplify
+    {
+      code: `{ "exports": 123 }`,
+      options: [{ prefer: 'implicit' }],
+    },
+    {
+      code: `{ "exports": {} }`,
+      options: [{ prefer: 'implicit' }],
+    },
+    // Only package.json files are checked
+    { code: `{ "exports": "./index.js" }`, filename: 'not-a-package.json' },
 
     // ============================================================
     // Null targets have distinct Node.js semantics and must be
