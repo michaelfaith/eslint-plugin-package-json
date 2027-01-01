@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.0-beta.10](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.9...v2.0.0-beta.10) (2027-01-01)
+
+
+### 🩹 Bug Fixes
+
+* **valid-author:** don't crash when the git email is empty ([#2805](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2805)) ([e76a17c](https://github.com/michaelfaith/eslint-plugin-package-json/commit/e76a17c10efdbd7929bfae5f2bd79ad704bb0af2))
+* **valid-author:** report on the right value for integer-like keys ([#2804](https://github.com/michaelfaith/eslint-plugin-package-json/issues/2804)) ([b36eb1c](https://github.com/michaelfaith/eslint-plugin-package-json/commit/b36eb1c5a9938609e53dde73ea9753720d8beb0c))
+
 ## [2.0.0-beta.9](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v2.0.0-beta.8...v2.0.0-beta.9) (2027-01-01)
 
 
