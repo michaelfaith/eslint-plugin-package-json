@@ -93,7 +93,7 @@
     "@vitest/eslint-plugin": "1.6.30",
     "astro": "7.5.4",
     "astro-og-canvas": "0.13.3",
-    "canvaskit-wasm": "0.42.0",
+    "canvaskit-wasm": "0.43.1",
     "console-fail-test": "0.11.1",
     "eslint": "10.17.0",
     "eslint-doc-generator": "3.7.1",
