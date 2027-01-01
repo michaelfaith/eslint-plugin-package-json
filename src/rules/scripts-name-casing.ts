@@ -1,7 +1,9 @@
+import type { ObjectNode } from '@humanwhocodes/momoa';
 import { kebabCase } from 'change-case';
-import type { AST } from 'jsonc-eslint-parser';
 
-import { createLegacyRule } from '../createRule.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { hasStringName } from '../utils/predicates/index.ts';
 
 const BUILT_IN_SCRIPTS_IN_CAMEL_CASE = new Set([
   // See https://docs.npmjs.com/cli/v11/using-npm/scripts
@@ -10,55 +12,54 @@ const BUILT_IN_SCRIPTS_IN_CAMEL_CASE = new Set([
   'pnpm:devPreinstall',
 ]);
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const { ignoreNames = [], ignorePatterns = [] } = context.options[0] ?? {};
+    const { ignoreNames = [], ignorePatterns = [] } = context.options[0];
     const ignoreRegexes = ignorePatterns.map((pattern) => new RegExp(pattern));
 
     const isIgnored = (name: string) =>
       ignoreNames.includes(name) || ignoreRegexes.some((regex) => regex.test(name));
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=scripts]'(
-        node: AST.JSONProperty,
-      ) {
-        if (node.value.type === 'JSONObjectExpression') {
-          for (const property of node.value.properties) {
-            const keyNode = property.key as AST.JSONStringLiteral;
-            const key = keyNode.value;
-            if (BUILT_IN_SCRIPTS_IN_CAMEL_CASE.has(key) || isIgnored(key)) {
-              continue;
-            }
+      'Document > Object': (node: ObjectNode) => {
+        const scripts = findMemberWithName(node.members, 'scripts')?.value;
+        if (scripts?.type !== 'Object') {
+          return;
+        }
 
-            // Don't include a leading '.'
-            const kebabCaseKey = (key.startsWith('.') ? key.slice(1) : key)
-              .split(':')
-              .map((segment) => kebabCase(segment))
-              .join(':');
-            if (kebabCaseKey !== (key.startsWith('.') ? key.slice(1) : key)) {
-              context.report({
-                data: {
-                  property: key,
-                },
-                messageId: 'invalidCase',
-                node: keyNode,
-                suggest: [
-                  {
-                    data: {
-                      property: key,
-                    },
-                    fix: (fixer) => {
-                      return fixer.replaceText(
-                        keyNode,
-                        JSON.stringify(key.startsWith('.') ? `.${kebabCaseKey}` : kebabCaseKey),
-                      );
-                    },
-                    messageId: 'convertToKebabCase',
+        for (const { name } of scripts.members.filter(hasStringName)) {
+          const key = name.value;
+          if (BUILT_IN_SCRIPTS_IN_CAMEL_CASE.has(key) || isIgnored(key)) {
+            continue;
+          }
+
+          // Don't include a leading '.'
+          const kebabCaseKey = (key.startsWith('.') ? key.slice(1) : key)
+            .split(':')
+            .map((segment) => kebabCase(segment))
+            .join(':');
+          if (kebabCaseKey !== (key.startsWith('.') ? key.slice(1) : key)) {
+            context.report({
+              data: {
+                property: key,
+              },
+              messageId: 'invalidCase',
+              node: name,
+              suggest: [
+                {
+                  data: {
+                    property: key,
                   },
-                ],
-              });
-            }
+                  fix: (fixer) => {
+                    return fixer.replaceText(
+                      name,
+                      JSON.stringify(key.startsWith('.') ? `.${kebabCaseKey}` : kebabCaseKey),
+                    );
+                  },
+                  messageId: 'convertToKebabCase',
+                },
+              ],
+            });
           }
         }
       },

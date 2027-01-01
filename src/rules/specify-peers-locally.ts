@@ -1,84 +1,45 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { MemberNode, ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { getNamedMembers } from '../utils/getNamedMembers.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const dependencyNames = new Set<string>();
-    const devDependencyNames = new Set<string>();
-    const optionalPeerDependencyNames = new Set<string>();
-    let devDependenciesObjectNode: AST.JSONObjectExpression | undefined;
-    const peerDependencyMap: Record<string, AST.JSONProperty> = {};
-
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral][value.type=JSONObjectExpression][key.value=dependencies]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        for (const dependencyPropertyNode of node.value.properties) {
-          const dependencyKey = dependencyPropertyNode.key;
-          if (isJSONStringLiteral(dependencyKey)) {
-            dependencyNames.add(dependencyKey.value);
-          }
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral][value.type=JSONObjectExpression][key.value=devDependencies]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        devDependenciesObjectNode = node.value;
-        for (const devDependencyPropertyNode of node.value.properties) {
-          const dependencyKey = devDependencyPropertyNode.key;
-          if (isJSONStringLiteral(dependencyKey)) {
-            devDependencyNames.add(dependencyKey.value);
-          }
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral][value.type=JSONObjectExpression][key.value=peerDependencies]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        for (const peerDependencyPropertyNode of node.value.properties) {
-          const dependencyKey = peerDependencyPropertyNode.key;
-          if (isJSONStringLiteral(dependencyKey)) {
-            peerDependencyMap[dependencyKey.value] = peerDependencyPropertyNode;
-          }
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.type=JSONLiteral][value.type=JSONObjectExpression][key.value=peerDependenciesMeta]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        for (const peerDependencyMetaNode of node.value.properties) {
-          const peerDependencyKey = peerDependencyMetaNode.key;
-          const peerDependencyMeta = peerDependencyMetaNode.value;
-          if (
-            !isJSONStringLiteral(peerDependencyKey) ||
-            peerDependencyMeta.type !== 'JSONObjectExpression'
-          ) {
-            continue;
-          }
+      'Document > Object': (node: ObjectNode) => {
+        const devDependenciesNode = findMemberWithName(node.members, 'devDependencies');
+        const devDependenciesObjectNode =
+          devDependenciesNode?.value.type === 'Object' ? devDependenciesNode.value : undefined;
 
-          if (
-            peerDependencyMeta.properties.some(
-              (property) =>
-                isJSONStringLiteral(property.key) &&
-                property.key.value === 'optional' &&
-                property.value.type === 'JSONLiteral' &&
-                property.value.value === true,
+        const dependencyNames = new Set(
+          getNamedMembers(findMemberWithName(node.members, 'dependencies')).map(
+            (member) => member.name.value,
+          ),
+        );
+        const devDependencyNames = new Set(
+          getNamedMembers(devDependenciesNode).map((member) => member.name.value),
+        );
+        const optionalPeerDependencyNames = new Set(
+          getNamedMembers(findMemberWithName(node.members, 'peerDependenciesMeta'))
+            .filter((member) =>
+              getNamedMembers(member).some(
+                (property) =>
+                  property.name.value === 'optional' &&
+                  property.value.type === 'Boolean' &&
+                  property.value.value,
+              ),
             )
-          ) {
-            optionalPeerDependencyNames.add(peerDependencyKey.value);
-          }
+            .map((member) => member.name.value),
+        );
+
+        const peerDependencyMap: Record<string, MemberNode> = {};
+        for (const member of getNamedMembers(
+          findMemberWithName(node.members, 'peerDependencies'),
+        )) {
+          peerDependencyMap[member.name.value] = member;
         }
-      },
-      'Program:exit'() {
+
         for (const [peerDependencyName, peerDependencyNode] of Object.entries(peerDependencyMap)) {
           // Check that every peer dependency name is accounted for in the devDependencies
           // If the peer dependency is optional, also check against the dependencies,
@@ -100,7 +61,7 @@ const rule = createLegacyRule({
             messageId: 'devDependencyNotDefined',
             node: peerDependencyNode,
             suggest:
-              devDependenciesObjectNode && isJSONStringLiteral(peerDependencyValue)
+              devDependenciesObjectNode && peerDependencyValue.type === 'String'
                 ? [
                     {
                       data: {
