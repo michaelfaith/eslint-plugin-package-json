@@ -55,7 +55,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'restrict-dist-tags': restrictDistTags,
   'restrict-private-properties': restrictPrivateProperties,
   'restrict-top-level-properties': restrictTopLevelProperties,
-  'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
 };
 
 const language = 'json/json';
@@ -83,6 +82,7 @@ const rules: Record<string, RuleModule> = {
   'specify-peers-locally': specifyPeersLocally,
   'unique-dependencies': uniqueDependencies,
   'valid-author': validAuthor,
+  'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
   'valid-repository-directory': validRepositoryDirectory,
   ...requireRules,
   ...basicValidRules,

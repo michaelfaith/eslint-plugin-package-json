@@ -1,48 +1,34 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
+import { getNamedMembers } from '../utils/getNamedMembers.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
-    const peerDependencies = new Set<string>();
-    const peerDependenciesMeta = new Map<string, AST.JSONProperty>();
-
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=peerDependencies]'(
-        node: AST.JSONProperty,
-      ) {
-        if (node.value.type === 'JSONObjectExpression') {
-          for (const property of node.value.properties) {
-            if (isJSONStringLiteral(property.key)) {
-              peerDependencies.add(property.key.value);
-            }
-          }
-        }
-      },
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=peerDependenciesMeta]'(
-        node: AST.JSONProperty,
-      ) {
-        if (node.value.type === 'JSONObjectExpression') {
-          for (const property of node.value.properties) {
-            if (isJSONStringLiteral(property.key)) {
-              peerDependenciesMeta.set(property.key.value, property);
-            }
-          }
-        }
-      },
-      'Program:exit'() {
-        for (const [dependencyName, propertyNode] of peerDependenciesMeta) {
+      'Document > Object': (node: ObjectNode) => {
+        const peerDependencies = new Set(
+          getNamedMembers(findMemberWithName(node.members, 'peerDependencies')).map(
+            (member) => member.name.value,
+          ),
+        );
+        const peerDependenciesMeta = new Map(
+          getNamedMembers(findMemberWithName(node.members, 'peerDependenciesMeta')).map(
+            (member) => [member.name.value, member],
+          ),
+        );
+
+        for (const [dependencyName, member] of peerDependenciesMeta) {
           if (!peerDependencies.has(dependencyName)) {
             context.report({
               data: { dependencyName },
               messageId: 'unnecessaryPeerDependency',
-              node: propertyNode,
+              node: member,
               suggest: [
                 {
-                  fix: fixRemoveLegacyNode(context, propertyNode),
+                  fix: fixRemoveNode(context, member),
                   messageId: 'removePeerDependencyMeta',
                 },
               ],
