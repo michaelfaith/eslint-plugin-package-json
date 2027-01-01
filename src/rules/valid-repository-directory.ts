@@ -1,10 +1,10 @@
 import path from 'node:path';
 import { sep as posixSep } from 'node:path/posix';
 
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { findLegacyPropertyWithKeyValue } from '../utils/findLegacyPropertyWithKeyValue.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { findMemberWithName } from '../utils/findMemberWithName.ts';
 import { findRepositoryRoot } from '../utils/git/index.ts';
 
 /**
@@ -31,27 +31,21 @@ const pathEndsWith = (parent: string, child: string): boolean => {
   });
 };
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression > JSONProperty[key.value=repository][value.type=JSONObjectExpression]'(
-        node: AST.JSONProperty & {
-          value: AST.JSONObjectExpression;
-        },
-      ) {
-        const directoryProperty = findLegacyPropertyWithKeyValue(
-          node.value.properties,
-          'directory',
-        );
-        if (
-          directoryProperty?.value.type !== 'JSONLiteral' ||
-          typeof directoryProperty.value.value !== 'string'
-        ) {
+      'Document > Object': (node: ObjectNode) => {
+        const repository = findMemberWithName(node.members, 'repository')?.value;
+        if (repository?.type !== 'Object') {
           return;
         }
 
-        const directoryValue = directoryProperty.value.value;
+        const directory = findMemberWithName(repository.members, 'directory')?.value;
+        if (directory?.type !== 'String') {
+          return;
+        }
+
+        const directoryValue = directory.value;
         const fileDirectory = path.normalize(path.dirname(context.filename));
         const repositoryRoot = findRepositoryRoot(fileDirectory);
 
@@ -77,12 +71,12 @@ const rule = createLegacyRule({
           if (expected !== directoryValue) {
             context.report({
               messageId: 'mismatched',
-              node: directoryProperty.value,
+              node: directory,
               suggest: [
                 {
                   data: { expected },
                   fix(fixer) {
-                    return fixer.replaceText(directoryProperty.value, `"${expected}"`);
+                    return fixer.replaceText(directory, `"${expected}"`);
                   },
                   messageId: 'replace',
                 },
@@ -107,7 +101,7 @@ const rule = createLegacyRule({
           if (!pathEndsWith(fileDirectory, path.normalize(directoryValue))) {
             context.report({
               messageId: 'mismatched',
-              node: directoryProperty.value,
+              node: directory,
             });
           }
         }
