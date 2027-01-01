@@ -61,7 +61,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'unique-dependencies': uniqueDependencies,
   'valid-author': validAuthor,
   'valid-peerDependenciesMeta-relationship': validPeerDependenciesMetaRelationship,
-  'valid-repository-directory': validRepositoryDirectory,
 };
 
 const language = 'json/json';
@@ -84,6 +83,7 @@ const rules: Record<string, RuleModule> = {
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
   'exports-subpaths-style': exportsSubpathsStyle,
+  'valid-repository-directory': validRepositoryDirectory,
   ...requireRules,
   ...basicValidRules,
   ...wrappedRules,
