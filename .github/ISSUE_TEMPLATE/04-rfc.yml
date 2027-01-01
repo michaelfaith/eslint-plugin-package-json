@@ -5,7 +5,6 @@ title: '💬 RFC: <short description of the proposal>'
 
 labels:
   - 'status: in discussion'
-  - 'type: rfc'
 
 body:
   - attributes:
