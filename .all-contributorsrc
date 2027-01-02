@@ -506,6 +506,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "zloirock",
+      "name": "Denis Pushkarev",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2213682?v=4",
+      "profile": "http://zloirock.ru",
+      "contributions": [
+        "bug"
+      ]
     }
   ],
   "contributorsSortAlphabetically": true,
