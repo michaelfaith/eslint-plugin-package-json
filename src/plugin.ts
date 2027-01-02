@@ -54,7 +54,6 @@ const legacyRules: Record<string, LegacyRuleModule> = {
   'restrict-dependency-ranges': restrictDependencyRanges,
   'restrict-dist-tags': restrictDistTags,
   'restrict-private-properties': restrictPrivateProperties,
-  'restrict-top-level-properties': restrictTopLevelProperties,
 };
 
 const language = 'json/json';
@@ -77,6 +76,7 @@ const rules: Record<string, RuleModule> = {
   'consistent-package-manager-declaration': consistentPackageManagerDeclaration,
   'consistent-property-aliases': consistentPropertyAliases,
   'exports-subpaths-style': exportsSubpathsStyle,
+  'restrict-top-level-properties': restrictTopLevelProperties,
   'scripts-name-casing': scriptsNameCasing,
   'sort-collections': sortCollections,
   'specify-peers-locally': specifyPeersLocally,

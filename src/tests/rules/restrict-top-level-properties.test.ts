@@ -1,7 +1,7 @@
 import rule from '../../rules/restrict-top-level-properties.ts';
-import { legacyRuleTester } from './ruleTester.ts';
+import { ruleTester } from './ruleTester.ts';
 
-legacyRuleTester.run('restrict-top-level-properties', rule, {
+ruleTester.run('restrict-top-level-properties', rule, {
   invalid: [
     {
       code: `{
@@ -370,9 +370,15 @@ legacyRuleTester.run('restrict-top-level-properties', rule, {
       options: [{ ban: ['prettier'] }],
     },
     {
-      code: `{ "name": "test", 1: "value" }`,
-      name: 'non-string literal key is skipped',
-      options: [{ ban: ['1'] }],
+      code: `{ "name": "test", "nested": { "prettier": {} } }`,
+      name: 'nested banned property is ignored',
+      options: [{ ban: ['prettier'] }],
+    },
+    {
+      code: `{ "name": "test", "prettier": {} }`,
+      filename: 'other.json',
+      name: 'non-package.json file is ignored',
+      options: [{ ban: ['prettier'] }],
     },
   ],
 });

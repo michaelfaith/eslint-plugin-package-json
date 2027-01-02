@@ -1,27 +1,25 @@
-import type { AST } from 'jsonc-eslint-parser';
+import type { ObjectNode } from '@humanwhocodes/momoa';
 
-import { createLegacyRule } from '../createRule.ts';
-import { fixRemoveLegacyNode } from '../utils/fixRemoveLegacyNode.ts';
-import { isJSONStringLiteral } from '../utils/predicates/index.ts';
+import { createRule, type JSONRuleModule } from '../createRule.ts';
+import { fixRemoveNode } from '../utils/fixRemoveNode.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated
-const rule = createLegacyRule({
+const rule: JSONRuleModule = createRule({
   create(context) {
     const banList = Object.fromEntries(
-      /* v8 ignore next - not possible to cover due to presence of `defaultOptions` */
-      (context.options[0]?.ban ?? []).map((entry) =>
+      context.options[0].ban.map((entry) =>
         typeof entry === 'string' ? [entry, ''] : [entry.property, entry.message ?? ''],
       ),
     );
 
     return {
-      'Program > JSONExpressionStatement > JSONObjectExpression'(node: AST.JSONObjectExpression) {
-        for (const property of node.properties) {
-          if (!isJSONStringLiteral(property.key)) {
+      'Document > Object'(node: ObjectNode) {
+        for (const member of node.members) {
+          /* v8 ignore next - strict JSON object keys are always strings */
+          if (member.name.type !== 'String') {
             continue;
           }
 
-          const propertyName = property.key.value;
+          const propertyName = member.name.value;
 
           if (Object.hasOwn(banList, propertyName)) {
             const customMessage = banList[propertyName];
@@ -32,10 +30,10 @@ const rule = createLegacyRule({
                 property: propertyName,
               },
               messageId: 'bannedProperty',
-              node: property.key,
+              node: member.name,
               suggest: [
                 {
-                  fix: fixRemoveLegacyNode(context, property),
+                  fix: fixRemoveNode(context, member),
                   messageId: 'removePropertySuggestion',
                 },
               ],
